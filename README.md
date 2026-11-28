@@ -6,7 +6,7 @@ Static site for Rare Now, built with [Astro](https://astro.build) + Tailwind CSS
 
 ```bash
 npm install        # first time only
-npm run dev        # http://localhost:4321, live-reloads as you edit
+npm run dev        # http://localhost:4321/rare-now/, live-reloads as you edit
 npm run build      # builds the finished site into dist/
 ```
 
@@ -21,7 +21,7 @@ npm run build      # builds the finished site into dist/
 | Journal articles | `src/content/journal/` |
 | Photos | `src/assets/images/…` (resized and converted to WebP automatically) |
 | Accent colour, fonts | top of `src/styles/global.css` |
-| Custom domain | `public/CNAME` |
+| Site address (GitHub address or rarenow.online) | top of `astro.config.mjs` |
 
 The **file name becomes the web address**: `books/helmut-newton-sumo.md` → `/books/helmut-newton-sumo`. Use lowercase and dashes. Files starting with `_` are templates and are ignored. The six books in `src/content/books/` are **made-up examples** — delete them once real stock is in.
 
@@ -102,16 +102,19 @@ Same format as a book file, in `src/content/journal/`. See any of the 5 launch a
 
 Donate (individuals), donate (organisations), wholesale, zines/collaborations and contact all post to [Formspree](https://formspree.io). Create a free form and paste its endpoint into `formEndpoint` in `site.json`. Each email says which form it came from.
 
-## Deploying to GitHub Pages with rarenow.online
+## Hosting (GitHub Pages)
 
-1. Push the project to a GitHub repository.
-2. Repo → **Settings → Pages** → Source: **GitHub Actions**. The included workflow deploys every push to `main` and rebuilds daily.
-3. At your domain registrar, add DNS records for the apex domain pointing to GitHub Pages:
+The site is live at **https://calvinchinthaka-afk.github.io/rare-now/**, from the repo [calvinchinthaka-afk/rare-now](https://github.com/calvinchinthaka-afk/rare-now). Every push to `main` rebuilds and deploys it (about a minute), and it also rebuilds daily.
+
+### Switching to rarenow.online
+
+1. At your domain registrar, add DNS records for the apex domain pointing to GitHub Pages:
    - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - optionally `CNAME` for `www` → `YOUR-GITHUB-USERNAME.github.io`
-4. Repo → Settings → Pages → Custom domain: `rarenow.online`, then tick **Enforce HTTPS** once the certificate is issued.
-
-`public/CNAME` already contains `rarenow.online`.
+   - optionally `CNAME` for `www` → `calvinchinthaka-afk.github.io`
+2. In `astro.config.mjs`, set `USE_CUSTOM_DOMAIN = true`.
+3. Create `public/CNAME` containing `rarenow.online`.
+4. Commit and push.
+5. Repo → Settings → Pages → Custom domain: `rarenow.online`, then tick **Enforce HTTPS** once the certificate is issued.
 
 ## Later: own checkout
 

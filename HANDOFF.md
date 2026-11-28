@@ -1,6 +1,6 @@
 # Rare Now: handoff
 
-**Site:** rarenow.online · **Status:** built, not deployed · **Updated:** 28 November 2026
+**Live:** https://calvinchinthaka-afk.github.io/rare-now/ · **Repo:** https://github.com/calvinchinthaka-afk/rare-now (public) · **Domain later:** rarenow.online · **Updated:** 28 November 2026
 
 Rare Now sells rare and second-hand fashion, design, architecture and art books, which keeps them out of landfill. It runs on buy one, give one: every book bought sends a book to Sri Lanka. Sales go through eBay for now.
 
@@ -18,9 +18,9 @@ The `README.md` covers day-to-day tasks: adding a book, marking one sold, updati
 | Content | ⚠️ Example books and draft articles only |
 | Forms (Formspree) | ❌ Not set up or tested: endpoint is a placeholder |
 | Analytics (GA4) | ❌ Not set up or tested: no `PUBLIC_GA_ID` |
-| Git / GitHub | ❌ No repo yet |
-| Deploy | ❌ Not deployed; workflow is ready |
-| Domain / DNS | ❌ Not pointed; `public/CNAME` is set |
+| Git / GitHub | ✅ Public repo `calvinchinthaka-afk/rare-now`, branch `main` |
+| Deploy | ✅ Live on GitHub Pages; every push to `main` deploys, plus a daily rebuild |
+| Domain / DNS | ❌ rarenow.online not pointed yet; site uses the GitHub address (see §8) |
 
 ## 2. Tech
 
@@ -32,7 +32,7 @@ The `README.md` covers day-to-day tasks: adding a book, marking one sold, updati
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321 (the preview in this session uses 4323)
+npm run dev       # http://localhost:4321/rare-now/
 npm run build     # outputs dist/
 ```
 
@@ -63,7 +63,7 @@ npm run build     # outputs dist/
 | Photos | `src/assets/images/` |
 | Accent colour, fonts | top of `src/styles/global.css` |
 | GA4 ID | `.env` locally (see `.env.example`); GitHub Actions variable in production |
-| Domain | `public/CNAME` |
+| Site address (GitHub address or rarenow.online) | `USE_CUSTOM_DOMAIN` at the top of `astro.config.mjs` |
 
 **Look:** off-white paper background, black type, one muted oxblood accent `#8a3b2e`. The accent is a placeholder until the brand colours are set.
 
@@ -110,14 +110,15 @@ GA4 loads only when `PUBLIC_GA_ID` is set.
 
 ## 8. Next steps to launch
 
-1. Replace the placeholders in §5 and add real books.
-2. Create a GitHub repo, push, and turn on Pages (source: GitHub Actions).
-3. Add `PUBLIC_GA_ID` as an Actions variable.
-4. Point rarenow.online DNS at GitHub Pages (records are in `README.md`) and enable HTTPS.
-5. Test every form and check the GA4 events in GA4 → Realtime.
-6. Run `npm run build` and check mobile and desktop before announcing.
+1. Replace the placeholders in §5 and add real books, then commit and push (the site redeploys in about a minute).
+2. Add `PUBLIC_GA_ID` as an Actions variable (repo → Settings → Secrets and variables → Actions → Variables).
+3. Switch to rarenow.online: add the DNS records, set `USE_CUSTOM_DOMAIN = true`, add `public/CNAME`, push, then set the custom domain and HTTPS in repo → Settings → Pages. Full steps are in `README.md` under "Switching to rarenow.online".
+4. Test every form and check the GA4 events in GA4 → Realtime.
+5. Check mobile and desktop on the live site before announcing.
+
+**How the GitHub address works:** the site sits under `/rare-now/`. Links in pages and articles are still written from the root (`/shop`), and a small step in `astro.config.mjs` adds `/rare-now` to them after each build. Once the custom domain is on, that step switches itself off.
 
 ## 9. History
 
 - 27 Nov 2026: built in the "Team Calvin Racing website" session.
-- 28 Nov 2026: moved to this session; reinstalled packages, build passes (19 pages); local preview set up.
+- 28 Nov 2026: moved to Desktop/websites/rare now; build passes (19 pages). Pushed to GitHub and deployed to GitHub Pages at the GitHub address; links, robots.txt and share images adjusted for the `/rare-now/` path. Checked live: pages, styles, images and shop filters load.
