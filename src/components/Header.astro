@@ -1,0 +1,37 @@
+---
+const links = [
+  { href: '/shop', label: 'Shop' },
+  { href: '/mission', label: 'Mission' },
+  { href: '/sri-lanka', label: 'Sri Lanka' },
+  { href: '/donate', label: 'Donate or sell' },
+  { href: '/journal', label: 'Journal' },
+  { href: '/about', label: 'About' },
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/') || (href === '/shop' && path.startsWith('/books'));
+---
+
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
+  <div class="mx-auto max-w-7xl px-4 md:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="/" class="font-serif text-2xl tracking-tight">Rare <em class="text-accent">Now</em></a>
+    <nav class="hidden md:flex items-center gap-7 text-[13px]" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class:list={['hover:text-accent transition-colors', isActive(l.href) ? 'text-ink underline underline-offset-8 decoration-accent' : 'text-ink/70']}
+           aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <details class="md:hidden group">
+      <summary class="list-none cursor-pointer text-sm tracking-widest uppercase" aria-label="Menu">
+        <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav class="fixed left-0 right-0 top-16 bottom-0 bg-paper px-4 py-6 flex flex-col" aria-label="Mobile">
+        {links.map((l) => <a href={l.href} class="font-serif text-3xl py-3 border-b border-line">{l.label}</a>)}
+        <a href="/wholesale" class="mt-6 text-sm text-muted">Wholesale</a>
+        <a href="/zines" class="mt-2 text-sm text-muted">Zines & collaborations</a>
+        <a href="/events" class="mt-2 text-sm text-muted">Events</a>
+        <a href="/contact" class="mt-2 text-sm text-muted">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>

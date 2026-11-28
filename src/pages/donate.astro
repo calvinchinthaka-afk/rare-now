@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Form from '../components/Form.astro';
+import donate from '../assets/images/donate.jpg';
+
+const accepted = ['Fashion, design, architecture, art and photography books', 'Exhibition catalogues and monographs', 'Zines, magazines and small-press work', 'Signed, first-edition and out-of-print titles', 'Library and school surplus — we sort it all'];
+---
+
+<Base title="Donate or sell your books" description="Donate or sell your fashion, design, architecture and art books to Rare Now. Collections for schools, councils, libraries, publishers and printers. Nothing goes to landfill.">
+  <PageHeader eyebrow="Donate or sell" title="Give your books a second life." intro="Individuals and organisations welcome. We collect, sort every book properly, rehome what we can and recycle the rest responsibly." image={donate} imageAlt="Boxes of donated books">
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#individuals" class="btn btn-dark">I'm an individual</a>
+      <a href="#organisations" class="btn btn-line">I'm an organisation</a>
+    </div>
+  </PageHeader>
+
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20 grid gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="text-3xl">What we take</h2>
+      <ul class="mt-5 grid gap-2">{accepted.map((a) => <li class="flex gap-3"><span class="text-accent">—</span>{a}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="text-3xl">What happens next</h2>
+      <ol class="mt-5 grid gap-3 list-decimal pl-5 marker:text-accent">
+        <li>Tell us roughly what you have.</li>
+        <li>We arrange collection or drop-off.</li>
+        <li>Every book is sorted: sellable books are rehomed, the rest responsibly recycled.</li>
+        <li>Organisations can ask for a short note of what was rehomed.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="individuals" class="mx-auto max-w-3xl px-4 md:px-8 pt-24 scroll-mt-24">
+    <p class="eyebrow">For individuals</p>
+    <h2 class="mt-3 text-4xl">Clearing your shelves?</h2>
+    <p class="mt-3 mb-8 text-muted">Donate or sell — a few details is all we need to start.</p>
+    <Form variant="individual" submitLabel="Send details" />
+  </section>
+
+  <section id="organisations" class="mx-auto max-w-3xl px-4 md:px-8 pt-24 scroll-mt-24">
+    <p class="eyebrow">For organisations</p>
+    <h2 class="mt-3 text-4xl">Schools, councils, libraries, publishers and printers</h2>
+    <p class="mt-3 mb-8 text-muted">Surplus stock, library clear-outs, overruns and returns. We handle collection and sorting.</p>
+    <Form variant="organisation" submitLabel="Request a collection" />
+  </section>
+</Base>

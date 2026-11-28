@@ -1,0 +1,80 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookCard from '../../components/BookCard.astro';
+import { getJournal, getBooks, clusters, fmtDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getJournal();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props as { post: CollectionEntry<'journal'>; posts: CollectionEntry<'journal'>[] };
+const d = post.data;
+const { Content } = await render(post);
+const related = [
+  ...posts.filter((p) => p.id !== post.id && p.data.cluster === d.cluster),
+  ...posts.filter((p) => p.id !== post.id && p.data.cluster !== d.cluster),
+].slice(0, 3);
+// Books from the shop linked to this article's subject.
+const books = d.shopCategory
+  ? (await getBooks()).filter((b) => b.data.category === d.shopCategory && b.data.status === 'available').slice(0, 4)
+  : [];
+const ctas = {
+  shop: { text: 'Browse rare fashion, design, architecture and art books.', href: '/shop', label: 'Visit the shop' },
+  donate: { text: 'Give your books a second life — donate or sell to Rare Now.', href: '/donate', label: 'Donate or sell' },
+  organisations: { text: 'Schools, councils, libraries and publishers: we collect and sort surplus stock.', href: '/donate#organisations', label: 'Request a collection' },
+  mission: { text: 'Every book bought sends a book to Sri Lanka.', href: '/sri-lanka', label: 'See our outreach' },
+}[d.cta];
+const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  image: new URL(og.src, Astro.site).toString(),
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  author: { '@type': 'Person', name: d.author },
+  publisher: { '@id': new URL('/#store', Astro.site).toString() },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<Base title={d.title} description={d.description} image={og.src} type="article" schema={schema}>
+  <article>
+    <header class="mx-auto max-w-3xl px-4 md:px-8 pt-16">
+      <a href="/journal" class="text-sm text-muted hover:text-accent">← Journal</a>
+      <p class="eyebrow mt-8">{clusters[d.cluster]}{d.draft && ' · Draft (not on the live site)'}</p>
+      <h1 class="mt-4 text-4xl md:text-6xl">{d.title}</h1>
+      <p class="mt-5 text-xl text-muted leading-relaxed">{d.description}</p>
+      <p class="mt-6 text-sm text-muted">By <span class="text-ink">{d.author}</span> · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}</p>
+    </header>
+    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="(min-width: 1280px) 1200px, 100vw" loading="eager" class="mt-10 mx-auto max-w-6xl w-full aspect-[16/8] object-cover" />
+    <div class="mx-auto max-w-3xl px-4 md:px-8 pt-12"><div class="prose-rn"><Content /></div></div>
+  </article>
+
+  <section class="mx-auto max-w-3xl px-4 md:px-8 pt-16">
+    <div class="border-y border-ink py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <p class="font-serif text-2xl">{ctas.text}</p>
+      <a href={ctas.href} class="btn btn-dark shrink-0">{ctas.label}</a>
+    </div>
+  </section>
+
+  {books.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20">
+      <h2 class="text-3xl border-b border-ink pb-4">From the shelves</h2>
+      <div class="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-4">{books.map((b) => <BookCard book={b} />)}</div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20">
+      <h2 class="text-3xl border-b border-ink pb-4">Keep reading</h2>
+      <ul class="mt-8 grid gap-8 md:grid-cols-3">
+        {related.map((r) => <li><a href={`/journal/${r.id}`} class="group block"><p class="eyebrow">{clusters[r.data.cluster]}</p><p class="mt-2 font-serif text-2xl group-hover:text-accent">{r.data.title}</p></a></li>)}
+      </ul>
+    </section>
+  )}
+</Base>

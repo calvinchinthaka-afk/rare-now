@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { fmtDate } from '../lib/content';
+
+const all = (await getCollection('events')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const today = new Date(new Date().toDateString());
+const groups = [['Coming up', all.filter((e) => e.data.date >= today).reverse()], ['Past fairs & festivals', all.filter((e) => e.data.date < today)]] as const;
+const schema = all.filter((e) => e.data.date >= today).map((e) => ({
+  '@context': 'https://schema.org', '@type': 'Event', name: e.data.title, startDate: e.data.date.toISOString().slice(0, 10),
+  location: { '@type': 'Place', name: e.data.location }, description: e.data.summary,
+}));
+---
+
+<Base title="Events — book fairs & festivals" description="Find Rare Now at book fairs and festivals." schema={schema}>
+  <PageHeader eyebrow="Events" title="Find us in person." intro="Book festivals and fairs where you can browse the shelves for real." />
+  {groups.map(([label, list]) => (
+    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-16">
+      <h2 class="text-3xl border-b border-ink pb-4">{label}</h2>
+      {list.length === 0 ? <p class="mt-6 text-muted">Nothing listed yet.</p> : (
+        <ul class="divide-y divide-line">
+          {list.map((e) => (
+            <li class="py-8 grid gap-6 md:grid-cols-[200px_1fr_1fr] items-start">
+              <p class="font-serif text-2xl">{fmtDate(e.data.date)}</p>
+              <div>
+                <h3 class="text-2xl">{e.data.link ? <a href={e.data.link} target="_blank" rel="noopener" class="link">{e.data.title}</a> : e.data.title}</h3>
+                <p class="mt-1 text-muted">{e.data.location}</p>
+                <p class="mt-3">{e.data.summary}</p>
+              </div>
+              {e.data.photos.length > 0 && (
+                <div class="grid grid-cols-2 gap-2">{e.data.photos.slice(0, 2).map((p) => <Image src={p.src} alt={p.alt} widths={[300, 500]} sizes="(min-width: 768px) 20vw, 50vw" class="w-full aspect-square object-cover" />)}</div>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+</Base>

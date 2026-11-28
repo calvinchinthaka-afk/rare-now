@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Base title="Privacy" description="How Rare Now uses Google Analytics, forms and eBay.">
+  <PageHeader eyebrow="Privacy" title="Privacy" intro="Short and plain: what this site collects and why." />
+  <div class="mx-auto max-w-3xl px-4 pt-10 prose-rn">
+    <h2>Analytics</h2>
+    <p>This site uses <strong>Google Analytics</strong> to count visits and see which pages people read, which books people look at, and whether the "Buy on eBay" buttons and forms are used. It helps us improve the site and see which books and subjects people are interested in.</p>
+    <p>Google Analytics sets cookies and collects things like your approximate location, device and browser. It doesn't tell us who you are. Google processes this data — see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>.</p>
+
+    <h2>Turn analytics off</h2>
+    <p>You can switch analytics off for this browser at any time:</p>
+    <p><button type="button" class="btn btn-line" data-optout>Turn off analytics</button></p>
+    <p class="text-sm" data-optout-status></p>
+
+    <h2>Contact forms</h2>
+    <p>If you send a message, your name, email and message are delivered to us by <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Formspree</a>. We only use them to reply to you.</p>
+
+    <h2>Buying on eBay</h2>
+    <p>Books are sold through eBay. When you click "Buy on eBay" you leave this site, and your purchase is handled by eBay under <a href="https://www.ebay.co.uk/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy?id=4260" target="_blank" rel="noopener">eBay's privacy notice</a>.</p>
+
+    <h2>Questions</h2>
+    <p><a href="/contact">Get in touch</a> and we'll answer.</p>
+  </div>
+</Base>
+
+<script>
+  const KEY = 'rn-analytics-optout';
+  const btn = document.querySelector<HTMLButtonElement>('[data-optout]')!;
+  const status = document.querySelector<HTMLElement>('[data-optout-status]')!;
+  const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+  const render = () => {
+    const off = read();
+    btn.textContent = off ? 'Turn analytics back on' : 'Turn off analytics';
+    status.textContent = off ? 'Analytics is off in this browser.' : 'Analytics is on.';
+  };
+  btn.addEventListener('click', () => {
+    try { read() ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, '1'); } catch {}
+    render();
+  });
+  render();
+</script>

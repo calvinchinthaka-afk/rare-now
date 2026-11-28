@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ImpactCounter from '../components/ImpactCounter.astro';
+import { fmtDate } from '../lib/content';
+import hero from '../assets/images/sri-lanka.jpg';
+import photo2 from '../assets/images/sri-lanka-2.jpg';
+import calvin from '../assets/images/about/calvin.jpg';
+
+const updates = await Promise.all(
+  (await getCollection('outreach')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .map(async (u) => ({ u, Content: (await render(u)).Content })),
+);
+---
+
+<Base title="Sri Lanka outreach — buy one, give one" description="For every book bought from Rare Now, a book is donated to an outreach programme in Sri Lanka, where many of these titles are unavailable.">
+  <PageHeader eyebrow="Buy one, give one" title="Every book bought sends a book to Sri Lanka." intro="Many of the titles we find are simply unavailable in Sri Lanka. So every sale sends a book to a school or library there." image={hero} imageAlt="Books arriving in Sri Lanka" />
+
+  <div class="mt-20"><ImpactCounter /></div>
+
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20 grid gap-10 md:grid-cols-[320px_1fr] items-center">
+    <Image src={calvin} alt="Calvin, founder of Rare Now" widths={[360, 640]} sizes="(min-width: 768px) 320px, 100vw" class="w-full aspect-[4/5] object-cover" />
+    <div>
+      <p class="eyebrow">Why Sri Lanka</p>
+      <blockquote class="mt-5 font-serif text-2xl md:text-3xl leading-snug">
+        “[CALVIN: in your own words — your connection to Sri Lanka, and why getting these books there matters to you.]”
+      </blockquote>
+      <p class="mt-4 text-sm text-muted">— Calvin, founder</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24">
+    <h2 class="text-4xl md:text-5xl border-b border-ink pb-4">Partners</h2>
+    <p class="mt-6 text-lg text-muted max-w-2xl">[Partner schools, libraries or charities — names, towns and what they need. Add once confirmed.]</p>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24">
+    <h2 class="text-4xl md:text-5xl border-b border-ink pb-4">Updates</h2>
+    {updates.length === 0 ? (
+      <div class="mt-10 grid gap-10 md:grid-cols-2 items-center">
+        <Image src={photo2} alt="" widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="w-full aspect-[4/3] object-cover" />
+        <p class="font-serif text-2xl text-muted">The first deliveries are being planned. Photos and stories will appear here as books arrive.</p>
+      </div>
+    ) : (
+      <ol class="mt-10 grid gap-16">
+        {updates.map(({ u, Content }) => (
+          <li class="grid gap-8 md:grid-cols-2 items-start">
+            {u.data.photo && <Image src={u.data.photo} alt={u.data.photoAlt ?? ''} widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="w-full aspect-[4/3] object-cover" />}
+            <div>
+              <p class="eyebrow">{fmtDate(u.data.date)} · {u.data.place}</p>
+              <h3 class="mt-3 text-3xl">{u.data.title}</h3>
+              {u.data.books && <p class="mt-2 text-accent">{u.data.books} books delivered</p>}
+              <div class="prose-rn mt-4 !text-lg"><Content /></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20"><a href="/shop" class="btn btn-dark">Buy a book, give a book</a></section>
+</Base>

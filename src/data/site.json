@@ -1,0 +1,26 @@
+{
+  "name": "Rare Now",
+  "headline": "Rare books, second lives.",
+  "tagline": "Rare and second-hand books on fashion, design, architecture and art — saved from landfill and given a second life.",
+  "description": "Rare Now finds rare and second-hand fashion, design, architecture and art books a new home before they reach landfill. Buy one, give one: every book bought sends a book to Sri Lanka.",
+
+  "formEndpoint": "https://formspree.io/f/YOUR_FORM_ID",
+  "ebayShop": "https://www.ebay.co.uk/str/YOUR_SHOP_NAME",
+  "email": "",
+
+  "impact": {
+    "rehomed": 0,
+    "sentToSriLanka": 0,
+    "recycled": 0,
+    "updated": "November 2026",
+    "note": "Update these numbers by hand. They show on the home, mission and Sri Lanka pages."
+  },
+
+  "categories": ["Fashion", "Design", "Architecture", "Art", "Photography", "Zines"],
+  "tags": ["Rare", "Signed", "First Edition", "Zine", "Last Copy"],
+
+  "socials": [
+    { "name": "Instagram", "url": "https://www.instagram.com/YOUR_HANDLE" },
+    { "name": "eBay", "url": "https://www.ebay.co.uk/str/YOUR_SHOP_NAME" }
+  ]
+}

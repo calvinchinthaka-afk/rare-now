@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getJournal, clusters, fmtDate } from '../../lib/content';
+const posts = await getJournal();
+const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluster === c));
+---
+
+<Base title="Journal" description="Collecting rare fashion and art books, book care, zines, donating books and what happens to unwanted books — from Rare Now.">
+  <PageHeader eyebrow="Journal" title="Notes from the shelves." intro="Collecting, caring for and rehoming books — written from real stock." />
+  {posts.length === 0 ? <p class="mx-auto max-w-7xl px-4 md:px-8 pt-12 text-muted">First articles coming soon.</p> : used.map((c) => (
+    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-16">
+      <h2 class="text-3xl border-b border-ink pb-4">{clusters[c]}</h2>
+      <ul class="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.filter((p) => p.data.cluster === c).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar)).map((p) => (
+          <li><a href={`/journal/${p.id}`} class="group block">
+            <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="w-full aspect-[16/10] object-cover" />
+            <p class="mt-4 eyebrow">{p.data.pillar && <span class="text-accent">Guide · </span>}{fmtDate(p.data.date)}{p.data.draft && <span class="ml-2 text-accent">Draft</span>}</p>
+            <h3 class="mt-2 font-serif text-2xl group-hover:text-accent">{p.data.title}</h3>
+            <p class="mt-2 text-sm text-muted">{p.data.description}</p>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

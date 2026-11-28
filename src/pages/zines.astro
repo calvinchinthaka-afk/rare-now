@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Form from '../components/Form.astro';
+import BookCard from '../components/BookCard.astro';
+import { getBooks } from '../lib/content';
+import img from '../assets/images/zines.jpg';
+const zines = (await getBooks()).filter((b) => b.data.category === 'Zines' && b.data.status === 'available').slice(0, 4);
+---
+
+<Base title="Zines & collaborations" description="Rare Now stocks zines and small-press work and collaborates with fashion photographers, designers and creative directors. Submit your work.">
+  <PageHeader eyebrow="Zines & collaborations" title="Made small, kept close." intro="We stock zines and small-press work, and collaborate with fashion photographers, designers and creative directors. Send us yours." image={img} imageAlt="A stack of zines" />
+  {zines.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20">
+      <h2 class="text-3xl border-b border-ink pb-4">In stock</h2>
+      <div class="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-4">{zines.map((b) => <BookCard book={b} />)}</div>
+    </section>
+  )}
+  <section class="mx-auto max-w-3xl px-4 md:px-8 pt-24">
+    <h2 class="text-4xl">Submit your work</h2>
+    <p class="mt-3 mb-8 text-muted">Zine makers, photographers, designers, creative directors — tell us what you're making.</p>
+    <Form variant="collab" submitLabel="Send submission" />
+  </section>
+</Base>

@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import BookCard from '../components/BookCard.astro';
+import { getBooks } from '../lib/content';
+import site from '../data/site.json';
+
+const books = await getBooks();
+const available = books.filter((b) => b.data.status === 'available').length;
+---
+
+<Base title="Shop rare fashion, design, architecture and art books" description="Rare and second-hand books on fashion, design, architecture, art and photography, plus zines. Signed copies, first editions and last copies. Buy one, give one.">
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-14 md:pt-20">
+    <p class="eyebrow">Shop · {available} {available === 1 ? 'book' : 'books'} available</p>
+    <h1 class="mt-4 text-5xl md:text-7xl">The shelves</h1>
+  </section>
+
+  <!-- Filters (work without JavaScript too: everything is just shown) -->
+  <section class="sticky top-16 z-30 bg-paper/95 backdrop-blur border-b border-line mt-10" data-filters>
+    <div class="mx-auto max-w-7xl px-4 md:px-8 py-4 grid gap-3">
+      <div class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="Category">
+        {['All', ...site.categories].map((c) => (
+          <button type="button" data-category-btn={c} aria-pressed={c === 'All' ? 'true' : 'false'}
+            class="shrink-0 px-4 py-2 border border-line text-sm aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink hover:border-ink">{c}</button>
+        ))}
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Tags">
+          {site.tags.map((t) => (
+            <button type="button" data-tag-btn={t} aria-pressed="false" class="tag !py-1.5 aria-pressed:bg-ink aria-pressed:text-paper hover:bg-paper-2">{t}</button>
+          ))}
+        </div>
+        <label class="inline-flex items-center gap-2 ml-auto">
+          <span class="text-muted">Sort</span>
+          <select class="border border-line bg-transparent px-2 py-1.5" data-sort>
+            <option value="new">Just in</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+        <label class="inline-flex items-center gap-2 text-muted"><input type="checkbox" data-show-sold /> Show found a new home</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-10">
+    <div class="grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-3 lg:grid-cols-4" data-grid>
+      {books.map((b, i) => <BookCard book={b} eager={i < 4} />)}
+    </div>
+    <p class="hidden mt-10 text-muted" data-empty>No books match — try another filter, or <a href="/donate" class="link">tell us what you're looking for</a>.</p>
+  </section>
+</Base>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('[data-book-card]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const catBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-category-btn]')];
+  const tagBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-tag-btn]')];
+  const sortSel = document.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const soldBox = document.querySelector<HTMLInputElement>('[data-show-sold]')!;
+
+  const params = new URLSearchParams(location.search);
+  let category = params.get('category') ?? 'All';
+  const tags = new Set(params.getAll('tag'));
+
+  const apply = () => {
+    catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.categoryBtn === category)));
+    tagBtns.forEach((b) => b.setAttribute('aria-pressed', String(tags.has(b.dataset.tagBtn!))));
+    const sorted = [...cards].sort((a, b) => {
+      if (sortSel.value === 'low') return Number(a.dataset.price) - Number(b.dataset.price);
+      if (sortSel.value === 'high') return Number(b.dataset.price) - Number(a.dataset.price);
+      return Number(b.dataset.added) - Number(a.dataset.added);
+    });
+    let shown = 0;
+    sorted.forEach((c) => {
+      const cardTags = (c.dataset.tags ?? '').split('|');
+      const ok =
+        (category === 'All' || c.dataset.category === category) &&
+        [...tags].every((t) => cardTags.includes(t)) &&
+        (soldBox.checked || c.dataset.status !== 'sold');
+      c.hidden = !ok;
+      if (ok) shown++;
+      grid.appendChild(c);
+    });
+    empty.classList.toggle('hidden', shown > 0);
+    const q = new URLSearchParams();
+    if (category !== 'All') q.set('category', category);
+    tags.forEach((t) => q.append('tag', t));
+    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+  };
+
+  catBtns.forEach((b) => b.addEventListener('click', () => { category = b.dataset.categoryBtn!; apply(); }));
+  tagBtns.forEach((b) => b.addEventListener('click', () => { const t = b.dataset.tagBtn!; tags.has(t) ? tags.delete(t) : tags.add(t); apply(); }));
+  sortSel.addEventListener('change', apply);
+  soldBox.addEventListener('change', apply);
+  apply();
+</script>

@@ -1,0 +1,111 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookCard from '../../components/BookCard.astro';
+import { getBooks, gbp } from '../../lib/content';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const books = await getBooks();
+  return books.map((book) => ({ params: { id: book.id }, props: { book, books } }));
+}
+const { book, books } = Astro.props as { book: CollectionEntry<'books'>; books: CollectionEntry<'books'>[] };
+const d = book.data;
+const sold = d.status === 'sold';
+const { Content } = await render(book);
+const more = books.filter((b) => b.id !== book.id && b.data.category === d.category && b.data.status === 'available').slice(0, 4);
+const og = await getImage({ src: d.photos[0].src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const imageUrl = new URL(og.src, Astro.site).toString();
+
+// Book + Product markup so Google can show price and availability.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['Book', 'Product'],
+  name: d.title,
+  author: { '@type': 'Person', name: d.author },
+  ...(d.publisher ? { publisher: { '@type': 'Organization', name: d.publisher } } : {}),
+  ...(d.year ? { datePublished: String(d.year) } : {}),
+  ...(d.isbn ? { isbn: d.isbn } : {}),
+  genre: d.category,
+  image: imageUrl,
+  description: d.conditionNote,
+  offers: {
+    '@type': 'Offer',
+    price: d.price,
+    priceCurrency: 'GBP',
+    itemCondition: d.condition === 'As new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
+    availability: sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+    url: new URL(Astro.url.pathname, Astro.site).toString(),
+    seller: { '@id': new URL('/#store', Astro.site).toString() },
+  },
+};
+const details = [
+  ['Author', d.author],
+  ['Publisher', d.publisher],
+  ['Year', d.year?.toString()],
+  ['Category', d.category],
+  ['Condition', d.condition],
+  ['ISBN', d.isbn],
+].filter(([, v]) => v) as [string, string][];
+---
+
+<Base title={`${d.title} by ${d.author}`} description={`${d.title} by ${d.author}${d.year ? ` (${d.year})` : ''}. ${d.condition}. ${d.tags.join(', ')}. ${sold ? 'Found a new home.' : gbp(d.price) + ' — buy one, give one.'}`} image={og.src} type="product" schema={schema}>
+  <div class="mx-auto max-w-7xl px-4 md:px-8 pt-8">
+    <a href={`/shop?category=${encodeURIComponent(d.category)}`} class="text-sm text-muted hover:text-accent">← {d.category}</a>
+  </div>
+
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-6 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+    <!-- Photos: cover, spine, spreads, wear -->
+    <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:gap-4 sm:grid-cols-2 sm:overflow-visible" aria-label="Photos — swipe for more">
+      {d.photos.map((p, i) => (
+        <Image src={p.src} alt={p.alt} widths={[500, 900, 1300]} sizes={i === 0 ? '(min-width: 1024px) 55vw, 100vw' : '(min-width: 1024px) 27vw, 50vw'}
+          loading={i === 0 ? 'eager' : 'lazy'} class:list={['shrink-0 w-[85%] sm:w-full snap-center object-cover bg-paper-2 aspect-[4/5]', i === 0 ? 'sm:col-span-2' : 'sm:aspect-square']} />
+      ))}
+    </div>
+
+    <div class="lg:sticky lg:top-24 self-start">
+      {d.tags.length > 0 && <p class="flex flex-wrap gap-1.5">{d.tags.map((t) => <span class:list={['tag', t === 'Last Copy' && 'tag-accent']}>{t}</span>)}</p>}
+      <h1 class="mt-4 text-4xl md:text-6xl">{d.title}</h1>
+      <p class="mt-3 text-lg text-muted">{d.author}{d.year && `, ${d.year}`}</p>
+
+      {sold ? (
+        <div class="mt-8 border border-ink p-6">
+          <p class="font-serif text-3xl"><em>Found a new home.</em></p>
+          <p class="mt-2 text-sm text-muted">This copy has sold — and a book went to Sri Lanka with it. Looking for something similar?</p>
+          <a href={`/shop?category=${encodeURIComponent(d.category)}`} class="btn btn-line mt-5">More {d.category.toLowerCase()} books</a>
+        </div>
+      ) : (
+        <div class="mt-8">
+          <p class="font-serif text-4xl">{gbp(d.price)}</p>
+          {d.ebayUrl
+            ? <a href={d.ebayUrl} target="_blank" rel="noopener" class="btn btn-dark w-full mt-5 !py-5 text-sm" data-track="ebay_click" data-book={book.id}>Buy on eBay</a>
+            : <a href="/contact" class="btn btn-dark w-full mt-5 !py-5">Ask about this book</a>}
+          <p class="mt-3 text-sm text-muted"><span class="text-accent">Buy one, give one</span> — this purchase sends a book to Sri Lanka.</p>
+        </div>
+      )}
+
+      {d.whySpecial && <blockquote class="mt-10 font-serif text-2xl italic leading-snug">“{d.whySpecial}”<footer class="mt-2 not-italic text-sm text-muted font-sans">— Calvin</footer></blockquote>}
+
+      <div class="mt-10">
+        <h2 class="eyebrow !text-ink">Condition</h2>
+        <p class="mt-2">{d.condition}. {d.conditionNote}</p>
+      </div>
+
+      <dl class="mt-8 border-t border-line">
+        {details.map(([k, v]) => (
+          <div class="grid grid-cols-[120px_1fr] gap-3 py-3 border-b border-line text-sm"><dt class="text-muted">{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+
+      <div class="prose-rn mt-8 !text-lg"><Content /></div>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24">
+      <h2 class="text-3xl border-b border-ink pb-4">More {d.category.toLowerCase()}</h2>
+      <div class="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-4">{more.map((b) => <BookCard book={b} />)}</div>
+    </section>
+  )}
+</Base>

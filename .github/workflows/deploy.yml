@@ -1,0 +1,37 @@
+# GitHub Pages: builds and deploys on every push to main, plus daily so past events move automatically.
+# Repo → Settings → Pages → Source: "GitHub Actions". Custom domain comes from public/CNAME (rarenow.online).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v4
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

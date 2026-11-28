@@ -1,0 +1,24 @@
+---
+// Calm impact numbers. Edit them in src/data/site.json → impact.
+import site from '../data/site.json';
+interface Props { showRecycled?: boolean }
+const { showRecycled = false } = Astro.props;
+const i = site.impact;
+const items = [
+  { n: i.rehomed, label: 'Books given a new home' },
+  { n: i.sentToSriLanka, label: 'Books sent to Sri Lanka' },
+  ...(showRecycled ? [{ n: i.recycled, label: 'Unsellable books responsibly recycled' }] : []),
+];
+---
+
+<section aria-label="Our impact" class="border-y border-line">
+  <dl class:list={['mx-auto max-w-7xl px-4 md:px-8 py-10 grid gap-8', showRecycled ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
+    {items.map((x) => (
+      <div>
+        <dd class="font-serif text-6xl md:text-7xl tabular-nums">{x.n.toLocaleString('en-GB')}</dd>
+        <dt class="mt-2 eyebrow !text-ink">{x.label}</dt>
+      </div>
+    ))}
+  </dl>
+  <p class="mx-auto max-w-7xl px-4 md:px-8 pb-6 text-xs text-muted">Running total, updated {i.updated}.</p>
+</section>

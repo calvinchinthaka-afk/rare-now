@@ -1,0 +1,66 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f6f3ec;
+  --color-paper-2: #ece7dc;
+  --color-ink: #161513;
+  --color-muted: #6b665d;
+  --color-line: #d9d3c6;
+  /* One muted accent. TODO: confirm once the logo and brand colours are set. */
+  --color-accent: #8a3b2e;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.05; letter-spacing: -0.015em; }
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+}
+
+@layer components {
+  .eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-muted); }
+  .tag {
+    display: inline-block; font-size: .65rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    padding: .25rem .55rem; border: 1px solid currentColor; border-radius: 2px; line-height: 1;
+  }
+  .tag-strong { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+  .tag-accent { color: var(--color-accent); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    padding: 1rem 1.6rem; border: 1px solid var(--color-ink); transition: background .2s, color .2s;
+  }
+  .btn-dark { background: var(--color-ink); color: var(--color-paper); }
+  .btn-dark:hover { background: var(--color-accent); border-color: var(--color-accent); }
+  .btn-line:hover { background: var(--color-ink); color: var(--color-paper); }
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .link:hover { color: var(--color-accent); }
+
+  .prose-rn { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.65; max-width: 64ch; color: #2a2824; }
+  .prose-rn > * + * { margin-top: .9em; }
+  .prose-rn h2 { font-size: 1.9rem; margin-top: 1.6em; color: var(--color-ink); }
+  .prose-rn h3 { font-size: 1.4rem; margin-top: 1.3em; }
+  .prose-rn a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-accent); }
+  .prose-rn ul { list-style: disc; padding-left: 1.2em; }
+  .prose-rn ol { list-style: decimal; padding-left: 1.3em; }
+  .prose-rn li::marker { color: var(--color-accent); }
+  .prose-rn blockquote { border-left: 2px solid var(--color-accent); padding-left: 1em; font-style: italic; color: var(--color-muted); }
+  .prose-rn table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: .95rem; display: block; overflow-x: auto; }
+  .prose-rn th { text-align: left; border-bottom: 1px solid var(--color-ink); padding: .5em .7em; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+  .prose-rn td { border-bottom: 1px solid var(--color-line); padding: .55em .7em; vertical-align: top; }
+
+  .field { font-weight: 400; text-transform: none; letter-spacing: normal; width: 100%; background: #fffdf8; border: 1px solid var(--color-line); padding: .8rem .9rem; font-size: 1rem; color: var(--color-ink); }
+  .field:focus { border-color: var(--color-ink); outline: none; }
+  .label { display: grid; gap: .4rem; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

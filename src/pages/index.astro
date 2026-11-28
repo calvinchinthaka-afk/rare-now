@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BookCard from '../components/BookCard.astro';
+import ImpactCounter from '../components/ImpactCounter.astro';
+import { getBooks, gbp } from '../lib/content';
+import site from '../data/site.json';
+import hero from '../assets/images/hero.jpg';
+
+const books = await getBooks();
+const latest = books.filter((b) => b.data.status === 'available').slice(0, 8);
+const featured = books.filter((b) => b.data.featured && b.data.status === 'available').slice(0, 3);
+---
+
+<Base>
+  <!-- Hero: one large book photograph, lots of air -->
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-10 md:pt-16 grid gap-10 md:grid-cols-[1fr_1.15fr] items-center">
+    <div class="order-2 md:order-1">
+      <p class="eyebrow">Fashion · Design · Architecture · Art</p>
+      <h1 class="mt-5 text-6xl md:text-8xl leading-[.95]">Rare books,<br /><em>second lives.</em></h1>
+      <p class="mt-7 text-lg text-muted max-w-md leading-relaxed">{site.tagline}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/shop" class="btn btn-dark">Browse the shop</a>
+        <a href="/donate" class="btn btn-line">Donate your books</a>
+      </div>
+    </div>
+    <Image src={hero} alt="A rare book photographed open on a spread" widths={[640, 1000, 1400, 1920]} sizes="(min-width: 768px) 55vw, 100vw"
+      loading="eager" fetchpriority="high" class="order-1 md:order-2 w-full aspect-[4/3] md:aspect-[5/4] object-cover" />
+  </section>
+
+  <!-- Buy one, give one -->
+  <section class="mt-20 bg-ink text-paper">
+    <div class="mx-auto max-w-7xl px-4 md:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <p class="font-serif text-2xl md:text-3xl"><em>Buy one, give one.</em> Every book you buy sends a book to Sri Lanka.</p>
+      <a href="/sri-lanka" class="text-xs tracking-[.18em] uppercase underline underline-offset-8 decoration-accent hover:text-accent shrink-0">See where they go</a>
+    </div>
+  </section>
+
+  <!-- Latest drops -->
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20">
+    <div class="flex items-end justify-between gap-4 border-b border-ink pb-4">
+      <h2 class="text-4xl md:text-5xl">Latest drops</h2>
+      <a href="/shop" class="text-sm link">View all</a>
+    </div>
+    {latest.length === 0 ? <p class="mt-8 text-muted">New books arriving soon.</p> : (
+      <div class="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {latest.map((b, i) => <BookCard book={b} eager={i < 4} />)}
+      </div>
+    )}
+  </section>
+
+  <!-- Featured rare finds -->
+  {featured.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24">
+      <p class="eyebrow">Featured</p>
+      <h2 class="mt-3 text-4xl md:text-5xl">Rare finds</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-3">
+        {featured.map((b) => (
+          <a href={`/books/${b.id}`} class="group block">
+            <Image src={b.data.photos[0].src} alt={b.data.photos[0].alt} widths={[400, 700]} sizes="(min-width: 768px) 33vw, 100vw" class="w-full aspect-[4/5] object-cover bg-paper-2" />
+            <p class="mt-4 flex flex-wrap gap-1.5">{b.data.tags.map((t) => <span class="tag">{t}</span>)}</p>
+            <h3 class="mt-3 font-serif text-2xl group-hover:text-accent">{b.data.title}</h3>
+            {b.data.whySpecial && <p class="mt-2 font-serif italic text-muted">“{b.data.whySpecial}”</p>}
+            <p class="mt-2 text-sm">{gbp(b.data.price)}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Mission line + impact -->
+  <section class="mx-auto max-w-4xl px-4 md:px-8 pt-28 text-center">
+    <p class="eyebrow">Our mission</p>
+    <p class="mt-6 font-serif text-3xl md:text-5xl leading-tight">Give unwanted books a new home before they reach landfill — and keep knowledge <em>tangible</em> in a digital age.</p>
+    <a href="/mission" class="mt-8 inline-block text-sm link">Read our mission</a>
+  </section>
+  <div class="mt-16"><ImpactCounter /></div>
+
+  <!-- Donate prompt -->
+  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20 grid gap-6 md:grid-cols-2">
+    <a href="/donate#individuals" class="group border border-line p-8 md:p-10 hover:border-ink transition-colors">
+      <p class="eyebrow">For individuals</p>
+      <h3 class="mt-3 text-3xl group-hover:text-accent">Clearing your shelves?</h3>
+      <p class="mt-3 text-muted">Donate or sell your art, design and fashion books.</p>
+    </a>
+    <a href="/donate#organisations" class="group border border-line p-8 md:p-10 hover:border-ink transition-colors">
+      <p class="eyebrow">For organisations</p>
+      <h3 class="mt-3 text-3xl group-hover:text-accent">Schools, councils, libraries, publishers</h3>
+      <p class="mt-3 text-muted">We collect surplus stock and sort every book properly.</p>
+    </a>
+  </section>
+</Base>
