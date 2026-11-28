@@ -6,7 +6,7 @@ Static site for Rare Now, built with [Astro](https://astro.build) + Tailwind CSS
 
 ```bash
 npm install        # first time only
-npm run dev        # http://localhost:4321/rare-now/, live-reloads as you edit
+npm run dev        # http://localhost:4321, live-reloads as you edit
 npm run build      # builds the finished site into dist/
 ```
 
@@ -104,17 +104,13 @@ Donate (individuals), donate (organisations), wholesale, zines/collaborations an
 
 ## Hosting (GitHub Pages)
 
-The site is live at **https://calvinchinthaka-afk.github.io/rare-now/**, from the repo [calvinchinthaka-afk/rare-now](https://github.com/calvinchinthaka-afk/rare-now). Every push to `main` rebuilds and deploys it (about a minute), and it also rebuilds daily.
+The site is live at **https://rarenow.online**. Every push to `main` rebuilds and deploys it (about a minute), and it also rebuilds daily.
 
-### Switching to rarenow.online
+DNS records for the domain:
+- four `A` records for `rarenow.online`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `CNAME` for `www` → `calvinchinthaka-afk.github.io`
 
-1. At your domain registrar, add DNS records for the apex domain pointing to GitHub Pages:
-   - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - optionally `CNAME` for `www` → `calvinchinthaka-afk.github.io`
-2. In `astro.config.mjs`, set `USE_CUSTOM_DOMAIN = true`.
-3. Create `public/CNAME` containing `rarenow.online`.
-4. Commit and push.
-5. Repo → Settings → Pages → Custom domain: `rarenow.online`, then tick **Enforce HTTPS** once the certificate is issued.
+`public/CNAME` contains `rarenow.online`, and `USE_CUSTOM_DOMAIN` is `true` in `astro.config.mjs`.
 
 ## Later: own checkout
 

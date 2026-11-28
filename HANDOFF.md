@@ -1,6 +1,6 @@
 # Rare Now: handoff
 
-**Live:** https://calvinchinthaka-afk.github.io/rare-now/ · **Repo:** https://github.com/calvinchinthaka-afk/rare-now (public) · **Domain later:** rarenow.online · **Updated:** 28 November 2026
+**Live:** https://rarenow.online · **Repo:** https://github.com/calvinchinthaka-afk/rare-now (public) · **Updated:** 28 November 2026
 
 Rare Now sells rare and second-hand fashion, design, architecture and art books, which keeps them out of landfill. It runs on buy one, give one: every book bought sends a book to Sri Lanka. Sales go through eBay for now.
 
@@ -20,7 +20,7 @@ The `README.md` covers day-to-day tasks: adding a book, marking one sold, updati
 | Analytics (GA4) | ❌ Not set up or tested: no `PUBLIC_GA_ID` |
 | Git / GitHub | ✅ Public repo `calvinchinthaka-afk/rare-now`, branch `main` |
 | Deploy | ✅ Live on GitHub Pages; every push to `main` deploys, plus a daily rebuild |
-| Domain / DNS | ❌ rarenow.online not pointed yet; site uses the GitHub address (see §8) |
+| Domain / DNS | ✅ rarenow.online points at GitHub Pages (records in README "Hosting") |
 
 ## 2. Tech
 
@@ -32,7 +32,7 @@ The `README.md` covers day-to-day tasks: adding a book, marking one sold, updati
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/rare-now/
+npm run dev       # http://localhost:4321
 npm run build     # outputs dist/
 ```
 
@@ -112,13 +112,11 @@ GA4 loads only when `PUBLIC_GA_ID` is set.
 
 1. Replace the placeholders in §5 and add real books, then commit and push (the site redeploys in about a minute).
 2. Add `PUBLIC_GA_ID` as an Actions variable (repo → Settings → Secrets and variables → Actions → Variables).
-3. Switch to rarenow.online: add the DNS records, set `USE_CUSTOM_DOMAIN = true`, add `public/CNAME`, push, then set the custom domain and HTTPS in repo → Settings → Pages. Full steps are in `README.md` under "Switching to rarenow.online".
-4. Test every form and check the GA4 events in GA4 → Realtime.
-5. Check mobile and desktop on the live site before announcing.
-
-**How the GitHub address works:** the site sits under `/rare-now/`. Links in pages and articles are still written from the root (`/shop`), and a small step in `astro.config.mjs` adds `/rare-now` to them after each build. Once the custom domain is on, that step switches itself off.
+3. Test every form and check the GA4 events in GA4 → Realtime.
+4. Check mobile and desktop on the live site before announcing.
 
 ## 9. History
 
 - 27 Nov 2026: built in the "Team Calvin Racing website" session.
 - 28 Nov 2026: moved to Desktop/websites/rare now; build passes (19 pages). Pushed to GitHub and deployed to GitHub Pages at the GitHub address; links, robots.txt and share images adjusted for the `/rare-now/` path. Checked live: pages, styles, images and shop filters load.
+- 28 Nov 2026: pointed rarenow.online at GitHub Pages and switched the site to the custom domain.
