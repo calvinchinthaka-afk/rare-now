@@ -2,12 +2,22 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Form from '../components/Form.astro';
-import img from '../assets/images/wholesale.jpg';
+import Spines from '../components/Spines.astro';
+const buyers = [
+  ['Bookshops', 'Boxes chosen by subject, so you can fill a gap on your shelves.'],
+  ['Dealers', 'Mixed boxes to sort through yourself.'],
+  ['Gallery shops', 'Art, design and photography titles that suit your programme.'],
+  ['Prop and set hire', 'Books by look, colour, size or period. Tell us what the shot needs.'],
+];
 ---
 
 <Base title="Wholesale" description="Bulk second-hand and rare books for bookshops, dealers, galleries and prop hire. Fashion, design, architecture, art and general stock.">
-  <PageHeader eyebrow="Wholesale" title="Books by the box." intro="Bulk stock for bookshops, dealers, gallery shops and prop and set hire — curated by subject or mixed." image={img} imageAlt="Boxes of books ready for wholesale" />
-  <section class="mx-auto max-w-3xl px-4 md:px-8 pt-20">
-    <Form variant="wholesale" submitLabel="Send enquiry" />
+  <PageHeader title="Books by the box" intro="Bulk stock for bookshops, dealers, gallery shops and prop hire, chosen by subject or mixed." art="wholesale" tone="#f9d34c">
+    <a href="#enquire" class="btn mt-7">Ask for a box</a>
+  </PageHeader>
+  <section class="sec"><h2>Who buys from us</h2><Spines items={buyers} /></section>
+  <section class="sec split" id="enquire" style="padding-top:0">
+    <div><h2>Tell us what you need</h2><p>Subjects, rough quantity and budget are enough for us to start looking.</p></div>
+    <div class="panel"><Form variant="wholesale" submitLabel="Send enquiry" /></div>
   </section>
 </Base>

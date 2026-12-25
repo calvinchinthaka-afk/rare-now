@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import GuideCards from '../components/GuideCards.astro';
+interface Props { title: string; seoTitle?: string; description: string; short: string; art: string; tone: string; toc: string[][]; faq: string[][] }
+const { title, seoTitle = title, description, short, art, tone, toc, faq } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const store = { '@id': new URL('/#store', Astro.site).toString() };
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: seoTitle, description, inLanguage: 'en-GB', datePublished: '2026-12-25', url, author: store, publisher: store },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={seoTitle} description={description} type="article" schema={schema}>
+  <PageHeader title={title} intro={short} art={art} tone={tone} />
+  <slot name="tool" />
+  <div class="body">
+    <nav class="toc" aria-label="On this page">{[...toc, ['faq', 'Questions']].map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+    <article class="guide">
+      <slot />
+      <h2 id="faq">Questions</h2>
+      {faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+    </article>
+  </div>
+  <section class="sec" style="background:#f0f0f0"><h2>More guides</h2><GuideCards skip={Astro.url.pathname} /></section>
+</Base>

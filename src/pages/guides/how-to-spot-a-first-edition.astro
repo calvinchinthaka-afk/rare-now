@@ -1,0 +1,72 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const toc = [['page', 'Find the right page'], ['line', 'Read the number line'], ['none', 'If there’s no number line'], ['club', 'Book club copies'], ['jacket', 'The dust jacket'], ['value', 'Is it worth anything?']];
+const faq = [
+  ['What does 10 9 8 7 6 5 4 3 2 1 mean in a book?', 'It’s a number line. The lowest number usually tells you the printing, so a line that includes 1 usually means a first printing.'],
+  ['Does “First published 1998” mean it’s a first edition?', 'Not by itself. Later printings often keep that line. Look for a number line, or a note such as “Reprinted 1999”, on the same page.'],
+  ['Are all first editions valuable?', 'No. Every book has a first edition, and most were never rare. The price depends on who wants it, how many survive and what condition it’s in.'],
+];
+---
+<Guide title="How to spot a first edition" description="How to tell if a book is a first edition: read the number line on the copyright page, check for reprint notes, and spot book club copies. With a number line reader."
+  short="Open the copyright page and look for a row of numbers. The lowest number is usually the printing, so a 1 usually means a first printing. Then check for reprint notes and book club marks." art="first" tone="#f7a8d4" toc={toc} faq={faq}>
+  <section class="sorter reader" slot="tool">
+    <h2>Read your number line</h2>
+    <label for="nl">Type the row of numbers from the copyright page</label>
+    <input id="nl" inputmode="numeric" autocomplete="off" value="10 9 8 7 6 5 4 3 2 1" />
+    <div class="ans" aria-live="polite"></div>
+  </section>
+
+  <h2 id="page">Find the right page</h2>
+  <p>It’s called the copyright page. It’s usually on the back of the title page, though some art books put it at the very end. It has the publisher’s address, the copyright line and the ISBN if there is one.</p>
+
+  <h2 id="line">Read the number line</h2>
+  <p>Many modern publishers print a row of numbers. It can run up, down or from both ends to the middle. The order doesn’t matter. The <a href="https://www.abaa.org/articles/identifying-first-editions">lowest number is the printing</a>.</p>
+  <ul>
+    <li><b>10 9 8 7 6 5 4 3 2 1</b> is a first printing.</li>
+    <li><b>1 3 5 7 9 10 8 6 4 2</b> is a first printing too.</li>
+    <li><b>10 9 8 7 6 5 4 3</b> is a third printing.</li>
+    <li><b>88 89 90 91 92 10 9 8 7 6</b> is a sixth printing, from 1988. The bigger numbers are years.</li>
+  </ul>
+  <p>Believe the numbers over the words. Publishers sometimes leave “First Edition” on the page when they print more copies. One well-known exception is Random House: until about 2003, a book that said “First Edition” with a line starting at 2 <a href="https://www.ioba.org/article-identifying-first-editions">was a first printing</a>.</p>
+
+  <h2 id="none">If there’s no number line</h2>
+  <p>Look for “First published” with a date and nothing after it. If the page also says “Reprinted” or “Second impression”, it’s a later copy.</p>
+  <p>There’s no single rule, because <a href="https://ilab.org/article/first-edition-identification-by-publisher">each publisher did it differently</a>. Art books, exhibition catalogues and zines often say nothing at all. Many were only printed once. Compare yours with a bookseller’s description of the same book.</p>
+
+  <h2 id="club">Book club copies</h2>
+  <p>Book clubs printed their own cheaper versions, which can look very like the real thing. Signs to check, mostly on American books:</p>
+  <ul>
+    <li>“Book Club Edition” on the jacket flap</li>
+    <li>no price on the jacket</li>
+    <li>a small dent or dot pressed into the bottom corner of the back cover</li>
+    <li>a smaller, lighter book than the shop version</li>
+  </ul>
+  <p>One sign alone doesn’t prove it. Some small presses never print a price.</p>
+
+  <h2 id="jacket">The dust jacket</h2>
+  <p>Keep it, even if it’s torn. For many modern books, a copy with its first jacket is worth far more than one without. Don’t tape tears, because tape stains the paper. A clear loose cover protects it better.</p>
+
+  <h2 id="value">Is it worth anything?</h2>
+  <p>Look up what copies have sold for, not what sellers are asking. On eBay, search for the title and turn on the “Sold items” filter. Compare the same edition in similar condition.</p>
+  <p>If you think you have something special, <a href="/contact">ask us</a>. Tell us the title, the publisher, the date and what the number line says.</p>
+</Guide>
+<script>
+  const box = document.querySelector<HTMLInputElement>('#nl')!;
+  const out = document.querySelector<HTMLElement>('.reader .ans')!;
+  const nth = (n: number) => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+  const say = (head: string, text: string) => { const b = document.createElement('b'); b.textContent = head; out.replaceChildren(b, text); };
+  const read = () => {
+    let parts: string[] = box.value.match(/\d+/g) ?? [];
+    if (parts.length === 1 && parts[0].length > 4) parts = parts[0].match(/10|\d/g) ?? []; // typed without spaces
+    // Leave out years: 1998, or two-digit ones such as 05.
+    const nums = parts.filter((x) => !/^0/.test(x) && x.length < 3).map(Number);
+    if (nums.length === 0) return say('Type the numbers you can see.', 'For example: 10 9 8 7 6 5 4 3 2 1');
+    const low = Math.min(...nums);
+    if (nums.length < 3) return say('That’s too short to be sure.', 'A number line usually has at least three or four numbers. Type the whole row.');
+    if (low > 30) return say('These look like years.', 'Check for a second set of smaller numbers in the same row.');
+    if (low === 1) return say('Probably a first printing.', 'The row includes 1. Now check that nothing on the page says “Reprinted”, and look for book club marks.');
+    say(`Probably the ${nth(low)} printing.`, `The lowest number is ${low}. If it’s an older Random House book that says “First Edition”, read the exception below.`);
+  };
+  box.addEventListener('input', read);
+  read();
+</script>

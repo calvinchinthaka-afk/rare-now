@@ -17,7 +17,7 @@ const available = books.filter((b) => b.data.status === 'available').length;
       <div class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="Category">
         {['All', ...site.categories].map((c) => (
           <button type="button" data-category-btn={c} aria-pressed={c === 'All' ? 'true' : 'false'}
-            class="shrink-0 px-4 py-2 border border-line text-sm aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink hover:border-ink">{c}</button>
+            class="toggle shrink-0 px-4 py-2 border border-line text-sm aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink hover:border-ink">{c}</button>
         ))}
       </div>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -28,7 +28,7 @@ const available = books.filter((b) => b.data.status === 'available').length;
         </div>
         <label class="inline-flex items-center gap-2 ml-auto">
           <span class="text-muted">Sort</span>
-          <select class="border border-line bg-transparent px-2 py-1.5" data-sort>
+          <select class="rounded-lg border border-line bg-transparent px-2 py-1.5" data-sort>
             <option value="new">Just in</option>
             <option value="low">Price: low to high</option>
             <option value="high">Price: high to low</option>

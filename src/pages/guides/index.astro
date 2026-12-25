@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import GuideList from '../../components/GuideList.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import GuideCards from '../../components/GuideCards.astro';
 ---
 <Base title="Guides to recycling, upcycling and collecting books" description="Plain guides to recycling, upcycling, donating and collecting fashion, art and design books, from Rare Now in London.">
-  <section class="sec"><h1>Guides</h1><GuideList /></section>
+  <PageHeader title="Guides" intro="What to do with the books you have, and how to find the ones you want." />
+  <section class="sec" style="padding-top:20px"><GuideCards /></section>
 </Base>

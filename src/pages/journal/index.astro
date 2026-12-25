@@ -8,7 +8,7 @@ const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluste
 ---
 
 <Base title="Journal" description="Collecting rare fashion and art books, book care, zines, donating books and what happens to unwanted books — from Rare Now.">
-  <PageHeader eyebrow="Journal" title="Notes from the shelves." intro="Collecting, caring for and rehoming books — written from real stock." />
+  <PageHeader title="Notes from the shelves." intro="Collecting, caring for and rehoming books — written from real stock." art="terms" tone="#8fc3f7" />
   {posts.length === 0 ? <p class="px-[var(--pad)] pt-12 text-muted">First articles coming soon.</p> : used.map((c) => (
     <section class="px-[var(--pad)] pt-16">
       <h2 class="text-3xl border-b border-ink pb-4">{clusters[c]}</h2>

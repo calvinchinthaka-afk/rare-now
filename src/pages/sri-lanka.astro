@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Spines from '../components/Spines.astro';
 import ImpactCounter from '../components/ImpactCounter.astro';
 import { fmtDate } from '../lib/content';
-import hero from '../assets/images/sri-lanka.jpg';
 
 const updates = await Promise.all(
   (await getCollection('outreach')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -14,18 +14,21 @@ const updates = await Promise.all(
 ---
 
 <Base title="Sri Lanka outreach — buy one, give one" description="For every book bought from Rare Now, a book is donated to an outreach programme in Sri Lanka, where many of these titles are unavailable.">
-  <PageHeader eyebrow="Buy one, give one" title="Every book bought sends a book to Sri Lanka." intro="Many of the titles we find are simply unavailable in Sri Lanka. So every sale sends a book to a school or library there." image={hero} imageAlt="Books arriving in Sri Lanka" />
+  <PageHeader title="Every book bought sends a book to Sri Lanka" intro="Many of the titles we find are hard to get there, so each sale sends a book to a school or library." art="sri-lanka" tone="#f7a8d4" />
 
   <ImpactCounter />
 
   {/* TODO Calvin: add your connection to Sri Lanka, a photo, and the partner schools or libraries once confirmed. */}
 
-  <section class="px-[var(--pad)] pt-14">
-    <h2 class="text-4xl md:text-5xl border-b border-ink pb-4">Updates</h2>
+  <section class="sec">
+    <h2>How it works</h2>
+    <Spines ordered items={[['You buy a book', 'Any book, at any price.'], ['We set one aside', 'Another book is put by for a reader in Sri Lanka.'], ['It goes to readers', 'Schools and libraries, where many of these titles are hard to find.'], ['You see where', 'We’ll post photos and places on this page.']]} />
+  </section>
+
+  <section class="sec" style="background:var(--y)">
+    <h2>Updates</h2>
     {updates.length === 0 ? (
-      <div class="mt-6">
-        <p class="text-lg max-w-2xl">The first deliveries are being planned. Photos and stories will appear here as books arrive.</p>
-      </div>
+      <p class="lead mt-5">The first deliveries are being planned. Photos and stories will appear here as books arrive.</p>
     ) : (
       <ol class="mt-10 grid gap-16">
         {updates.map(({ u, Content }) => (
@@ -43,5 +46,5 @@ const updates = await Promise.all(
     )}
   </section>
 
-  <section class="px-[var(--pad)] pt-20"><a href="/shop" class="btn btn-dark">Buy a book, give a book</a></section>
+  <section class="sec"><h2>Send the next one</h2><a href="/shop" class="btn mt-6">Buy a book, give a book</a></section>
 </Base>

@@ -1,16 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Spines from '../components/Spines.astro';
+const looks = [
+  ['Fashion', 'Monographs, lookbooks and magazines, including the ones people cut up.'],
+  ['Photography', 'Books where the sequence matters as much as the pictures.'],
+  ['Design and architecture', 'Furniture, type, buildings and the drawings behind them.'],
+  ['Art', 'Exhibition catalogues and artists’ books.'],
+  ['Zines', 'Small runs and small presses.'],
+];
 ---
 
 <Base title="About" description="Rare Now was founded by Calvin, originally from Sri Lanka, with a background in fashion photography and a personal collection of art and fashion books.">
-  <PageHeader title="A personal collection, opened up." />
-  <section class="page">
-      <!-- TODO Calvin: your story here (first rare book you found, why landfill bothered you), plus a photo. -->
-      <div class="prose-rn">
-        <p>Rare Now was started by Calvin, who is originally from Sri Lanka and has a background in fashion photography. It grew out of a personal collection of books that shaped how Calvin sees.</p>
-        <p>Every book is chosen one at a time: rare and collectable fashion, design, architecture, art and photography books, plus zines and small-press work.</p>
-      </div>
-      <a href="/contact" class="btn btn-line mt-10">Get in touch</a>
+  <PageHeader title="A personal collection, opened up" intro="Rare Now sells second-hand fashion, art and design books from London." art="about" tone="#e6ff00" />
+  <section class="sec">
+    {/* TODO Calvin: your story here (first rare book you found, why landfill bothered you), plus a photo. */}
+    <p class="lead">Rare Now was started by Calvin, who is originally from Sri Lanka and has a background in fashion photography. It grew out of a personal collection of books that shaped how Calvin sees.</p>
+  </section>
+  <section class="sec" style="padding-top:0"><h2>What we look for</h2><Spines items={looks} /></section>
+  <section class="sec sendus">
+    <h2>Got something that belongs here?</h2>
+    <p style="font-size:18px;max-width:32em;margin:12px 0 26px">We take one book or a whole studio.</p>
+    <div class="acts"><a href="/donate" class="btn">Send us your books</a><a href="/contact" class="btn btn-line">Get in touch</a></div>
   </section>
 </Base>

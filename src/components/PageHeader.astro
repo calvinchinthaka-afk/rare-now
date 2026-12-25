@@ -1,12 +1,10 @@
 ---
-// Fluoro page header. `image` is accepted but not shown until real photos replace the placeholders.
-import type { ImageMetadata } from 'astro';
-interface Props { eyebrow?: string; title: string; intro?: string; image?: ImageMetadata; imageAlt?: string }
-const { title, intro } = Astro.props;
+// Header for the inside pages: a colour band with a drawing. `tone` is any CSS colour; `art` is a name from Art.astro.
+import Art from './Art.astro';
+interface Props { title: string; intro?: string; art?: string; tone?: string }
+const { title, intro, art, tone = 'var(--y)' } = Astro.props;
 ---
-
-<section class="gh ph">
-  <h1>{title}</h1>
-  {intro && <p class="short">{intro}</p>}
-  <slot />
+<section class:list={['gh ph', art && 'has-art']} style={`background:${tone}`}>
+  <div><h1>{title}</h1>{intro && <p class="short">{intro}</p>}<slot /></div>
+  {art && <Art name={art} />}
 </section>

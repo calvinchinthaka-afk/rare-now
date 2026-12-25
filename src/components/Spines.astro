@@ -1,0 +1,10 @@
+---
+// A row of standing books. Each one is a step or a subject: [title, text].
+interface Props { items: string[][]; ordered?: boolean }
+const { items, ordered = false } = Astro.props;
+const look = [['#1c1cf0', '#fff', 0], ['#ff2e93', '#000', 46], ['#e6ff00', '#000', 14], ['#f26430', '#000', 64], ['#8fc3f7', '#000', 28]] as const;
+const Tag = ordered ? 'ol' : 'ul';
+---
+<Tag class="spines">
+  {items.map(([title, text], i) => { const [bg, fg, gap] = look[i % 5]; return <li style={`background:${bg};color:${fg};--gap:${gap}px`}><b>{title}</b><p>{text}</p></li>; })}
+</Tag>

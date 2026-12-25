@@ -156,6 +156,8 @@ GA4 loads only when `PUBLIC_GA_ID` is set.
 
 ## 11. History
 
+- 25 Dec 2026 (later): soft rounded buttons and fields; all inside pages redesigned. Drawings live in `src/components/Art.astro` (pick by name), coloured headers in `PageHeader.astro` (`art`, `tone`), standing-book rows in `Spines.astro`. All five guides are written; four use `src/layouts/Guide.astro`, and the list is `src/data/guides.json`. Donation rules in the London guide were checked in December 2026 and need re-checking now and then.
+
 - 25 Dec 2026: fluoro redesign (white, black, `--y` yellow, `--p` pink; Archivo font, only the RARE NOW logo is oversized). New: `/guides`, `/returns`, `/delivery`, `/terms`, `llms.txt`, new footer. **This replaces the older notes above on look, fonts and example books.**
   - The 12 books in `src/content/books/` are made up and have `sample: true`. That shows "not for sale", drops the product schema and adds noindex. Delete them once real books are in, and remove the notice in `Header.astro`.
   - Forms stay disabled, with a note, until `formEndpoint` in `site.json` has a real Formspree ID.

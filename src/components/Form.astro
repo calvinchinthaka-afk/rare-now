@@ -18,7 +18,7 @@ const ready = !site.formEndpoint.includes('YOUR_FORM_ID'); // the form stays off
 const isBooks = variant === 'individual' || variant === 'organisation';
 ---
 
-{!ready && <p class="mb-6 p-4 bg-[var(--y)] font-medium" role="note">This form isn’t switched on yet, so we can’t receive messages here. Please check back soon.</p>}
+{!ready && <p class="mb-6 p-4 rounded-xl bg-[var(--y)] font-medium" role="note">This form isn’t switched on yet, so we can’t receive messages here. Please check back soon.</p>}
 <form action={ready ? site.formEndpoint : undefined} method="POST" class="grid gap-5" data-form data-event={meta[variant].event}>
   <input type="hidden" name="_subject" value={`${meta[variant].subject} — Rare Now`} />
   <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
@@ -56,7 +56,7 @@ const isBooks = variant === 'individual' || variant === 'organisation';
         <legend class="label mb-2">Subjects (tick any)</legend>
         <div class="flex flex-wrap gap-2">
           {[...site.categories, 'Mixed / general'].map((c) => (
-            <label class="inline-flex items-center gap-2 border border-line px-3 py-2 text-sm cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper">
+            <label class="inline-flex items-center gap-2 rounded-lg bg-paper border border-line px-3 py-2 text-sm cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper">
               <input type="checkbox" name="subjects" value={c} class="sr-only" />{c}
             </label>
           ))}

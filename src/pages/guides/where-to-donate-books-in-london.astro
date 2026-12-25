@@ -1,0 +1,43 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const toc = [['quick', 'Who takes what'], ['good', 'Is it good enough?'], ['lots', 'If you have a lot'], ['worth', 'If it might be valuable'], ['no', 'If nobody wants it']];
+const faq = [
+  ['Do London libraries take donated books?', 'Some do, but many are choosy or say no. Lewisham’s main libraries don’t generally accept them, while Richmond welcomes some recent books in good condition. Check your borough’s website first.'],
+  ['Can I donate books by post?', 'Yes. Oxfam has a free postal service using its donation bags or your own, dropped off at a DPD point.'],
+  ['Can I leave books outside a charity shop?', 'No. They get rained on, and the shop may have to pay to throw them away. Go when it’s open, or ring first if you have several boxes.'],
+];
+const places = [
+  ['Oxfam bookshops', 'Books of all kinds, including rare ones. The Bloomsbury Street shop has a large art section. Shops sometimes fill up, so check first.', 'https://www.oxfam.org.uk/donate/donate-to-our-shops/donating-books/'],
+  ['British Red Cross', 'All its charity shops take books. Palmers Green is its specialist bookshop in London, and takes rare books, maps and sheet music too. Some shops can collect.', 'https://www.redcross.org.uk/shop/charity-bookshops'],
+  ['Book banks in north London', 'Better World Books banks at the area’s reuse and recycling centres, for books in good condition.', 'https://www.nlwa.gov.uk/whatcanwerecycle/books'],
+  ['Your library', 'It depends on the borough. Camden and Richmond take some, if they meet the same standard as books they’d buy. Lewisham’s community libraries can’t take any.', 'https://libraries.lewisham.gov.uk/digital-content/policies-and-terms/stock-donations'],
+];
+---
+<Guide title="Where to donate books in London" description="Where to donate books in London: charity bookshops, book banks, libraries and us. Who takes what, what they turn away and what to do with a lot of books."
+  short="Most charity shops take books in good condition. Oxfam and the British Red Cross have specialist bookshops, north London has book banks, and libraries vary by borough. Send us your fashion, art and design books." art="london" tone="#8fc3f7" toc={toc} faq={faq}>
+  <h2 id="quick">Who takes what</h2>
+  <dl class="places">
+    {places.map(([n, d, u]) => <div><dt><a href={u}>{n}</a></dt><dd>{d}</dd></div>)}
+    <div><dt><a href="/donate">Rare Now</a></dt><dd>That’s us. We look for fashion, art, design, architecture and photography books, plus magazines and zines, and we’ll sort mixed boxes from organisations.</dd></div>
+  </dl>
+  <p>We checked these in December 2026. Places change their rules, so look before you carry a heavy bag across town.</p>
+
+  <h2 id="good">Is it good enough to donate?</h2>
+  <p>Ask yourself whether you’d buy it. The British Red Cross says it has to pay to get rid of things it can’t sell, so a bad donation costs the charity money.</p>
+  <ul>
+    <li><b>Usually fine:</b> creased spines, a name inside, yellow pages, a missing jacket.</li>
+    <li><b>Usually not:</b> mould, damp, missing pages, a strong smell of smoke.</li>
+    <li><b>Ask first:</b> old textbooks, encyclopedias, and anything out of date.</li>
+  </ul>
+
+  <h2 id="lots">If you have a lot</h2>
+  <p>Ring before you load the car. A small shop can’t store twenty boxes. It helps if you can say how many there are, what they’re about, and whether there are stairs.</p>
+  <p>Put books in small boxes, with the heavy ones flat at the bottom. If you’re clearing a studio, a library or a school, <a href="/donate#organisations">tell us what you have</a>.</p>
+
+  <h2 id="worth">If it might be valuable</h2>
+  <p>Signed books, first editions, exhibition catalogues and out-of-print photography books are worth a second look. Check them with <a href="/guides/how-to-spot-a-first-edition">our first edition guide</a>.</p>
+  <p>You can still give them away. Oxfam says it researches items that could be valuable and may sell them online or through specialist auctions. Tell the shop what you think you have, so it isn’t missed.</p>
+
+  <h2 id="no">If nobody wants it</h2>
+  <p>Offer it free to neighbours or friends. If it’s past reading, you could <a href="/guides/how-to-upcycle-a-book">make something from it</a> or <a href="/guides/how-to-recycle-books">recycle it</a>.</p>
+</Guide>

@@ -2,54 +2,35 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ImpactCounter from '../components/ImpactCounter.astro';
-import mission from '../assets/images/mission.jpg';
+import Spines from '../components/Spines.astro';
+import Art from '../components/Art.astro';
 
 const steps = [
-  { n: '01', title: 'Collect', text: 'Surplus and second-hand books from schools, councils, local governing bodies, libraries, publishers, printers and individuals — donated or bought.' },
-  { n: '02', title: 'Sort', text: 'Every book is checked properly: sellable or unsellable. Nothing is skipped.' },
-  { n: '03', title: 'Rehome', text: 'Sellable books are resold through this site, eBay, wholesale and book festivals.' },
-  { n: '04', title: 'Recycle responsibly', text: 'Books that truly can’t be sold go to responsible recycling — never straight to landfill.' },
-  { n: '05', title: 'Give', text: 'For every book bought, a book goes to an outreach programme in Sri Lanka.' },
+  ['Collect', 'Surplus and second-hand books from schools, councils, libraries, publishers, printers and people at home. Some are donated and some we buy.'],
+  ['Sort', 'We check every book and decide whether it can be read again.'],
+  ['Rehome', 'Books that can be read are sold here, on eBay, by the box and at book fairs.'],
+  ['Recycle', 'Books that truly can’t be sold or given away are recycled as paper.'],
+  ['Give', 'For every book bought, a book goes to readers in Sri Lanka.'],
 ];
 ---
 
-<Base title="Our mission" description="Rare Now gives unwanted books a new home before they reach landfill, keeps knowledge tangible in a digital age, and sends a book to Sri Lanka for every book bought.">
-  <PageHeader eyebrow="Our mission" title="Books deserve a second life." intro="Give unwanted books a new home before they reach landfill, and keep knowledge tangible in a digital age." image={mission} imageAlt="Books saved from landfill" />
-
-  <section class="px-[var(--pad)] pt-14">
-    <div class="prose-rn">
-      <h2>The problem</h2>
-      <p>Every year, schools, councils, libraries, publishers and printers clear out books that still have years of life in them. Too many end up pulped or in landfill.</p>
-      <h2>Why tangible knowledge matters</h2>
-      <p>A screen can show you a photograph. A book lets you hold the paper, the print, the sequence an editor chose. In a digital age, that physical knowledge is worth keeping.</p>
-    </div>
+<Base title="Our mission" description="Rare Now gives unwanted books a new home before they reach landfill, and sends a book to Sri Lanka for every book bought.">
+  <PageHeader title="Books deserve a second life" intro="We find unwanted books a new reader before they reach landfill." art="mission" tone="#f7a8d4" />
+  <section class="sec">
+    <p class="lead">Every year, schools, councils, libraries, publishers and printers clear out books that still have years of reading in them. Too many end up pulped or in landfill.</p>
   </section>
-
-  <section class="px-[var(--pad)] pt-24">
-    <h2 class="text-4xl md:text-5xl border-b border-ink pb-4">How it works</h2>
-    <ol class="grid md:grid-cols-5 border-l border-line">
-      {steps.map((s) => (
-        <li class="border-r border-b md:border-b-0 border-line p-6">
-          <span class="font-serif text-accent text-2xl">{s.n}</span>
-          <h3 class="mt-3 text-2xl">{s.title}</h3>
-          <p class="mt-3 text-sm text-muted leading-relaxed">{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="px-[var(--pad)] pt-24">
+  <section class="sec" style="padding-top:0"><h2>What happens to a book</h2><Spines items={steps} ordered /></section>
+  <ImpactCounter showRecycled />
+  <section class="sec split" style="background:#8fc3f7;align-items:center">
+    <Art name="zines" />
     <div>
-      <h2 class="text-4xl">Supporting small creators</h2>
-      <p class="mt-4 text-lg text-muted leading-relaxed">Alongside rare books, we stock zines and collaborate with fashion photographers, designers and creative directors.</p>
-      <a href="/zines" class="mt-6 inline-block link">Zines & collaborations</a>
+      <h2>Why paper</h2>
+      <p>A screen can show you a photograph. A book lets you hold the paper, the print and the order an editor chose.</p>
+      <p style="margin-top:14px;font-size:18px;max-width:30em">That’s also why we stock <a href="/zines" class="link">zines and small-press work</a> from people making books now.</p>
     </div>
   </section>
-
-  <div class="mt-24"><ImpactCounter showRecycled /></div>
-
-  <section class="px-[var(--pad)] pt-16 flex flex-wrap gap-3">
-    <a href="/donate" class="btn btn-dark">Donate or sell your books</a>
-    <a href="/sri-lanka" class="btn btn-line">Sri Lanka outreach</a>
+  <section class="sec">
+    <h2>Two ways to help</h2>
+    <div class="acts mt-6"><a href="/donate" class="btn">Send us your books</a><a href="/shop" class="btn btn-line">Buy one, give one</a></div>
   </section>
 </Base>

@@ -1,0 +1,9 @@
+---
+import guides from '../data/guides.json';
+import Art from './Art.astro';
+interface Props { skip?: string }
+const skip = Astro.props.skip?.replace(/\/$/, '');
+---
+<ul class="gcards">
+  {guides.filter((g) => g.href !== skip).map((g) => <li><a href={g.href}><div class="pic" style={`background:${g.tone}`}><Art name={g.art} /></div><b>{g.title}</b><span>{g.line}</span></a></li>)}
+</ul>

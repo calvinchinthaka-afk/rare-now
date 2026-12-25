@@ -3,17 +3,25 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Form from '../components/Form.astro';
 import site from '../data/site.json';
+const routes = [
+  ['Got books to pass on?', 'Send us your books', '/donate', '#ff2e93', '#000'],
+  ['Made a zine?', 'Submit your work', '/zines', '#e6ff00', '#000'],
+  ['Buying by the box?', 'Go to wholesale', '/wholesale', '#8fc3f7', '#000'],
+  ['Already bought something?', 'Read about returns', '/returns', '#1c1cf0', '#fff'],
+];
 ---
 
 <Base title="Contact" description="Contact Rare Now about a book, a donation, wholesale or a collaboration.">
-  <PageHeader eyebrow="Contact" title="Contact" intro="Ask about a book, a collection, wholesale or working together." />
-  <section class="page grid gap-12 md:grid-cols-[1.4fr_1fr]">
-    <div><Form variant="contact" submitLabel="Send message" /></div>
-    <aside class="grid gap-6 content-start">
-      <div><p class="eyebrow">Donating books?</p><a href="/donate" class="mt-2 inline-block link">Use the donate form</a></div>
-      <div><p class="eyebrow">Buying in bulk?</p><a href="/wholesale" class="mt-2 inline-block link">Wholesale enquiries</a></div>
-      <div><p class="eyebrow">Already bought something?</p><a href="/returns" class="mt-2 inline-block link">Returns</a>, <a href="/delivery" class="link">delivery</a></div>
-      {site.email && <div><p class="eyebrow">Email</p><a href={`mailto:${site.email}`} class="mt-2 inline-block link">{site.email}</a></div>}
-    </aside>
+  <PageHeader title="Contact" intro="Ask about a book, a collection, or something you’d like to make with us." art="contact" tone="#8fc3f7" />
+  <section class="sec" style="padding-bottom:0">
+    <ul class="routes">{routes.map(([q, a, href, bg, fg]) => <li><a href={href} style={`background:${bg};color:${fg}`}><b>{q}</b><span>{a}</span></a></li>)}</ul>
+  </section>
+  <section class="sec split">
+    <div>
+      <h2>Anything else, write to us</h2>
+      <p>If it’s about a particular book, put the title in your message.</p>
+      {site.email && <p><a href={`mailto:${site.email}`} class="link">{site.email}</a></p>}
+    </div>
+    <div class="panel"><Form variant="contact" submitLabel="Send message" /></div>
   </section>
 </Base>
