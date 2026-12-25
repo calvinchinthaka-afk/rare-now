@@ -1,92 +1,113 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BookCard from '../components/BookCard.astro';
-import ImpactCounter from '../components/ImpactCounter.astro';
-import { getBooks, gbp } from '../lib/content';
+import GuideList from '../components/GuideList.astro';
+import { getBooks } from '../lib/content';
 import site from '../data/site.json';
-import hero from '../assets/images/hero.jpg';
 
-const books = await getBooks();
-const latest = books.filter((b) => b.data.status === 'available').slice(0, 8);
-const featured = books.filter((b) => b.data.featured && b.data.status === 'available').slice(0, 3);
+const books = (await getBooks()).filter((b) => b.data.status === 'available').slice(0, 12);
+const cats = site.categories.filter((c) => books.some((b) => b.data.category === c));
+const count = (n: number) => `${n} ${n === 1 ? 'book' : 'books'}`;
+
+// Covers scattered over the big logo. d / m = [left %, top %, width %, tilt] on desktop / phone.
+const spots = [
+  { d: [24, 9, 13.5, -9], m: [4, 27, 29, -9] },
+  { d: [69, 3, 13, 11], m: [64, 25, 30, 9] },
+  { d: [8, 46, 8.5, -14], m: [9, 45, 18, -12] },
+  { d: [27, 56, 16, 5], m: [56, 44, 36, -6] },
+  { d: [46, 30, 13.5, 6], m: [32, 32, 31, 5] },
+  { d: [82, 42, 12.5, -7] },
+  { d: [64, 54, 10, 13] },
+];
+const order = ['club-kids-wrong-shoes', 'everything-is-a-chair', 'photocopy-me', 'tower-block-sundays', 'big-mouth', 'loud-knit', 'night-bus'];
+const picks = [...order.flatMap((id) => books.filter((b) => b.id === id)), ...books.filter((b) => !order.includes(b.id))].slice(0, spots.length);
+const pile = await Promise.all(picks.map(async (b, i) => ({ ...spots[i], src: (await getImage({ src: b.data.photos[0].src, width: 460 })).src })));
+const vars = (p: { d: number[]; m?: number[] }) => ['l', 't', 'bw', 'r'].map((k, i) => `--${k}:${p.d[i]};--m${k}:${(p.m ?? p.d)[i]}`).join(';');
+const ticker = ['Buy one, give one', 'Zines, magazines and rare books', 'Clearing a studio? Send us the books', 'Read it, lend it, never bin it'];
 ---
 
 <Base>
-  <!-- Hero: one large book photograph, lots of air -->
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-10 md:pt-16 grid gap-10 md:grid-cols-[1fr_1.15fr] items-center">
-    <div class="order-2 md:order-1">
-      <p class="eyebrow">Fashion · Design · Architecture · Art</p>
-      <h1 class="mt-5 text-6xl md:text-8xl leading-[.95]">Rare books,<br /><em>second lives.</em></h1>
-      <p class="mt-7 text-lg text-muted max-w-md leading-relaxed">{site.tagline}</p>
-      <div class="mt-9 flex flex-wrap gap-3">
-        <a href="/shop" class="btn btn-dark">Browse the shop</a>
-        <a href="/donate" class="btn btn-line">Donate your books</a>
-      </div>
+  <section class="hero">
+    <h1 class="word" aria-label="Rare Now"><span>RARE</span><span>NOW</span></h1>
+    <div class="pile" aria-hidden="true">
+      {pile.map((p) => <div class:list={['bk', !p.m && 'dk']} style={vars(p)}><img src={p.src} alt="" draggable="false" /></div>)}
     </div>
-    <Image src={hero} alt="A rare book photographed open on a spread" widths={[640, 1000, 1400, 1920]} sizes="(min-width: 768px) 55vw, 100vw"
-      loading="eager" fetchpriority="high" class="order-1 md:order-2 w-full aspect-[4/3] md:aspect-[5/4] object-cover" />
-  </section>
-
-  <!-- Buy one, give one -->
-  <section class="mt-20 bg-ink text-paper">
-    <div class="mx-auto max-w-7xl px-4 md:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <p class="font-serif text-2xl md:text-3xl"><em>Buy one, give one.</em> Every book you buy sends a book to Sri Lanka.</p>
-      <a href="/sri-lanka" class="text-xs tracking-[.18em] uppercase underline underline-offset-8 decoration-accent hover:text-accent shrink-0">See where they go</a>
+    <div class="heroend">
+      <p>Second-hand fashion, art and design books and magazines, saved from landfill and sold on from London.</p>
+      <div class="acts"><a class="btn" href="#new">Shop the books</a><a class="btn btn-line" href="#send">Send us yours</a></div>
     </div>
   </section>
 
-  <!-- Latest drops -->
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20">
-    <div class="flex items-end justify-between gap-4 border-b border-ink pb-4">
-      <h2 class="text-4xl md:text-5xl">Latest drops</h2>
-      <a href="/shop" class="text-sm link">View all</a>
+  <div class="tick">
+    {[false, true].map((h) => <div aria-hidden={h ? 'true' : undefined}>{ticker.map((t) => <span>{t}</span>)}</div>)}
+    <button type="button">Pause</button>
+  </div>
+
+  <section class="sec" id="new">
+    <h2>Just landed. Not in landfill.</h2>
+    <div class="bar" role="group" aria-label="Filter books">
+      {['All', 'Under £20', ...cats].map((c, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      <output>{count(books.length)}</output>
     </div>
-    {latest.length === 0 ? <p class="mt-8 text-muted">New books arriving soon.</p> : (
-      <div class="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {latest.map((b, i) => <BookCard book={b} eager={i < 4} />)}
-      </div>
-    )}
+    <ul class="shelf">{books.map((b) => <BookCard book={b} />)}</ul>
   </section>
 
-  <!-- Featured rare finds -->
-  {featured.length > 0 && (
-    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24">
-      <p class="eyebrow">Featured</p>
-      <h2 class="mt-3 text-4xl md:text-5xl">Rare finds</h2>
-      <div class="mt-10 grid gap-10 md:grid-cols-3">
-        {featured.map((b) => (
-          <a href={`/books/${b.id}`} class="group block">
-            <Image src={b.data.photos[0].src} alt={b.data.photos[0].alt} widths={[400, 700]} sizes="(min-width: 768px) 33vw, 100vw" class="w-full aspect-[4/5] object-cover bg-paper-2" />
-            <p class="mt-4 flex flex-wrap gap-1.5">{b.data.tags.map((t) => <span class="tag">{t}</span>)}</p>
-            <h3 class="mt-3 font-serif text-2xl group-hover:text-accent">{b.data.title}</h3>
-            {b.data.whySpecial && <p class="mt-2 font-serif italic text-muted">“{b.data.whySpecial}”</p>}
-            <p class="mt-2 text-sm">{gbp(b.data.price)}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <!-- Mission line + impact -->
-  <section class="mx-auto max-w-4xl px-4 md:px-8 pt-28 text-center">
-    <p class="eyebrow">Our mission</p>
-    <p class="mt-6 font-serif text-3xl md:text-5xl leading-tight">Give unwanted books a new home before they reach landfill — and keep knowledge <em>tangible</em> in a digital age.</p>
-    <a href="/mission" class="mt-8 inline-block text-sm link">Read our mission</a>
+  <section class="sec sendus" id="send">
+    <h2>Send us your books</h2>
+    <ol class="steps">
+      <li><b>1. Tell us what you’ve got</b>One book or a whole studio.</li>
+      <li><b>2. Drop off or we collect</b>We’ll agree the easiest way to get them to us.</li>
+      <li><b>3. We find the next reader</b>We sell it, give it away, or recycle it properly if it’s past reading.</li>
+    </ol>
+    <a class="btn" href="/donate">Send us your books</a>
   </section>
-  <div class="mt-16"><ImpactCounter /></div>
 
-  <!-- Donate prompt -->
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20 grid gap-6 md:grid-cols-2">
-    <a href="/donate#individuals" class="group border border-line p-8 md:p-10 hover:border-ink transition-colors">
-      <p class="eyebrow">For individuals</p>
-      <h3 class="mt-3 text-3xl group-hover:text-accent">Clearing your shelves?</h3>
-      <p class="mt-3 text-muted">Donate or sell your art, design and fashion books.</p>
-    </a>
-    <a href="/donate#organisations" class="group border border-line p-8 md:p-10 hover:border-ink transition-colors">
-      <p class="eyebrow">For organisations</p>
-      <h3 class="mt-3 text-3xl group-hover:text-accent">Schools, councils, libraries, publishers</h3>
-      <p class="mt-3 text-muted">We collect surplus stock and sort every book properly.</p>
-    </a>
+  <section class="sec give" id="give">
+    <h2>Buy one, give one.</h2>
+    <p>Every book you buy sends another to a reader in Sri Lanka. <a href="/sri-lanka" class="link">See where they go</a></p>
   </section>
+
+  <section class="sec guides" id="guides"><h2>Guides</h2><GuideList /></section>
 </Base>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const word = hero.querySelector<HTMLElement>('.word')!;
+  // Stretch each word of the logo to the full width.
+  let last = 0;
+  const fit = () => {
+    if (word.clientWidth === last) return;
+    last = word.clientWidth;
+    word.querySelectorAll<HTMLElement>('span').forEach((s) => {
+      s.style.fontSize = '100px';
+      s.style.fontSize = `${(99.5 * last) / (s.offsetWidth - 4)}px`;
+    });
+  };
+  document.fonts.load('900 100px "Archivo Variable"').finally(() => { last = 0; fit(); new ResizeObserver(fit).observe(hero); });
+
+  // Covers can be dragged around.
+  let z = 1;
+  hero.querySelectorAll<HTMLElement>('.bk').forEach((el) => {
+    let x = 0, y = 0, sx = 0, sy = 0, on = false;
+    el.addEventListener('pointerdown', (e) => { on = true; sx = e.clientX - x; sy = e.clientY - y; el.setPointerCapture(e.pointerId); el.style.zIndex = String(++z); if (e.pointerType === 'mouse') e.preventDefault(); });
+    el.addEventListener('pointermove', (e) => { if (!on) return; x = e.clientX - sx; y = e.clientY - sy; el.style.translate = `${x}px ${y}px`; });
+    const stop = () => { on = false; };
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+  });
+
+  const bar = document.querySelector<HTMLElement>('.bar')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('.shelf [data-book-card]')];
+  bar.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    bar.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    const f = b.textContent!;
+    let n = 0;
+    cards.forEach((c) => { const ok = f === 'All' || (f === 'Under £20' ? Number(c.dataset.price) < 20 : c.dataset.category === f); c.hidden = !ok; if (ok) n++; });
+    bar.querySelector('output')!.textContent = `${n} ${n === 1 ? 'book' : 'books'}`;
+  }));
+
+  const tick = document.querySelector<HTMLElement>('.tick')!;
+  const pause = tick.querySelector('button')!;
+  pause.addEventListener('click', () => { pause.textContent = tick.classList.toggle('off') ? 'Play' : 'Pause'; });
+</script>

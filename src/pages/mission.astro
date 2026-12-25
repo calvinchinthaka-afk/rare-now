@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ImpactCounter from '../components/ImpactCounter.astro';
 import mission from '../assets/images/mission.jpg';
-import sorting from '../assets/images/sorting.jpg';
 
 const steps = [
   { n: '01', title: 'Collect', text: 'Surplus and second-hand books from schools, councils, local governing bodies, libraries, publishers, printers and individuals — donated or bought.' },
@@ -18,17 +16,16 @@ const steps = [
 <Base title="Our mission" description="Rare Now gives unwanted books a new home before they reach landfill, keeps knowledge tangible in a digital age, and sends a book to Sri Lanka for every book bought.">
   <PageHeader eyebrow="Our mission" title="Books deserve a second life." intro="Give unwanted books a new home before they reach landfill, and keep knowledge tangible in a digital age." image={mission} imageAlt="Books saved from landfill" />
 
-  <section class="mx-auto max-w-3xl px-4 md:px-8 pt-20">
+  <section class="px-[var(--pad)] pt-14">
     <div class="prose-rn">
       <h2>The problem</h2>
       <p>Every year, schools, councils, libraries, publishers and printers clear out books that still have years of life in them. Too many end up pulped or in landfill.</p>
-      <p>[CALVIN: a few sentences in your own words — what you've seen, and why it matters to you.]</p>
       <h2>Why tangible knowledge matters</h2>
       <p>A screen can show you a photograph. A book lets you hold the paper, the print, the sequence an editor chose. In a digital age, that physical knowledge is worth keeping.</p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24">
+  <section class="px-[var(--pad)] pt-24">
     <h2 class="text-4xl md:text-5xl border-b border-ink pb-4">How it works</h2>
     <ol class="grid md:grid-cols-5 border-l border-line">
       {steps.map((s) => (
@@ -41,8 +38,7 @@ const steps = [
     </ol>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24 grid gap-10 md:grid-cols-2 items-center">
-    <Image src={sorting} alt="Books being sorted" widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="w-full aspect-[4/3] object-cover" />
+  <section class="px-[var(--pad)] pt-24">
     <div>
       <h2 class="text-4xl">Supporting small creators</h2>
       <p class="mt-4 text-lg text-muted leading-relaxed">Alongside rare books, we stock zines and collaborate with fashion photographers, designers and creative directors.</p>
@@ -52,7 +48,7 @@ const steps = [
 
   <div class="mt-24"><ImpactCounter showRecycled /></div>
 
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-16 flex flex-wrap gap-3">
+  <section class="px-[var(--pad)] pt-16 flex flex-wrap gap-3">
     <a href="/donate" class="btn btn-dark">Donate or sell your books</a>
     <a href="/sri-lanka" class="btn btn-line">Sri Lanka outreach</a>
   </section>

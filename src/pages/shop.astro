@@ -9,14 +9,11 @@ const available = books.filter((b) => b.data.status === 'available').length;
 ---
 
 <Base title="Shop rare fashion, design, architecture and art books" description="Rare and second-hand books on fashion, design, architecture, art and photography, plus zines. Signed copies, first editions and last copies. Buy one, give one.">
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-14 md:pt-20">
-    <p class="eyebrow">Shop · {available} {available === 1 ? 'book' : 'books'} available</p>
-    <h1 class="mt-4 text-5xl md:text-7xl">The shelves</h1>
-  </section>
+  <section class="gh ph"><h1>Shop</h1><p class="short">{available} {available === 1 ? 'book' : 'books'} on the shelves. Fashion, art, design, photography, magazines and zines.</p></section>
 
   <!-- Filters (work without JavaScript too: everything is just shown) -->
-  <section class="sticky top-16 z-30 bg-paper/95 backdrop-blur border-b border-line mt-10" data-filters>
-    <div class="mx-auto max-w-7xl px-4 md:px-8 py-4 grid gap-3">
+  <section class="bg-paper border-b-2 border-ink" data-filters>
+    <div class="px-[var(--pad)] py-4 grid gap-3">
       <div class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="Category">
         {['All', ...site.categories].map((c) => (
           <button type="button" data-category-btn={c} aria-pressed={c === 'All' ? 'true' : 'false'}
@@ -25,7 +22,7 @@ const available = books.filter((b) => b.data.status === 'available').length;
       </div>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
         <div class="flex flex-wrap gap-1.5" role="group" aria-label="Tags">
-          {site.tags.map((t) => (
+          {site.tags.filter((t) => books.some((b) => b.data.tags.includes(t))).map((t) => (
             <button type="button" data-tag-btn={t} aria-pressed="false" class="tag !py-1.5 aria-pressed:bg-ink aria-pressed:text-paper hover:bg-paper-2">{t}</button>
           ))}
         </div>
@@ -42,10 +39,10 @@ const available = books.filter((b) => b.data.status === 'available').length;
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-10">
-    <div class="grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-3 lg:grid-cols-4" data-grid>
+  <section class="px-[var(--pad)] pt-10">
+    <ul class="shelf" data-grid>
       {books.map((b, i) => <BookCard book={b} eager={i < 4} />)}
-    </div>
+    </ul>
     <p class="hidden mt-10 text-muted" data-empty>No books match — try another filter, or <a href="/donate" class="link">tell us what you're looking for</a>.</p>
   </section>
 </Base>

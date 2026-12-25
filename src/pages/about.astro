@@ -1,21 +1,16 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import calvin from '../assets/images/about/calvin.jpg';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <Base title="About" description="Rare Now was founded by Calvin, originally from Sri Lanka, with a background in fashion photography and a personal collection of art and fashion books.">
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-16 md:pt-24 grid gap-12 md:grid-cols-[1fr_1.2fr] items-start">
-    <Image src={calvin} alt="Calvin, founder of Rare Now" widths={[500, 900]} sizes="(min-width: 768px) 45vw, 100vw" loading="eager" class="w-full aspect-[4/5] object-cover md:sticky md:top-24" />
-    <div>
-      <p class="eyebrow">About</p>
-      <h1 class="mt-4 text-5xl md:text-7xl">A personal collection, opened up.</h1>
-      <div class="prose-rn mt-8">
-        <p>Rare Now was started by Calvin — originally from Sri Lanka, with a background in fashion photography and a personal collection of books that shaped how he sees.</p>
-        <p>[CALVIN: the story in your own words — the first rare book you found, why landfill bothered you, and what you want Rare Now to become.]</p>
-        <p>We're curated, not volume: rare and collectable fashion, design, architecture, art and photography books, zines and small-press work, chosen one at a time.</p>
+  <PageHeader title="A personal collection, opened up." />
+  <section class="page">
+      <!-- TODO Calvin: your story here (first rare book you found, why landfill bothered you), plus a photo. -->
+      <div class="prose-rn">
+        <p>Rare Now was started by Calvin, who is originally from Sri Lanka and has a background in fashion photography. It grew out of a personal collection of books that shaped how Calvin sees.</p>
+        <p>Every book is chosen one at a time: rare and collectable fashion, design, architecture, art and photography books, plus zines and small-press work.</p>
       </div>
       <a href="/contact" class="btn btn-line mt-10">Get in touch</a>
-    </div>
   </section>
 </Base>

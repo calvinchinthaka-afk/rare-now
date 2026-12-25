@@ -17,7 +17,7 @@ const schema = all.filter((e) => e.data.date >= today).map((e) => ({
 <Base title="Events — book fairs & festivals" description="Find Rare Now at book fairs and festivals." schema={schema}>
   <PageHeader eyebrow="Events" title="Find us in person." intro="Book festivals and fairs where you can browse the shelves for real." />
   {groups.map(([label, list]) => (
-    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-16">
+    <section class="px-[var(--pad)] pt-16">
       <h2 class="text-3xl border-b border-ink pb-4">{label}</h2>
       {list.length === 0 ? <p class="mt-6 text-muted">Nothing listed yet.</p> : (
         <ul class="divide-y divide-line">

@@ -1,0 +1,6 @@
+---
+import guides from '../data/guides.json';
+---
+<ul class="gl">
+  {guides.map((g) => <li>{g.href ? <a href={g.href}><b>{g.title}</b><span>{g.line}</span></a> : <div><b>{g.title}</b><span>{g.line}</span></div>}</li>)}
+</ul>

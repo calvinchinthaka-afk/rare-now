@@ -23,7 +23,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': ['Book', 'Product'],
   name: d.title,
-  author: { '@type': 'Person', name: d.author },
+  ...(d.author ? { author: { '@type': 'Person', name: d.author } } : {}),
   ...(d.publisher ? { publisher: { '@type': 'Organization', name: d.publisher } } : {}),
   ...(d.year ? { datePublished: String(d.year) } : {}),
   ...(d.isbn ? { isbn: d.isbn } : {}),
@@ -47,29 +47,35 @@ const details = [
   ['Category', d.category],
   ['Condition', d.condition],
   ['ISBN', d.isbn],
-].filter(([, v]) => v) as [string, string][];
+].filter(([k, v]) => v && !(d.sample && k === 'Condition')) as [string, string][];
 ---
 
-<Base title={`${d.title} by ${d.author}`} description={`${d.title} by ${d.author}${d.year ? ` (${d.year})` : ''}. ${d.condition}. ${d.tags.join(', ')}. ${sold ? 'Found a new home.' : gbp(d.price) + ' — buy one, give one.'}`} image={og.src} type="product" schema={schema}>
-  <div class="mx-auto max-w-7xl px-4 md:px-8 pt-8">
+<Base title={d.author ? `${d.title} by ${d.author}` : d.title} noindex={d.sample} description={d.sample ? `${d.title}: a sample listing.` : `${d.title}${d.author ? ` by ${d.author}` : ''}${d.year ? ` (${d.year})` : ''}. ${d.condition}. ${d.tags.join(', ')}. ${sold ? 'Found a new home.' : gbp(d.price) + ' — buy one, give one.'}`} image={og.src} type={d.sample ? 'website' : 'product'} schema={d.sample ? undefined : schema}>
+  <div class="px-[var(--pad)] pt-8">
     <a href={`/shop?category=${encodeURIComponent(d.category)}`} class="text-sm text-muted hover:text-accent">← {d.category}</a>
   </div>
 
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-6 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+  <section class="px-[var(--pad)] pt-6 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
     <!-- Photos: cover, spine, spreads, wear -->
     <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:gap-4 sm:grid-cols-2 sm:overflow-visible" aria-label="Photos — swipe for more">
       {d.photos.map((p, i) => (
         <Image src={p.src} alt={p.alt} widths={[500, 900, 1300]} sizes={i === 0 ? '(min-width: 1024px) 55vw, 100vw' : '(min-width: 1024px) 27vw, 50vw'}
-          loading={i === 0 ? 'eager' : 'lazy'} class:list={['shrink-0 w-[85%] sm:w-full snap-center object-cover bg-paper-2 aspect-[4/5]', i === 0 ? 'sm:col-span-2' : 'sm:aspect-square']} />
+          loading={i === 0 ? 'eager' : 'lazy'} class:list={['shrink-0 w-[85%] sm:w-full snap-center object-contain bg-paper-2 max-h-[80vh]', i === 0 ? 'sm:col-span-2 sm:p-10' : 'sm:aspect-square']} />
       ))}
     </div>
 
     <div class="lg:sticky lg:top-24 self-start">
       {d.tags.length > 0 && <p class="flex flex-wrap gap-1.5">{d.tags.map((t) => <span class:list={['tag', t === 'Last Copy' && 'tag-accent']}>{t}</span>)}</p>}
       <h1 class="mt-4 text-4xl md:text-6xl">{d.title}</h1>
-      <p class="mt-3 text-lg text-muted">{d.author}{d.year && `, ${d.year}`}</p>
+      <p class="mt-3 text-lg text-muted">{d.edition ?? [d.author, d.year].filter(Boolean).join(', ')}</p>
 
-      {sold ? (
+      {d.sample ? (
+        <div class="mt-8">
+          <p class="font-serif text-4xl">{gbp(d.price)}</p>
+          <p class="mt-4 p-5 bg-[var(--y)] font-semibold">This is a sample, not a real book, so it isn’t for sale. Real stock is on its way.</p>
+          <a href="/donate" class="btn mt-5">Send us your books</a>
+        </div>
+      ) : sold ? (
         <div class="mt-8 border border-ink p-6">
           <p class="font-serif text-3xl"><em>Found a new home.</em></p>
           <p class="mt-2 text-sm text-muted">This copy has sold — and a book went to Sri Lanka with it. Looking for something similar?</p>
@@ -87,10 +93,10 @@ const details = [
 
       {d.whySpecial && <blockquote class="mt-10 font-serif text-2xl italic leading-snug">“{d.whySpecial}”<footer class="mt-2 not-italic text-sm text-muted font-sans">— Calvin</footer></blockquote>}
 
-      <div class="mt-10">
+      {!d.sample && <div class="mt-10">
         <h2 class="eyebrow !text-ink">Condition</h2>
         <p class="mt-2">{d.condition}. {d.conditionNote}</p>
-      </div>
+      </div>}
 
       <dl class="mt-8 border-t border-line">
         {details.map(([k, v]) => (
@@ -103,9 +109,9 @@ const details = [
   </section>
 
   {more.length > 0 && (
-    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-24">
+    <section class="px-[var(--pad)] pt-24">
       <h2 class="text-3xl border-b border-ink pb-4">More {d.category.toLowerCase()}</h2>
-      <div class="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-4">{more.map((b) => <BookCard book={b} />)}</div>
+      <ul class="shelf mt-10">{more.map((b) => <BookCard book={b} />)}</ul>
     </section>
   )}
 </Base>

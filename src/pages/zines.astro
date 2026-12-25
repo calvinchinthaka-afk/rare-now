@@ -11,9 +11,9 @@ const zines = (await getBooks()).filter((b) => b.data.category === 'Zines' && b.
 <Base title="Zines & collaborations" description="Rare Now stocks zines and small-press work and collaborates with fashion photographers, designers and creative directors. Submit your work.">
   <PageHeader eyebrow="Zines & collaborations" title="Made small, kept close." intro="We stock zines and small-press work, and collaborate with fashion photographers, designers and creative directors. Send us yours." image={img} imageAlt="A stack of zines" />
   {zines.length > 0 && (
-    <section class="mx-auto max-w-7xl px-4 md:px-8 pt-20">
+    <section class="px-[var(--pad)] pt-20">
       <h2 class="text-3xl border-b border-ink pb-4">In stock</h2>
-      <div class="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-4">{zines.map((b) => <BookCard book={b} />)}</div>
+      <ul class="shelf mt-10">{zines.map((b) => <BookCard book={b} />)}</ul>
     </section>
   )}
   <section class="mx-auto max-w-3xl px-4 md:px-8 pt-24">

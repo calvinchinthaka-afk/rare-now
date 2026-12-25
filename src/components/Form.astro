@@ -14,10 +14,12 @@ const meta: Record<Variant, { subject: string; event: string }> = {
   collab: { subject: 'Zine / collaboration submission', event: 'zine_submission' },
   contact: { subject: 'Message', event: 'contact_enquiry' },
 };
+const ready = !site.formEndpoint.includes('YOUR_FORM_ID'); // the form stays off until Formspree is set up
 const isBooks = variant === 'individual' || variant === 'organisation';
 ---
 
-<form action={site.formEndpoint} method="POST" class="grid gap-5" data-form data-event={meta[variant].event}>
+{!ready && <p class="mb-6 p-4 bg-[var(--y)] font-medium" role="note">This form isn’t switched on yet, so we can’t receive messages here. Please check back soon.</p>}
+<form action={ready ? site.formEndpoint : undefined} method="POST" class="grid gap-5" data-form data-event={meta[variant].event}>
   <input type="hidden" name="_subject" value={`${meta[variant].subject} — Rare Now`} />
   <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -93,7 +95,7 @@ const isBooks = variant === 'individual' || variant === 'organisation';
     <textarea class="field min-h-32 normal-case tracking-normal font-normal" name="message" required={!isBooks}></textarea>
   </label>
 
-  <button type="submit" class="btn btn-dark justify-self-start">{submitLabel}</button>
+  <button type="submit" disabled={!ready} class="btn justify-self-start disabled:opacity-40 disabled:pointer-events-none">{submitLabel}</button>
   <p class="text-sm" role="status" aria-live="polite" data-status></p>
 </form>
 

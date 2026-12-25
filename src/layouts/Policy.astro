@@ -1,0 +1,10 @@
+---
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+interface Props { title: string; intro: string; description: string }
+const { title, intro, description } = Astro.props;
+---
+<Base title={title} description={description}>
+  <PageHeader title={title} intro={intro} />
+  <div class="page"><div class="prose-rn"><slot /><p class="text-sm text-muted">Last updated 25 December 2026.</p></div></div>
+</Base>

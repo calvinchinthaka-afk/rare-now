@@ -1,6 +1,6 @@
 # Rare Now: handoff
 
-**Live:** https://rarenow.online · **Repo:** https://github.com/calvinchinthaka-afk/rare-now (public, branch `main`) · **Updated:** 30 November 2026
+**Live:** https://rarenow.online · **Repo:** https://github.com/calvinchinthaka-afk/rare-now (public, branch `main`) · **Updated:** 25 December 2026
 
 Rare Now sells rare and second-hand fashion, design, architecture and art books, which keeps them out of landfill. It runs on buy one, give one: every book bought sends a book to Sri Lanka. Sales go through eBay for now.
 
@@ -155,6 +155,12 @@ GA4 loads only when `PUBLIC_GA_ID` is set.
 5. Check mobile and desktop on the live site.
 
 ## 11. History
+
+- 25 Dec 2026: fluoro redesign (white, black, `--y` yellow, `--p` pink; Archivo font, only the RARE NOW logo is oversized). New: `/guides`, `/returns`, `/delivery`, `/terms`, `llms.txt`, new footer. **This replaces the older notes above on look, fonts and example books.**
+  - The 12 books in `src/content/books/` are made up and have `sample: true`. That shows "not for sale", drops the product schema and adds noindex. Delete them once real books are in, and remove the notice in `Header.astro`.
+  - Forms stay disabled, with a note, until `formEndpoint` in `site.json` has a real Formspree ID.
+  - Impact counters stay hidden until a number is above 0. Search the code for `TODO Calvin` for missing personal copy.
+  - Terms and Returns still need the legal seller name, address and email, and should be checked by someone qualified.
 
 - 27 Nov 2026: built in the "Team Calvin Racing website" session.
 - 28 Nov 2026: moved to `Desktop/websites/rare now`; pushed to GitHub and deployed to GitHub Pages.

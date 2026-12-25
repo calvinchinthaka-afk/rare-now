@@ -13,7 +13,10 @@ const books = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      author: z.string(),
+      author: z.string().optional(),
+      edition: z.string().optional(), // short line under the title, e.g. "Magazine, issue 4"
+      widthMm: z.number().default(220), // real width of the book: sets its size on the shelf
+      sample: z.boolean().default(false), // made-up book: shown as a sample, can't be bought
       publisher: z.string().optional(),
       year: z.number().optional(),
       category: z.enum(site.categories as [string, ...string[]]),

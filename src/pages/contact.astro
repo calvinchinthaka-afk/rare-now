@@ -6,13 +6,13 @@ import site from '../data/site.json';
 ---
 
 <Base title="Contact" description="Contact Rare Now about a book, a donation, wholesale or a collaboration.">
-  <PageHeader eyebrow="Contact" title="Say hello." intro="About a book, a collection, wholesale or a collaboration." />
-  <section class="mx-auto max-w-7xl px-4 md:px-8 pt-14 grid gap-12 md:grid-cols-[1.4fr_1fr]">
-    <Form variant="contact" submitLabel="Send message" />
-    <aside class="grid gap-6 content-start text-sm">
+  <PageHeader eyebrow="Contact" title="Contact" intro="Ask about a book, a collection, wholesale or working together." />
+  <section class="page grid gap-12 md:grid-cols-[1.4fr_1fr]">
+    <div><Form variant="contact" submitLabel="Send message" /></div>
+    <aside class="grid gap-6 content-start">
       <div><p class="eyebrow">Donating books?</p><a href="/donate" class="mt-2 inline-block link">Use the donate form</a></div>
       <div><p class="eyebrow">Buying in bulk?</p><a href="/wholesale" class="mt-2 inline-block link">Wholesale enquiries</a></div>
-      <div><p class="eyebrow">Elsewhere</p>{site.socials.map((s) => <a href={s.url} target="_blank" rel="noopener" class="mt-2 block link">{s.name}</a>)}</div>
+      <div><p class="eyebrow">Already bought something?</p><a href="/returns" class="mt-2 inline-block link">Returns</a>, <a href="/delivery" class="link">delivery</a></div>
       {site.email && <div><p class="eyebrow">Email</p><a href={`mailto:${site.email}`} class="mt-2 inline-block link">{site.email}</a></div>}
     </aside>
   </section>
