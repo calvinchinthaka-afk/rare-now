@@ -1,25 +1,34 @@
 ---
+// Guide pages. `question` and `short` (40 to 60 words) sit at the top; `faq` answers may contain links.
+// The published and updated dates are in src/data/guides.json. Change "updated" only when the guide really changes.
 import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import GuideCards from '../components/GuideCards.astro';
-interface Props { title: string; seoTitle?: string; description: string; short: string; art: string; tone: string; toc: string[][]; faq: string[][] }
-const { title, seoTitle = title, description, short, art, tone, toc, faq } = Astro.props;
+import guides from '../data/guides.json';
+import { fmtDate } from '../lib/content';
+interface Props { title: string; seoTitle: string; description: string; question: string; short: string; art: string; tone: string; toc: string[][]; faq: string[][] }
+const { title, seoTitle, description, question, short, art, tone, toc, faq } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).toString();
-const store = { '@id': new URL('/#store', Astro.site).toString() };
+const org = { '@id': new URL('/#store', Astro.site).toString() };
+const g = guides.find((x) => Astro.url.pathname.replace(/\/$/, '').endsWith(x.href))!;
+const plain = (s: string) => s.replace(/<[^>]+>/g, '');
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: seoTitle, description, inLanguage: 'en-GB', datePublished: '2026-12-25', url, author: store, publisher: store },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: 'en-GB', datePublished: g.published, dateModified: g.updated, url, mainEntityOfPage: url, image: new URL('/og-default.jpg', Astro.site).toString(), author: org, publisher: org },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [[question, short], ...faq].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
 ];
+const day = (d: string) => fmtDate(new Date(d));
 ---
 <Base title={seoTitle} description={description} type="article" schema={schema}>
-  <PageHeader title={title} intro={short} art={art} tone={tone} />
+  <PageHeader title={title} question={question} intro={short} art={art} tone={tone}>
+    <p class="by">By <a href="/about">Rare Now</a>. Published <time datetime={g.published}>{day(g.published)}</time>. Updated <time datetime={g.updated}>{day(g.updated)}</time>.</p>
+  </PageHeader>
   <slot name="tool" />
   <div class="body">
     <nav class="toc" aria-label="On this page">{[...toc, ['faq', 'Questions']].map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
     <article class="guide">
       <slot />
-      <h2 id="faq">Questions</h2>
-      {faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+      <h2 id="faq">Questions people ask</h2>
+      {faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p set:html={a} /></details>)}
     </article>
   </div>
   <section class="sec" style="background:#f0f0f0"><h2>More guides</h2><GuideCards skip={Astro.url.pathname} /></section>

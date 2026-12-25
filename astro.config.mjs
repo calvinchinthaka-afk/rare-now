@@ -47,11 +47,26 @@ function prefixRootLinks(basePath) {
 const bookDir = new URL('./src/content/books/', import.meta.url);
 const bookFiles = readdirSync(bookDir).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
 const samples = bookFiles.filter((f) => /^sample: true/m.test(readFileSync(new URL(f, bookDir), 'utf8'))).map((f) => f.replace('.md', ''));
-const inSitemap = (/** @type {string} */ url) => !samples.some((id) => url.includes(`/books/${id}`)) && !(samples.length === bookFiles.length && /\/collections\/./.test(url));
+const inSitemap = (/** @type {string} */ url) => !/\/journal\/$/.test(url) && !samples.some((id) => url.includes(`/books/${id}`)) && !(samples.length === bookFiles.length && /\/collections\/./.test(url));
+
+// Pages live at /page/, so point links straight there and save visitors a redirect.
+const trailingSlashes = {
+  name: 'trailing-slashes',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const root = fileURLToPath(dir);
+      for (const f of await readdir(root, { recursive: true })) {
+        if (!f.endsWith('.html')) continue;
+        const html = await readFile(join(root, f), 'utf8');
+        await writeFile(join(root, f), html.replace(/(<a\b[^>]*?\shref=")(\/[^"?#.]*[^"?#./])(?=["?#])/g, '$1$2/'));
+      }
+    },
+  },
+};
 
 export default defineConfig({
   site,
   base,
-  integrations: [sitemap({ filter: inSitemap }), prefixRootLinks(base)],
+  integrations: [sitemap({ filter: inSitemap }), trailingSlashes, prefixRootLinks(base)],
   vite: { plugins: [tailwindcss()] },
 });

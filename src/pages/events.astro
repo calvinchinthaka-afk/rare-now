@@ -14,8 +14,8 @@ const schema = all.filter((e) => e.data.date >= today).map((e) => ({
 }));
 ---
 
-<Base title="Events — book fairs & festivals" description="Find Rare Now at book fairs and festivals." schema={schema}>
-  <PageHeader title="Find us in person" intro="Book fairs and festivals where you can pick things up and flick through them." art="events" tone="#8fc3f7" />
+<Base title="Book Fairs and Events With Rare Now" description="Find Rare Now at book fairs and festivals, or invite us to your fair, zine night or degree show with a table of fashion, art and design books." schema={schema}>
+  <PageHeader title="Book fairs and events" crumb="Events" intro="Book fairs and festivals where you can pick things up and flick through them." art="events" tone="#8fc3f7" />
   {all.length === 0 && (
     <section class="sec split">
       <div><h2>Nothing booked yet</h2><p>The next fair will be listed here as soon as it’s confirmed.</p></div>

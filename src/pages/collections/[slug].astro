@@ -11,9 +11,11 @@ const c = colls.find((x) => x.slug === Astro.props.slug) as Coll;
 const books = c.pick((await getBooks()).filter((b) => b.data.status === 'available'));
 const samples = books.some((b) => b.data.sample);
 const near = colls.filter((x) => x.kind === c.kind);
+const title_ = ['Magazines', 'Zines'].includes(c.title) ? c.title : `${c.title} Books`;
+const seo = c.kind === 'subject' ? `Second-hand ${title_} in London` : c.title.includes('books') ? `Second-hand ${c.title}` : `${c.title}: Second-hand Books`;
 const title = c.kind === 'subject' && !['Magazines', 'Zines'].includes(c.title) ? `${c.title} books` : c.title;
 ---
-<Base title={title} noindex={books.every((b) => b.data.sample)} description={`${title}, second-hand, from Rare Now in London. ${c.line}`}>
+<Base title={seo} noindex={books.every((b) => b.data.sample)} description={`${title}, second-hand, from Rare Now in London. ${c.line} Browse this shelf or see our others.`}>
   <PageHeader title={title} intro={c.line} tone={c.tone} />
   <section class="sec" style="padding-top:24px">
     <ul class="chips" style="margin:0 0 30px">{near.map((x) => <li><a href={`/collections/${x.slug}`} aria-current={x.slug === c.slug ? 'page' : undefined}>{x.title}</a></li>)}<li><a href="/collections">All collections</a></li></ul>

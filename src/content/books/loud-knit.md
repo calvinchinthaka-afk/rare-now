@@ -10,7 +10,7 @@ price: 32
 widthMm: 215
 photos:
   - src: ../../assets/images/books/loud-knit.png
-    alt: Sample cover for Loud Knit
+    alt: "Sample cover for Loud Knit: zigzag knit stripes in green, pink, yellow and black"
 status: available
 added: 2026-12-20
 bestseller: true

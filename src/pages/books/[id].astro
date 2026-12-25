@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BookCard from '../../components/BookCard.astro';
 import { getBooks, gbp } from '../../lib/content';
 import site from '../../data/site.json';
@@ -50,14 +51,14 @@ const details = [
 ].filter(([k, v]) => v && !(d.sample && k === 'Condition')) as [string, string][];
 ---
 
-<Base title={d.author ? `${d.title} by ${d.author}` : d.title} noindex={d.sample} description={d.sample ? `${d.title}: a sample listing.` : `${d.title}${d.author ? ` by ${d.author}` : ''}${d.year ? ` (${d.year})` : ''}. ${d.condition}. ${d.tags.join(', ')}. ${sold ? 'Found a new home.' : gbp(d.price) + ' — buy one, give one.'}`} image={og.src} type={d.sample ? 'website' : 'product'} schema={d.sample ? undefined : schema}>
+<Base title={d.sample ? `${d.title} (Sample Book Listing)` : d.author ? `${d.title} by ${d.author}` : d.title} noindex={d.sample} description={d.sample ? `${d.title} is a sample listing in ${d.category}. It shows how books will look in the Rare Now shop. It isn’t a real book and it isn’t for sale.` : `${d.title}${d.author ? ` by ${d.author}` : ''}${d.year ? ` (${d.year})` : ''}. ${d.condition}. ${d.tags.join(', ')}. ${sold ? 'Found a new home.' : gbp(d.price) + '. Buy one, give one.'}`} image={og.src} type={d.sample ? 'website' : 'product'} schema={d.sample ? undefined : schema}>
   <div class="px-[var(--pad)] pt-8">
-    <a href={`/shop?category=${encodeURIComponent(d.category)}`} class="text-sm text-muted hover:text-accent">← {d.category}</a>
+    <Breadcrumbs title={d.title} />
   </div>
 
   <section class="px-[var(--pad)] pt-6 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
     <!-- Photos: cover, spine, spreads, wear -->
-    <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:gap-4 sm:grid-cols-2 sm:overflow-visible" aria-label="Photos — swipe for more">
+    <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:gap-4 sm:grid-cols-2 sm:overflow-visible" aria-label="Photos of this book">
       {d.photos.map((p, i) => (
         <Image src={p.src} alt={p.alt} widths={[500, 900, 1300]} sizes={i === 0 ? '(min-width: 1024px) 55vw, 100vw' : '(min-width: 1024px) 27vw, 50vw'}
           loading={i === 0 ? 'eager' : 'lazy'} class:list={['shrink-0 w-[85%] sm:w-full snap-center object-contain bg-paper-2 max-h-[80vh]', i === 0 ? 'sm:col-span-2 sm:p-10' : 'sm:aspect-square']} />
@@ -78,7 +79,7 @@ const details = [
       ) : sold ? (
         <div class="mt-8 border border-ink p-6">
           <p class="font-serif text-3xl"><em>Found a new home.</em></p>
-          <p class="mt-2 text-sm text-muted">This copy has sold — and a book went to Sri Lanka with it. Looking for something similar?</p>
+          <p class="mt-2 text-sm text-muted">This copy has sold. Looking for something similar?</p>
           <a href={`/shop?category=${encodeURIComponent(d.category)}`} class="btn btn-line mt-5">More {d.category.toLowerCase()} books</a>
         </div>
       ) : (
@@ -87,11 +88,11 @@ const details = [
           {d.ebayUrl
             ? <a href={d.ebayUrl} target="_blank" rel="noopener" class="btn btn-dark w-full mt-5 !py-5 text-sm" data-track="ebay_click" data-book={book.id}>Buy on eBay</a>
             : <a href="/contact" class="btn btn-dark w-full mt-5 !py-5">Ask about this book</a>}
-          <p class="mt-3 text-sm text-muted"><span class="text-accent">Buy one, give one</span> — this purchase sends a book to Sri Lanka.</p>
+          <p class="mt-3 text-sm text-muted"><span class="text-accent">Buy one, give one.</span> This purchase sends a book to Sri Lanka.</p>
         </div>
       )}
 
-      {d.whySpecial && <blockquote class="mt-10 font-serif text-2xl italic leading-snug">“{d.whySpecial}”<footer class="mt-2 not-italic text-sm text-muted font-sans">— Calvin</footer></blockquote>}
+      {d.whySpecial && <blockquote class="mt-10 font-serif text-2xl italic leading-snug">“{d.whySpecial}”<footer class="mt-2 not-italic text-sm text-muted font-sans">Calvin</footer></blockquote>}
 
       {!d.sample && <div class="mt-10">
         <h2 class="eyebrow !text-ink">Condition</h2>

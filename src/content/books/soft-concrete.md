@@ -10,7 +10,7 @@ price: 120
 widthMm: 255
 photos:
   - src: ../../assets/images/books/soft-concrete.png
-    alt: Sample cover for Soft Concrete
+    alt: "Sample cover for Soft Concrete: five grey arched columns, tallest to shortest"
 status: available
 added: 2026-12-18
 tags: ["First Edition"]

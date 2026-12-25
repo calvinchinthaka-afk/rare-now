@@ -26,16 +26,17 @@ const picks = [...order.flatMap((id) => books.filter((b) => b.id === id)), ...bo
 const pile = await Promise.all(picks.map(async (b, i) => ({ ...spots[i], src: (await getImage({ src: b.data.photos[0].src, width: 460 })).src })));
 const vars = (p: { d: number[]; m?: number[] }) => ['l', 't', 'bw', 'r'].map((k, i) => `--${k}:${p.d[i]};--m${k}:${(p.m ?? p.d)[i]}`).join(';');
 const ticker = ['Buy one, give one', 'Zines, magazines and rare books', 'Clearing a studio? Send us the books', 'Read it, lend it, never bin it'];
+const site_ = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rare Now', url: new URL('/', Astro.site).toString(), inLanguage: 'en-GB', publisher: { '@id': new URL('/#store', Astro.site).toString() } };
 ---
 
-<Base>
+<Base title="Second-hand Fashion, Art and Design Books" description="Second-hand fashion, art, design and photography books, magazines and zines, saved from landfill in London. Buy one and another goes to Sri Lanka." schema={site_}>
   <section class="hero">
-    <h1 class="word" aria-label="Rare Now"><span>RARE</span><span>NOW</span></h1>
+    <div class="word" aria-hidden="true"><span>RARE</span><span>NOW</span></div>
     <div class="pile" aria-hidden="true">
       {pile.map((p) => <div class:list={['bk', !p.m && 'dk']} style={vars(p)}><img src={p.src} alt="" draggable="false" /></div>)}
     </div>
     <div class="heroend">
-      <p>Second-hand fashion, art and design books and magazines, saved from landfill and sold on from London.</p>
+      <div class="what"><h1>Second-hand fashion, art and design books</h1><p>Books, magazines and zines saved from landfill and sold on from London.</p></div>
       <div class="acts"><a class="btn" href="#new">Shop the books</a><a class="btn btn-line" href="#send">Send us yours</a></div>
     </div>
   </section>

@@ -2,22 +2,23 @@
 import Guide from '../../layouts/Guide.astro';
 const toc = [['quick', 'Who takes what'], ['good', 'Is it good enough?'], ['lots', 'If you have a lot'], ['worth', 'If it might be valuable'], ['no', 'If nobody wants it']];
 const faq = [
-  ['Do London libraries take donated books?', 'Some do, but many are choosy or say no. Lewisham’s main libraries don’t generally accept them, while Richmond welcomes some recent books in good condition. Check your borough’s website first.'],
-  ['Can I donate books by post?', 'Yes. Oxfam has a free postal service using its donation bags or your own, dropped off at a DPD point.'],
-  ['Can I leave books outside a charity shop?', 'No. They get rained on, and the shop may have to pay to throw them away. Go when it’s open, or ring first if you have several boxes.'],
+  ["Are charity shops still taking books?", "Yes. <a href=\"https://www.oxfam.org.uk/donate/donate-to-our-shops/donating-books/\">Oxfam</a> says most of its 500 or more high street shops accept them, though there may be times when one can’t. A quick call saves you the trip."],
+  ["Where can I donate children’s books in London?", "The <a href=\"https://childrensbookproject.co.uk/families-and-individuals/\">Children’s Book Project</a> gives outgrown books to families with very few of their own. It has a map of drop-off points. It can’t take tatty, ex-library, reading scheme or textbook donations."],
+  ["Can you donate books to the library in the UK?", "It depends on the library. <a href=\"https://libraries.lewisham.gov.uk/digital-content/policies-and-terms/stock-donations\">Lewisham’s main libraries</a> generally don’t accept them, with rare exceptions for books in pristine condition. Look on your council’s website before you go."],
 ];
 const places = [
-  ['Oxfam bookshops', 'Books of all kinds, including rare ones. The Bloomsbury Street shop has a large art section. Shops sometimes fill up, so check first.', 'https://www.oxfam.org.uk/donate/donate-to-our-shops/donating-books/'],
+  ['Oxfam bookshops', 'Books of all kinds, including rare ones. The Bloomsbury Street shop has a large art section. You can post books to Oxfam too, through a DPD drop-off point.', 'https://www.oxfam.org.uk/donate/donate-to-our-shops/donating-books/'],
   ['British Red Cross', 'All its charity shops take books. Palmers Green is its specialist bookshop in London, and takes rare books, maps and sheet music too. Some shops can collect.', 'https://www.redcross.org.uk/shop/charity-bookshops'],
   ['Book banks in north London', 'Better World Books banks at the area’s reuse and recycling centres, for books in good condition.', 'https://www.nlwa.gov.uk/whatcanwerecycle/books'],
-  ['Your library', 'It depends on the borough. Camden and Richmond take some, if they meet the same standard as books they’d buy. Lewisham’s community libraries can’t take any.', 'https://libraries.lewisham.gov.uk/digital-content/policies-and-terms/stock-donations'],
+  ['Your library', 'It depends on the borough. Richmond <a href="https://www.richmond.gov.uk/media/11386/lending_stock_policy.pdf">takes some</a>, if they meet the same standard as books it buys. Lewisham’s community libraries can’t take any.', 'https://libraries.lewisham.gov.uk/digital-content/policies-and-terms/stock-donations'],
 ];
 ---
-<Guide title="Where to donate books in London" description="Where to donate books in London: charity bookshops, book banks, libraries and us. Who takes what, what they turn away and what to do with a lot of books."
-  short="Most charity shops take books in good condition. Oxfam and the British Red Cross have specialist bookshops, north London has book banks, and libraries vary by borough. Send us your fashion, art and design books." art="london" tone="#8fc3f7" toc={toc} faq={faq}>
+<Guide title="Where to donate books in London" seoTitle="Where to Donate Books in London: Who Takes What" description="Where to donate books in London: Oxfam, British Red Cross, book banks, libraries, children’s charities and us. Who takes what, and what they turn away."
+  question="Where can I donate books in London?"
+  short="Try an Oxfam or British Red Cross bookshop, most other charity shops, or a book bank at a north London recycling centre. Some libraries take recent books in good condition. The Children’s Book Project takes children’s books, and we look for fashion, art and design. Check first, because shops fill up." art="london" tone="#8fc3f7" toc={toc} faq={faq}>
   <h2 id="quick">Who takes what</h2>
   <dl class="places">
-    {places.map(([n, d, u]) => <div><dt><a href={u}>{n}</a></dt><dd>{d}</dd></div>)}
+    {places.map(([n, d, u]) => <div><dt><a href={u}>{n}</a></dt><dd set:html={d} /></div>)}
     <div><dt><a href="/donate">Rare Now</a></dt><dd>That’s us. We look for fashion, art, design, architecture and photography books, plus magazines and zines, and we’ll sort mixed boxes from organisations.</dd></div>
   </dl>
   <p>We checked these in December 2026. Places change their rules, so look before you carry a heavy bag across town.</p>
@@ -31,7 +32,7 @@ const places = [
   </ul>
 
   <h2 id="lots">If you have a lot</h2>
-  <p>Ring before you load the car. A small shop can’t store twenty boxes. It helps if you can say how many there are, what they’re about, and whether there are stairs.</p>
+  <p>Ring before you load the car. A small shop can’t store twenty boxes. Don’t leave them outside when it’s closed, because rain ruins them. It helps if you can say how many there are, what they’re about, and whether there are stairs.</p>
   <p>Put books in small boxes, with the heavy ones flat at the bottom. If you’re clearing a studio, a library or a school, <a href="/donate#organisations">tell us what you have</a>.</p>
 
   <h2 id="worth">If it might be valuable</h2>

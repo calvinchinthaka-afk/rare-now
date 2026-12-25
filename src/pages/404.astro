@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 ---
 
-<Base title="Page not found">
-  <PageHeader title="This page is out of print." intro="It may have found a new home." art="missing" tone="#f9d34c">
+<Base title="Page Not Found" noindex description="Sorry, this page isn’t here. Go to the shop, read our guides, or use the site map to find what you were looking for on the Rare Now website.">
+  <PageHeader title="This page is out of print" crumb={false} intro="We can’t find the page you wanted. It may have moved." art="missing" tone="#f9d34c">
     <a href="/shop" class="btn btn-dark mt-8">Browse the shelves</a>
+    <p class="mt-5"><a href="/site-map" class="link inline-block py-3">See every page</a></p>
   </PageHeader>
 </Base>

@@ -3,12 +3,12 @@ import Policy from '../layouts/Policy.astro';
 const analytics = Boolean(import.meta.env.PUBLIC_GA_ID);
 ---
 
-<Policy title="Privacy" intro="What this site collects, and why." description="What Rare Now collects, why, and your rights." art="privacy" tone="#f9d34c" facts={[analytics ? ["Visits counted", "With Google Analytics, which you can turn off"] : ["No tracking", "No analytics or advertising cookies"], ["Never sold", "Your details stay with us and the services we use"], ["Your call", "Ask to see, correct or delete what we hold"]]}>
+<Policy title="Privacy and cookies" seoTitle="Privacy and Cookies Policy" intro="What this site collects, and why." description="What personal details Rare Now collects, why we need them, who we share them with, how we use cookies, how long we keep things and what your rights are." art="privacy" tone="#f9d34c" facts={[analytics ? ["Visits counted", "With Google Analytics, which you can turn off"] : ["No tracking", "No analytics or advertising cookies"], ["Never sold", "Your details stay with us and the services we use"], ["Your call", "Ask to see, correct or delete what we hold"]]}>
   {analytics ? <Fragment>
 
   <section><h2>Analytics</h2><div>
-  <p>This site uses <strong>Google Analytics</strong> to count visits and see which pages people read, which books people look at, and whether the "Buy on eBay" buttons and forms are used. It helps us improve the site and see which books and subjects people are interested in.</p>
-    <p>Google Analytics sets cookies and collects things like your approximate location, device and browser. It doesn't tell us who you are. Google processes this data — see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>.</p>
+  <p>This site uses <strong>Google Analytics</strong> to count visits and see which pages people read, which books people look at, and whether the “Buy on eBay” buttons and forms are used. It helps us improve the site and see which books and subjects people are interested in.</p>
+    <p>Google Analytics sets cookies and collects things like your approximate location, device and browser. It doesn’t tell us who you are. Google processes this data. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>.</p>
   </div></section>
   <section><h2>Turn analytics off</h2><div>
   <p>You can switch analytics off for this browser at any time:</p>
@@ -17,8 +17,9 @@ const analytics = Boolean(import.meta.env.PUBLIC_GA_ID);
   </div></section>
   </Fragment> : <Fragment>
 
-  <section><h2>Cookies and tracking</h2><div>
-  <p>This site doesn’t use analytics or advertising cookies. If that changes, we’ll update this page.</p>
+  <section><h2>Cookies</h2><div>
+  <p>This site doesn’t set any cookies. There’s no analytics, no advertising, and no embedded video or social media posts. Our fonts come from our own site.</p>
+  <p>If you follow a link to eBay or another website, that site may set its own cookies. If we add any, we’ll say so here first.</p>
   </div></section>
   </Fragment>}
 

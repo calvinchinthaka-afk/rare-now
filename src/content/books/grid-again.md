@@ -10,7 +10,7 @@ price: 55
 widthMm: 210
 photos:
   - src: ../../assets/images/books/grid-again.png
-    alt: Sample cover for Grid, Again
+    alt: "Sample cover for Grid, Again: a grid of black and white squares on red"
 status: available
 added: 2026-12-14
 tags: ["Last Copy"]

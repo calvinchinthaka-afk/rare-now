@@ -156,6 +156,12 @@ GA4 loads only when `PUBLIC_GA_ID` is set.
 
 ## 11. History
 
+- 25 Dec 2026 (night): full check of layout, words, search and policies.
+  - Guides use `src/layouts/Guide.astro`: `question` and `short` (40 to 60 words) at the top, `faq` at the bottom. Published and updated dates are in `src/data/guides.json`; change `updated` only when a guide really changes.
+  - `Breadcrumbs.astro` shows the trail and writes its structured data. `Policy.astro` takes `seoTitle` for the Google title.
+  - The build adds trailing slashes to internal links (`astro.config.mjs`). `robots.txt.ts` names the search and AI crawlers.
+  - `/journal` is noindex and out of the sitemap while it has no published posts. The five drafts still contain `[CALVIN: ...]` notes, and some repeat the guides.
+
 - 25 Dec 2026 (evening): collections, new policies and site map.
   - Books sit on pale tiles with an italic label (`BookCard.astro`). The label comes from the book's `tags`, or `bestseller: true`.
   - Collections are defined in `src/lib/collections.ts`. Add `collections: ["Icons"]` or `["London"]` to a book to put it in one; books 230 mm or wider go into Coffee table books by themselves.

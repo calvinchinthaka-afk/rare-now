@@ -9,7 +9,7 @@ price: 9
 widthMm: 148
 photos:
   - src: ../../assets/images/books/peckham-portraits.png
-    alt: Sample cover for Peckham Portraits
+    alt: "Sample cover for Peckham Portraits: a black figure in a pink visor on fluorescent yellow"
 status: available
 added: 2026-12-15
 tags: ["Last Copy"]

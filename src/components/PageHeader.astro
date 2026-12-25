@@ -1,10 +1,12 @@
 ---
 // Header for the inside pages: a colour band with a drawing. `tone` is any CSS colour; `art` is a name from Art.astro.
+// `question` is the main question a guide answers; `intro` is then the short answer. `crumb` is the short name in the breadcrumb.
 import Art from './Art.astro';
-interface Props { title: string; intro?: string; art?: string; tone?: string }
-const { title, intro, art, tone = 'var(--y)' } = Astro.props;
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { title: string; intro?: string; art?: string; tone?: string; question?: string; crumb?: string | false }
+const { title, intro, art, tone = 'var(--y)', question, crumb = title } = Astro.props;
 ---
 <section class:list={['gh ph', art && 'has-art']} style={`background:${tone}`}>
-  <div><h1>{title}</h1>{intro && <p class="short">{intro}</p>}<slot /></div>
+  <div>{crumb && <Breadcrumbs title={crumb} />}<h1>{title}</h1>{question && <p class="q">{question}</p>}{intro && <p class="short">{intro}</p>}<slot /></div>
   {art && <Art name={art} />}
 </section>

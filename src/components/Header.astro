@@ -10,7 +10,7 @@ const path = Astro.url.pathname.slice(base.length).replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/') || (href === '/shop' && path.startsWith('/books'));
 ---
 
-<p class="notice">New site in progress. The books shown are samples.</p>
+<aside class="notice" aria-label="Site notice">New site in progress. The books shown are samples.</aside>
 <header class="top">
   <a class="logo" href="/">RARE NOW</a>
   <nav aria-label="Main">{links.map((l) => <a href={l.href} class={l.wide ? 'x' : undefined} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}</nav>

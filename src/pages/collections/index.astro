@@ -6,8 +6,8 @@ import { colls } from '../../lib/collections';
 const edits = colls.filter((c) => c.kind === 'edit');
 const subjects = colls.filter((c) => c.kind === 'subject');
 ---
-<Base title="Collections" description="Second-hand book collections from Rare Now: new arrivals, best sellers, signed and special editions, coffee table books, icons, London, and every subject.">
-  <PageHeader title="Collections" intro="Start with what’s new, or pick a shelf." />
+<Base title="Second-hand Book Collections by Subject" description="Browse second-hand book collections: new arrivals, signed and special editions, coffee table books, icons and London, plus fashion, art, design and zines.">
+  <PageHeader title="Second-hand book collections" crumb="Collections" intro="Start with what’s new, or pick a shelf." />
   <section class="sec" style="padding-bottom:0">
     <ul class="routes" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">{edits.map((c) => <li><a href={`/collections/${c.slug}`} style={`background:${c.tone}`}><b>{c.title}</b><span>{c.line}</span></a></li>)}</ul>
   </section>

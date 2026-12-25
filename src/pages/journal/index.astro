@@ -7,9 +7,9 @@ const posts = await getJournal();
 const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluster === c));
 ---
 
-<Base title="Journal" description="Collecting rare fashion and art books, book care, zines, donating books and what happens to unwanted books — from Rare Now.">
-  <PageHeader title="Notes from the shelves." intro="Collecting, caring for and rehoming books — written from real stock." art="terms" tone="#8fc3f7" />
-  {posts.length === 0 ? <p class="px-[var(--pad)] pt-12 text-muted">First articles coming soon.</p> : used.map((c) => (
+<Base title="Journal: Notes on Rare and Second-hand Books" noindex={posts.length === 0} description="Notes from Rare Now on collecting fashion and art books, looking after them, zines, donating books and what happens to the ones nobody wants.">
+  <PageHeader title="Journal" intro="Collecting, looking after and passing on books." art="terms" tone="#8fc3f7" />
+  {posts.length === 0 ? <p class="px-[var(--pad)] pt-12">There’s nothing here yet. <a href="/guides" class="link">Read our guides</a> instead.</p> : used.map((c) => (
     <section class="px-[var(--pad)] pt-16">
       <h2 class="text-3xl border-b border-ink pb-4">{clusters[c]}</h2>
       <ul class="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">

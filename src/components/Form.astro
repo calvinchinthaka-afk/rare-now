@@ -8,8 +8,8 @@ interface Props { variant: Variant; submitLabel?: string }
 const { variant, submitLabel = 'Send' } = Astro.props;
 
 const meta: Record<Variant, { subject: string; event: string }> = {
-  individual: { subject: 'Book donation / sale — individual', event: 'donate_submitted' },
-  organisation: { subject: 'Book donation — organisation', event: 'organisation_enquiry' },
+  individual: { subject: 'Book donation or sale, individual', event: 'donate_submitted' },
+  organisation: { subject: 'Book donation, organisation', event: 'organisation_enquiry' },
   wholesale: { subject: 'Wholesale enquiry', event: 'wholesale_enquiry' },
   partnership: { subject: 'Partnership enquiry', event: 'partnership_enquiry' },
   collab: { subject: 'Zine / collaboration submission', event: 'zine_submission' },
@@ -21,7 +21,7 @@ const isBooks = variant === 'individual' || variant === 'organisation';
 
 {!ready && <p class="mb-6 p-4 rounded-xl bg-[var(--y)] font-medium" role="note">This form isn’t switched on yet, so we can’t receive messages here. Please check back soon.</p>}
 <form action={ready ? site.formEndpoint : undefined} method="POST" class="grid gap-5" data-form data-event={meta[variant].event}>
-  <input type="hidden" name="_subject" value={`${meta[variant].subject} — Rare Now`} />
+  <input type="hidden" name="_subject" value={`${meta[variant].subject}, Rare Now`} />
   <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
 
   {variant === 'organisation' && (
@@ -45,7 +45,7 @@ const isBooks = variant === 'individual' || variant === 'organisation';
         )}
         <label class="label">Roughly how many books?
           <select class="field" name="quantity">
-            <option>Under 20</option><option>20–100</option><option>100–500</option><option>500+</option>
+            <option>Under 20</option><option>20 to 100</option><option>100 to 500</option><option>More than 500</option>
           </select>
         </label>
         <label class="label">Collection needed?
@@ -57,7 +57,7 @@ const isBooks = variant === 'individual' || variant === 'organisation';
         <legend class="label mb-2">Subjects (tick any)</legend>
         <div class="flex flex-wrap gap-2">
           {[...site.categories, 'Mixed / general'].map((c) => (
-            <label class="inline-flex items-center gap-2 rounded-lg bg-paper border border-line px-3 py-2 text-sm cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper">
+            <label class="inline-flex items-center gap-2 rounded-lg bg-paper border border-line px-3 min-h-11 text-sm cursor-pointer has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper">
               <input type="checkbox" name="subjects" value={c} class="sr-only" />{c}
             </label>
           ))}
@@ -124,7 +124,7 @@ const isBooks = variant === 'individual' || variant === 'organisation';
         if (!res.ok) throw new Error();
         (window as any).rnTrack?.(form.dataset.event, { page: location.pathname });
         form.reset();
-        status.textContent = 'Thank you — we have your message and will reply soon.';
+        status.textContent = 'Thank you. We have your message and will reply soon.';
         status.className = 'text-sm';
       } catch {
         status.textContent = 'Something went wrong. Please try again in a moment.';

@@ -1,7 +1,7 @@
 [
-  { "title": "How to recycle books", "href": "/guides/how-to-recycle-books", "art": "recycle", "tone": "#e6ff00", "line": "Paperbacks, hardbacks, damp ones, and when not to recycle at all." },
-  { "title": "How to upcycle a wrecked book", "href": "/guides/how-to-upcycle-a-book", "art": "upcycle", "tone": "#f9d34c", "line": "Four things to make from a book nobody can read again." },
-  { "title": "Where to donate books in London", "href": "/guides/where-to-donate-books-in-london", "art": "london", "tone": "#8fc3f7", "line": "Who takes what, and what they turn away." },
-  { "title": "How to spot a first edition", "href": "/guides/how-to-spot-a-first-edition", "art": "first", "tone": "#f7a8d4", "line": "Read the number line, then check the jacket." },
-  { "title": "Collecting fashion magazines on a student budget", "href": "/guides/collecting-fashion-magazines-on-a-budget", "art": "magazines", "tone": "#f26430", "line": "Read them free, then buy the ones you can’t stop thinking about." }
+  {"title": "How to recycle books", "href": "/guides/how-to-recycle-books", "art": "recycle", "tone": "#e6ff00", "line": "Paperbacks, hardbacks, damp ones, and when not to recycle at all.", "published": "2026-12-25", "updated": "2026-12-25"},
+  {"title": "How to upcycle old books", "href": "/guides/how-to-upcycle-a-book", "art": "upcycle", "tone": "#f9d34c", "line": "Four things to make from a book nobody can read again.", "published": "2026-12-25", "updated": "2026-12-25"},
+  {"title": "Where to donate books in London", "href": "/guides/where-to-donate-books-in-london", "art": "london", "tone": "#8fc3f7", "line": "Who takes what, and what they turn away.", "published": "2026-12-25", "updated": "2026-12-25"},
+  {"title": "How to spot a first edition", "href": "/guides/how-to-spot-a-first-edition", "art": "first", "tone": "#f7a8d4", "line": "Read the number line, then check the jacket.", "published": "2026-12-25", "updated": "2026-12-25"},
+  {"title": "Collecting old fashion magazines on a student budget", "href": "/guides/collecting-fashion-magazines-on-a-budget", "art": "magazines", "tone": "#f26430", "line": "Read them free, then buy the ones you can’t stop thinking about.", "published": "2026-12-25", "updated": "2026-12-25"}
 ]

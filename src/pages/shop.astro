@@ -1,42 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BookCard from '../components/BookCard.astro';
 import { getBooks } from '../lib/content';
 import site from '../data/site.json';
 
 const books = await getBooks();
 const available = books.filter((b) => b.data.status === 'available').length;
+const samples = books.every((b) => b.data.sample);
 ---
 
-<Base title="Shop rare fashion, design, architecture and art books" description="Rare and second-hand books on fashion, design, architecture, art and photography, plus zines. Signed copies, first editions and last copies. Buy one, give one.">
-  <section class="gh ph"><h1>Shop</h1><p class="short">{available} {available === 1 ? 'book' : 'books'} on the shelves. Fashion, art, design, photography, magazines and zines.</p></section>
+<Base title="Shop Second-hand Fashion, Art and Design Books" description="Second-hand and rare books on fashion, art, design, architecture and photography, with magazines and zines. Filter by subject or price. Buy one, give one.">
+  <section class="gh ph"><div><Breadcrumbs title="Shop" /><h1>Shop second-hand books</h1><p class="short">Fashion, art, design, architecture and photography books, magazines and zines. {samples ? 'These are samples for now. Real books are on their way.' : `${available} ${available === 1 ? 'book' : 'books'} on the shelves.`}</p></div></section>
 
   <!-- Filters (work without JavaScript too: everything is just shown) -->
   <section class="px-[var(--pad)] pt-6" data-filters>
     <ul class="chips" style="margin-top:0"><li><a href="/collections/new-arrivals">New arrivals</a></li><li><a href="/collections/best-sellers">Best sellers</a></li><li><a href="/collections/signed-and-special-editions">Signed and special editions</a></li><li><a href="/collections">All collections</a></li></ul>
     <details class="fil mt-6"><summary>Filter and sort</summary>
     <div class="py-4 grid gap-3">
-      <div class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="Category">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Category">
         {['All', ...site.categories].map((c) => (
           <button type="button" data-category-btn={c} aria-pressed={c === 'All' ? 'true' : 'false'}
-            class="toggle shrink-0 px-4 py-2 border border-line text-sm aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink hover:border-ink">{c}</button>
+            class="toggle min-h-11 px-4 py-2 border border-line text-sm aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink hover:border-ink">{c}</button>
         ))}
       </div>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
         <div class="flex flex-wrap gap-1.5" role="group" aria-label="Tags">
           {site.tags.filter((t) => books.some((b) => b.data.tags.includes(t))).map((t) => (
-            <button type="button" data-tag-btn={t} aria-pressed="false" class="tag !py-1.5 aria-pressed:bg-ink aria-pressed:text-paper hover:bg-paper-2">{t}</button>
+            <button type="button" data-tag-btn={t} aria-pressed="false" class="tag min-h-11 !px-4 aria-pressed:bg-ink aria-pressed:text-paper hover:bg-paper-2">{t}</button>
           ))}
         </div>
-        <label class="inline-flex items-center gap-2 ml-auto">
+        <label class="inline-flex items-center gap-2 lg:ml-auto">
           <span class="text-muted">Sort</span>
-          <select class="rounded-lg border border-line bg-transparent px-2 py-1.5" data-sort>
+          <select class="rounded-lg border border-line bg-transparent px-3 min-h-11" data-sort>
             <option value="new">Just in</option>
             <option value="low">Price: low to high</option>
             <option value="high">Price: high to low</option>
           </select>
         </label>
-        <label class="inline-flex items-center gap-2 text-muted"><input type="checkbox" data-show-sold /> Show sold books</label>
+        <label class="inline-flex items-center gap-2 min-h-11 text-muted"><input type="checkbox" class="size-5" data-show-sold /> Show sold books</label>
       </div>
     </div>
     </details>
@@ -46,7 +48,7 @@ const available = books.filter((b) => b.data.status === 'available').length;
     <ul class="shelf" data-grid>
       {books.map((b, i) => <BookCard book={b} eager={i < 4} />)}
     </ul>
-    <p class="hidden mt-10 text-muted" data-empty>No books match — try another filter, or <a href="/donate" class="link">tell us what you're looking for</a>.</p>
+    <p class="hidden mt-10 text-muted" data-empty>No books match. Try another filter, or <a href="/donate" class="link">tell us what you’re looking for</a>.</p>
   </section>
 </Base>
 

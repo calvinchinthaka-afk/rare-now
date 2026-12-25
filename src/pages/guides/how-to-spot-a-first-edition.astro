@@ -2,13 +2,15 @@
 import Guide from '../../layouts/Guide.astro';
 const toc = [['page', 'Find the right page'], ['line', 'Read the number line'], ['none', 'If there’s no number line'], ['club', 'Book club copies'], ['jacket', 'The dust jacket'], ['value', 'Is it worth anything?']];
 const faq = [
-  ['What does 10 9 8 7 6 5 4 3 2 1 mean in a book?', 'It’s a number line. The lowest number usually tells you the printing, so a line that includes 1 usually means a first printing.'],
-  ['Does “First published 1998” mean it’s a first edition?', 'Not by itself. Later printings often keep that line. Look for a number line, or a note such as “Reprinted 1999”, on the same page.'],
-  ['Are all first editions valuable?', 'No. Every book has a first edition, and most were never rare. The price depends on who wants it, how many survive and what condition it’s in.'],
+  ["What is the difference between a first edition and a first printing?", "A first edition is every copy made from the first version of the book. A first printing is the first batch of those copies. When collectors say “first edition”, they usually mean the first printing."],
+  ["Can you tell if a book is a first edition by the ISBN?", "No. The <a href=\"https://www.isbn-international.org/node/88\">International ISBN Agency</a> says a book keeps its ISBN when it’s reprinted, as long as the publisher, text and binding stay the same."],
+  ["How do you tell if a Penguin book is a first edition?", "Look for “First published in Penguin Books” and a year. <a href=\"https://www.penguinfirsteditions.com/index.php?cat=FAQ\">Later Penguin reprints are listed below it</a>. No reprints suggests a first Penguin printing, but the book may have come out in hardback first."],
+  ["Are paperback first editions worth anything?", "Some are, mainly when the book first came out in paperback and people still want it. Most aren’t. Paperbacks wear quickly, so clean, uncreased copies stand out."],
 ];
 ---
-<Guide title="How to spot a first edition" description="How to tell if a book is a first edition: read the number line on the copyright page, check for reprint notes, and spot book club copies. With a number line reader."
-  short="Open the copyright page and look for a row of numbers. The lowest number is usually the printing, so a 1 usually means a first printing. Then check for reprint notes and book club marks." art="first" tone="#f7a8d4" toc={toc} faq={faq}>
+<Guide title="How to spot a first edition" seoTitle="How to Tell if a Book Is a First Edition" description="How to tell if a book is a first edition: read the number line on the copyright page, check for reprints and spot book club copies. With a free line reader."
+  question="How can you tell if a book is a first edition?"
+  short="Open the copyright page and look for a row of numbers. The lowest number usually shows the printing, so a row that includes 1 usually means a first printing. If there are no numbers, look for “First published” with no later reprint listed. Then check for signs of a book club copy." art="first" tone="#f7a8d4" toc={toc} faq={faq}>
   <section class="sorter reader" slot="tool">
     <h2>Read your number line</h2>
     <label for="nl">Type the row of numbers from the copyright page</label>

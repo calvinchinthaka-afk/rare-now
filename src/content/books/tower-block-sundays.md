@@ -10,7 +10,7 @@ price: 65
 widthMm: 280
 photos:
   - src: ../../assets/images/books/tower-block-sundays.png
-    alt: Sample cover for Tower Block Sundays
+    alt: "Sample cover for Tower Block Sundays: a tower block with a few lit windows against a blue sky"
 status: available
 added: 2026-12-23
 collections: ["London"]

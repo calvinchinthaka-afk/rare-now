@@ -8,7 +8,7 @@ const items = colls.filter((c) => c.kind === 'featured').map((c) => ({ ...c, boo
 <ul class="fcols">
   {items.map((c) => (
     <li><a href={`/collections/${c.slug}`} style={`background:${c.tone}`}>
-      <div class="fan" aria-hidden="true">{c.books.map((b) => <Image src={b.data.photos[0].src} alt="" width={320} loading="lazy" />)}</div>
+      <div class="fan" aria-hidden="true">{c.books.map((b) => <Image src={b.data.photos[0].src} alt="" width={480} loading="lazy" />)}</div>
       <b>{c.title}</b><span class="it">{c.line}</span>
     </a></li>
   ))}

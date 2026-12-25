@@ -9,7 +9,7 @@ price: 18
 widthMm: 210
 photos:
   - src: ../../assets/images/books/hem.png
-    alt: Sample cover for Hem
+    alt: "Sample cover for Hem: a black figure with a pink face covering on pale grey"
 status: available
 added: 2026-12-24
 bestseller: true

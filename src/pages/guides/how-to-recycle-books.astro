@@ -1,41 +1,42 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import GuideCards from '../../components/GuideCards.astro';
+import Guide from '../../layouts/Guide.astro';
+const toc = [['read', 'Before you recycle'], ['paper', 'Paperbacks'], ['hard', 'Hardbacks'], ['damp', 'Damp or mouldy'], ['up', 'Upcycling']];
 const faq = [
-  [
-    "Can you put books in the recycling bin?",
-    "It depends on your council. Some take paperbacks with paper and others take no books at all. Many recycling centres accept them."
-  ],
-  [
-    "Do I need to take the cover off a hardback?",
-    "Usually, if your council takes hardbacks. Recycle the pages as paper and put the cover in general waste."
-  ],
-  [
-    "Are old books worth anything?",
-    "Some are, especially out-of-print fashion, art, design and photography titles. Check before you recycle."
-  ]
+  ['Can you recycle books at the tip?', 'Often, yes. <a href="https://www.recyclenow.com/recycle-an-item/books">Recycle Now</a> says some recycling centres take them. Use its postcode search before you go, and ask whether there’s a separate bank for books that can be read again.'],
+  ['Can you recycle hardback diaries and notebooks?', 'Treat them like a hardback book. Pull out any metal spiral, ribbon or plastic pocket, then check whether your council takes the paper inside. Shred or cross out anything private first.'],
+  ['Can you recycle books and magazines together?', 'Check them separately. Many councils take magazines in home recycling, and <a href="https://www.islington.gov.uk/recycling-and-rubbish/recycling/mixed-recycling/mixed-paper-and-cardboard/what-you-can-recycle-at-home">Islington</a> takes both. Books are glued, so other councils treat them differently.'],
 ];
-const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'How to recycle books in the UK', inLanguage: 'en-GB', datePublished: '2026-12-25', url: new URL(Astro.url.pathname, Astro.site).toString(), author: { '@id': new URL('/#store', Astro.site).toString() }, publisher: { '@id': new URL('/#store', Astro.site).toString() } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+const states = [
+  ['Still readable', 'Pass it on.', 'Don’t recycle this one. Give it to a friend, a charity shop or us. We take fashion, art, design, architecture and photography books, magazines and zines.'],
+  ['Paperback, falling apart', 'Check your council.', 'Take out any plastic and keep it dry. Some councils take paperbacks with paper. If yours doesn’t, try a recycling centre.'],
+  ['Hardback, falling apart', 'Cover off first.', 'Cut the pages out of the cover and recycle them as paper if your council takes them. The cover usually goes in general waste.'],
+  ['Damp or mouldy', 'General waste.', 'Mouldy paper can spoil clean recycling. Keep it apart from your other books.'],
+  ['Old, might be worth something', 'Stop. Check it.', 'Look at the copyright page, then compare sold prices before you do anything else.'],
 ];
 ---
-<Base title="How to recycle books in the UK" description="Can you recycle books? It depends on your council. What to do with paperbacks, hardbacks and mouldy books, and when to pass a book on instead." type="article" schema={schema}>
-<PageHeader title="How to recycle books" intro="If a book can still be read, pass it on. If it can’t, some councils take paperbacks with paper recycling, and some take hardback pages once the cover is off. Others take no books at all, but many recycling centres do. Mouldy books go in general waste. Check your council’s rules first." art="recycle" />
-<section class="sorter"><h2>What state is it in?</h2><div class="bar" role="group" aria-label="Condition of your book"></div><div class="ans" aria-live="polite"></div></section>
-<div class="body"><nav class="toc" aria-label="On this page"><a href="#read">Before you recycle</a><a href="#paper">Paperbacks</a><a href="#hard">Hardbacks</a><a href="#damp">Damp or mouldy</a><a href="#up">Upcycling</a><a href="#faq">Questions</a></nav>
-<article class="guide"><h2 id="read">Before you recycle</h2><p>Recycling turns a book back into paper. Passing it on keeps it a book, so try that first. Scuffed covers, yellow pages and someone’s name inside don’t stop anyone reading it.</p><p>Look twice at fashion, art, design and photography books, exhibition catalogues and old magazines. Out-of-print titles can be worth real money, even when they look tired.</p>
-<h2 id="paper">Paperbacks</h2><p>It depends where you live. National advice from <a href="https://www.recyclenow.com/recycle-an-item/books">Recycle Now</a> is that books usually can’t go in with paper at home, because of the glue in the binding. But some councils do take worn-out paperbacks, including those in the <a href="https://slwp.org.uk/recyclables/books/">South London Waste Partnership</a>. If yours doesn’t, try your local recycling centre.</p><p>Take out anything that isn’t paper, such as plastic sleeves, CDs and ribbon. Keep them dry until collection day.</p>
-<h2 id="hard">Hardbacks</h2><p>The pages are paper. The cover is board, cloth and glue, which is harder to process. To separate them:</p><ol><li>Open the book flat, with the front cover folded right back.</li><li>Cut down the inside hinge, where the cover meets the pages.</li><li>Do the same at the back and lift the pages out in one block.</li><li>Recycle the pages as paper if your council takes them. The cover usually goes in general waste.</li></ol><p>Some councils don’t collect hardbacks even without the cover, so a recycling centre may be the better option.</p>
+<Guide title="How to recycle books in the UK" seoTitle="How to Recycle Books in the UK: Paper or Hardback" description="Can you recycle books at home? What UK councils say about paperbacks, hardbacks and mouldy books, how to take a cover off, and when to pass a book on."
+  question="Can you recycle books?"
+  short="Yes, but it depends on your council. Some take worn-out paperbacks with paper recycling, some take any clean book, and others take none at home. Recycling centres often accept what your bin can’t. Mouldy books go in general waste. If somebody could still read the book, pass it on instead." art="recycle" tone="#e6ff00" toc={toc} faq={faq}>
+  <section class="sorter" slot="tool">
+    <h2>What state is it in?</h2>
+    <div class="bar" role="group" aria-label="Condition of your book">{states.map(([k], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}</div>
+    <div class="ans" aria-live="polite">{states.map(([, h, t], i) => <div hidden={i > 0}><b>{h}</b>{t}</div>)}</div>
+  </section>
+<h2 id="read">Before you recycle</h2><p>Recycling turns a book back into paper. Passing it on keeps it a book, so try that first. Scuffed covers, yellow pages and someone’s name inside don’t stop anyone reading it.</p><p>Look twice at fashion, art, design and photography books, exhibition catalogues and old magazines. Out-of-print titles can be worth real money, even when they look tired.</p>
+<h2 id="paper">Paperbacks</h2><p>It depends where you live. National advice from <a href="https://www.recyclenow.com/recycle-an-item/books">Recycle Now</a> is that books usually can’t go in with paper at home, because of the glue in the binding. But councils differ. In north London, books nobody can reuse <a href="https://www.nlwa.gov.uk/whatcanwerecycle/books">can go in your recycling bin</a> if they’re clean. Worn-out paperbacks can go in with paper in the <a href="https://slwp.org.uk/recyclables/books/">South London Waste Partnership area</a>. If your council takes neither, try your local recycling centre.</p><p>Take out anything that isn’t paper, such as plastic sleeves, CDs and ribbon. Keep them dry until collection day.</p>
+<h2 id="hard">Hardbacks</h2><p>The pages are paper. The cover is board, cloth and glue, which is harder to process. To separate them:</p><ol><li>Open the book flat, with the front cover folded right back.</li><li>Cut down the inside hinge, where the cover meets the pages.</li><li>Do the same at the back and lift the pages out in one block.</li><li>Recycle the pages as paper if your council takes them. The cover usually goes in general waste.</li></ol>
+<p>Some councils don’t collect hardbacks even without the cover, so a recycling centre may be the better option.</p>
 <h2 id="damp">Damp or mouldy books</h2><p>Keep these away from your other books and your recycling, because wet or mouldy paper can spoil a clean load. Most will have to go in general waste. If a book looks old or valuable, ask a conservator before you throw it out.</p>
-<h2 id="up">Upcycling a book that’s past reading</h2><p>Save this for books nobody can read again.</p><h3>Collage and sketchbook pages</h3><p>Loose plates and type make good collage material. Prime a few pages with gesso and you can paint over them.</p><h3>Wrapping paper and envelopes</h3><p>Large art-book pages wrap small presents well. Fold single pages into envelopes.</p><h3>A new notebook</h3><p>Keep the hardback cover, take out the old pages and sew in blank ones.</p><p>There are full steps in <a href="/guides/how-to-upcycle-a-book">how to upcycle a wrecked book</a>.</p>
-<h2 id="faq">Questions</h2><details open><summary>Can you put books in the recycling bin?</summary><p>It depends on your council. Some take paperbacks with paper and others take no books at all. Many recycling centres accept them.</p></details><details><summary>Do I need to take the cover off a hardback?</summary><p>Usually, if your council takes hardbacks. Recycle the pages as paper and put the cover in general waste.</p></details><details><summary>Are old books worth anything?</summary><p>Some are, especially out-of-print fashion, art, design and photography titles. Check before you recycle.</p></details></article></div>
-<section class="sec sendus"><h2>Don’t bin it. Send it.</h2><p style="font-size:21px;max-width:32em;margin:34px 0 26px">We’ll sell it, give it away, or recycle it properly if it’s past reading.</p><a class="btn" href="/donate">Send us your books</a></section>
-<section class="sec"><h2>More guides</h2><GuideCards skip={Astro.url.pathname} /></section>
-</Base>
+<h2 id="up">Upcycling a book that’s past reading</h2><p>Save this for books nobody can read again.</p>
+<h3>Collage and sketchbook pages</h3><p>Loose plates and type make good collage material. Prime a few pages with gesso and you can paint over them.</p>
+<h3>Wrapping paper and envelopes</h3><p>Large art-book pages wrap small presents well. Fold single pages into envelopes.</p>
+<h3>A new notebook</h3><p>Keep the hardback cover, take out the old pages and sew in blank ones.</p><p>There are full steps in <a href="/guides/how-to-upcycle-a-book">how to upcycle old books</a>.</p>
+</Guide>
 <script>
-const A: Record<string, string[]> = {'Still readable':['Pass it on.','Don’t recycle this one. Give it to a friend, a charity shop or us. We take fashion, art, design, architecture and photography books, magazines and zines.'],'Paperback, falling apart':['Check your council.','Take out any plastic and keep it dry. Some councils take paperbacks with paper. If yours doesn’t, try a recycling centre.'],'Hardback, falling apart':['Cover off first.','Cut the pages out of the cover and recycle them as paper if your council takes them. The cover usually goes in general waste.'],'Damp or mouldy':['General waste.','Mouldy paper can spoil clean recycling. Keep it apart from your other books.'],'Old, might be worth something':['Stop. Check it.','Look at the copyright page, then send us a photo of the cover and spine before you do anything else.']};
-const b=document.querySelector<HTMLElement>('.bar')!,o=document.querySelector<HTMLElement>('.ans')!;b.innerHTML=Object.keys(A).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');
-const s=(e: HTMLElement)=>{b.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x==e)));const[h,t]=A[e.textContent!];o.innerHTML=`<b>${h}</b>${t}`};b.onclick=(e)=>{const t=e.target as HTMLElement;if(t.tagName=='BUTTON')s(t)};s(b.firstElementChild as HTMLElement);
+  const b = document.querySelector<HTMLElement>('.sorter .bar')!;
+  b.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest('button');
+    if (!t) return;
+    b.querySelectorAll('button').forEach((x, i) => { x.setAttribute('aria-pressed', String(x === t)); document.querySelectorAll<HTMLElement>('.sorter .ans div')[i].hidden = x !== t; });
+  });
 </script>

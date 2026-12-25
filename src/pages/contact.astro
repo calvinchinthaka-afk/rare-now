@@ -11,8 +11,8 @@ const routes = [
 ];
 ---
 
-<Base title="Contact" description="Contact Rare Now about a book, a donation, wholesale or a collaboration.">
-  <PageHeader title="Contact" intro="Ask about a book, a collection, or something you’d like to make with us." art="contact" tone="#8fc3f7" />
+<Base title="Contact Rare Now About Books" description="Contact Rare Now about a book, a donation, a return, wholesale stock or working together. Find the right page for your question, or send us a message.">
+  <PageHeader title="Contact Rare Now" crumb="Contact" intro="Ask about a book, a collection, or something you’d like to make with us." art="contact" tone="#8fc3f7" />
   <section class="sec" style="padding-bottom:0">
     <ul class="routes">{routes.map(([q, a, href, bg, fg]) => <li><a href={href} style={`background:${bg};color:${fg}`}><b>{q}</b><span>{a}</span></a></li>)}</ul>
   </section>

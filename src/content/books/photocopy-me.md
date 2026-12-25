@@ -9,7 +9,7 @@ price: 6
 widthMm: 148
 photos:
   - src: ../../assets/images/books/photocopy-me.png
-    alt: Sample cover for Photocopy Me
+    alt: "Sample cover for Photocopy Me: black photocopy dots on pink"
 status: available
 added: 2026-12-22
 collections: ["London"]

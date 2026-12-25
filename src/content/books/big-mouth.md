@@ -9,7 +9,7 @@ price: 14
 widthMm: 225
 photos:
   - src: ../../assets/images/books/big-mouth.png
-    alt: Sample cover for Big Mouth
+    alt: "Sample cover for Big Mouth: a large pink mouth with white teeth on bright blue"
 status: available
 added: 2026-12-17
 bestseller: true

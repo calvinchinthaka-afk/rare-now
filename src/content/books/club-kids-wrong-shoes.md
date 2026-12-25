@@ -10,7 +10,7 @@ price: 48
 widthMm: 230
 photos:
   - src: ../../assets/images/books/club-kids-wrong-shoes.png
-    alt: Sample cover for Club Kids, Wrong Shoes
+    alt: "Sample cover for Club Kids, Wrong Shoes: blue rings on orange with the words Wrong Shoes"
 status: available
 added: 2026-12-25
 tags: ["First Edition"]
