@@ -3,8 +3,8 @@
 import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { policyPages } from '../data/pages';
-interface Props { title: string; seoTitle?: string; intro: string; description: string; art: string; tone: string; facts?: string[][] }
-const { title, seoTitle = title, intro, description, art, tone, facts = [] } = Astro.props;
+interface Props { title: string; seoTitle?: string; intro: string; description: string; art: string; tone: string; facts?: string[][]; numbered?: boolean }
+const { title, seoTitle = title, intro, description, art, tone, facts = [], numbered = false } = Astro.props;
 const toc: string[][] = [];
 const html = (await Astro.slots.render('default')).replace(/<section>\s*<h2>(.*?)<\/h2>/gs, (_, h) => {
   const id = h.toLowerCase().replace(/&[^;]+;|[^a-z0-9 ]/g, '').trim().replace(/\s+/g, '-');
@@ -16,7 +16,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
 <Base title={seoTitle} description={description}>
   <PageHeader title={title} intro={intro} art={art} tone={tone} />
   {facts.length > 0 && <dl class="facts">{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
-  <div class="policy">
+  <div class:list={["policy", { numbered }]}>
     <nav class="idx" aria-label="On this page"><p>On this page</p><ol>{toc.map(([id, h]) => <li><a href={`#${id}`} set:html={h} /></li>)}</ol></nav>
     <div><Fragment set:html={html} /><p class="date">Last updated 25 December 2026.</p></div>
   </div>

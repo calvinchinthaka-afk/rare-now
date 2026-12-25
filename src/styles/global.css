@@ -212,6 +212,9 @@ select.field{appearance:none;padding-right:2.4rem;background:#fff url("data:imag
 .policy section p,.policy li{max-width:42em}.policy section p+p,.policy section ul+p,.policy section p+ul{margin-top:12px}
 .policy section ul{list-style:disc;padding-left:1.2em}.policy section li{margin:7px 0}
 .policy section a{text-decoration:underline;text-underline-offset:4px}.policy section a:hover{color:var(--color-accent)}
+.policy h3{font-size:19px;font-weight:600;margin:20px 0 4px}
+.policy.numbered{counter-reset:s}.policy.numbered section{counter-increment:s}.policy.numbered h2::before{content:counter(s)". "}
+.policy.numbered .idx{max-height:calc(100vh - 104px);overflow-y:auto}.policy.numbered .idx ol{list-style:decimal;padding-left:1.7em}
 .policy .date{font-size:15px;color:var(--g)}
 .fcols{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .fcols a{display:flex;flex-direction:column;height:100%;border-radius:20px;padding:26px 24px 22px;overflow:hidden}
@@ -266,7 +269,7 @@ select.field{appearance:none;padding-right:2.4rem;background:#fff url("data:imag
  .ph .art{justify-self:center;max-width:300px}
  .top .send{padding:7px 12px}
  .facts div{border-right:0;border-bottom:1px solid #4a4a4a;padding-block:16px}
- .policy .idx{position:static}.fan{height:auto;min-height:210px;width:100%;max-width:400px;margin-inline:auto;padding-bottom:14px}
+ .policy .idx,.policy.numbered .idx{position:static;max-height:none}.fan{height:auto;min-height:210px;width:100%;max-width:400px;margin-inline:auto;padding-bottom:14px}
  .routes{grid-template-columns:1fr 1fr;gap:10px}.routes a{min-height:150px;padding:16px}.routes b{font-size:18px}
  .panel{margin-inline:calc(var(--pad)*-1);border-radius:0;padding-inline:var(--pad)}
  .spines{grid-auto-flow:row;grid-auto-columns:auto;gap:0;border-bottom-width:12px}
