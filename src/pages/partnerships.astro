@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Form from '../components/Form.astro';
+import Spines from '../components/Spines.astro';
+const who = [
+  ['Universities', 'Reading tables, degree show shops, and library books that need a new reader.'],
+  ['Brands and studios', 'Clear an archive properly, or build a library for your team.'],
+  ['Cafés and hotels', 'Shelves worth sitting next to, chosen to suit the room.'],
+  ['Galleries and fairs', 'A table of books that goes with your show.'],
+  ['Schools and libraries', 'In Sri Lanka or here. Tell us which books you’re missing.'],
+];
+---
+<Base title="Partnership enquiries" description="Work with Rare Now: universities, brands, studios, cafés, hotels, galleries, book fairs, schools and libraries.">
+  <PageHeader title="Partnership enquiries" intro="Got a space, an archive or an idea? Let’s put good books in front of people." art="partners" tone="#f26430"><a href="#enquire" class="btn mt-7">Start a conversation</a></PageHeader>
+  <section class="sec"><h2>Who we’d like to work with</h2><Spines items={who} /></section>
+  <section class="sec split" id="enquire" style="padding-top:0">
+    <div><h2>Tell us your idea</h2><p>A few lines are plenty. Say who you are, what you have in mind and roughly when.</p><p style="margin-top:18px;font-size:17px">Buying in bulk? Go to <a href="/wholesale" class="link">wholesale</a>.<br />Made a zine? Go to <a href="/zines" class="link">zines and collaborations</a>.</p></div>
+    <div class="panel"><Form variant="partnership" submitLabel="Send enquiry" /></div>
+  </section>
+</Base>

@@ -3,7 +3,7 @@
 // On success a GA4 event is sent: donate_submitted, organisation_enquiry, wholesale_enquiry, zine_submission or contact_enquiry.
 import site from '../data/site.json';
 
-type Variant = 'individual' | 'organisation' | 'wholesale' | 'collab' | 'contact';
+type Variant = 'individual' | 'organisation' | 'wholesale' | 'partnership' | 'collab' | 'contact';
 interface Props { variant: Variant; submitLabel?: string }
 const { variant, submitLabel = 'Send' } = Astro.props;
 
@@ -11,6 +11,7 @@ const meta: Record<Variant, { subject: string; event: string }> = {
   individual: { subject: 'Book donation / sale — individual', event: 'donate_submitted' },
   organisation: { subject: 'Book donation — organisation', event: 'organisation_enquiry' },
   wholesale: { subject: 'Wholesale enquiry', event: 'wholesale_enquiry' },
+  partnership: { subject: 'Partnership enquiry', event: 'partnership_enquiry' },
   collab: { subject: 'Zine / collaboration submission', event: 'zine_submission' },
   contact: { subject: 'Message', event: 'contact_enquiry' },
 };
@@ -74,6 +75,17 @@ const isBooks = variant === 'individual' || variant === 'organisation';
       <label class="label sm:col-span-2">What are you looking for?
         <input class="field" name="looking_for" placeholder="Subjects, quantities, budget" />
       </label>
+    </div>
+  )}
+
+  {variant === 'partnership' && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="label">What’s it about?
+        <select class="field" name="nature">
+          <option>University or student group</option><option>Clearing an archive</option><option>Books for a space</option><option>Gallery, fair or event</option><option>School or library</option><option>Brand project</option><option>Press</option><option>Something else</option>
+        </select>
+      </label>
+      <label class="label">Organisation (optional) <input class="field" name="organisation" autocomplete="organization" /></label>
     </div>
   )}
 

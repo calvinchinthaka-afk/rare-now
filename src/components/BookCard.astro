@@ -1,20 +1,26 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { gbp } from '../lib/content';
+import { labelFor } from '../lib/collections';
 interface Props { book: CollectionEntry<'books'>; eager?: boolean }
 const { book, eager = false } = Astro.props;
 const d = book.data;
 const sold = d.status === 'sold';
-const tilt = [5, -4, 8, -7][d.title.length % 4];
+const label = labelFor(book);
+// The spine is the left edge of the cover, stretched and darkened. Zines and magazines are thinner.
+const thick = d.category === 'Zines' ? 5 : d.category === 'Magazines' ? 12 : 34;
+const spine = await getImage({ src: d.photos[0].src, width: 300 });
 ---
 
-<li style={`--mm:${d.widthMm}`} data-book-card data-category={d.category} data-tags={d.tags.join('|')} data-status={d.status} data-price={d.price} data-added={d.added.valueOf()}>
+<li data-book-card data-category={d.category} data-tags={d.tags.join('|')} data-status={d.status} data-price={d.price} data-added={d.added.valueOf()}>
   <a href={`/books/${book.id}`}>
-    <div class="cv">
-      <Image src={d.photos[0].src} alt={d.photos[0].alt} widths={[300, 500, 800]} sizes="(min-width: 821px) 22vw, 48vw" loading={eager ? 'eager' : 'lazy'} class:list={[sold && 'opacity-50 grayscale']} />
-      <span class:list={['price', d.price < 20 && 'pk']} style={`--r:${tilt}deg`}>{sold ? 'Sold' : gbp(d.price)}</span>
+    <div class="tile">
+      {label && <span class="lab it">{label}</span>}
+      <div class="bk3" style={`--mm:${d.widthMm};--th:${thick}px;--cv:url("${spine.src}")`}>
+        <Image src={d.photos[0].src} alt={d.photos[0].alt} widths={[300, 500, 800]} sizes="(min-width: 821px) 16vw, 32vw" loading={eager ? 'eager' : 'lazy'} class:list={[sold && 'opacity-50 grayscale']} />
+      </div>
     </div>
-    <p class="cap"><b>{d.title}</b><span>{d.edition ?? [d.author, d.year].filter(Boolean).join(', ')}</span></p>
+    <p class="cap"><span class="it">{d.edition ?? [d.author, d.year].filter(Boolean).join(', ')}</span><b>{d.title}</b><span class="pr">{sold ? 'Sold' : gbp(d.price)}</span></p>
   </a>
 </li>

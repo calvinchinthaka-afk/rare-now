@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import FeaturedCollections from '../../components/FeaturedCollections.astro';
+import { colls } from '../../lib/collections';
+const edits = colls.filter((c) => c.kind === 'edit');
+const subjects = colls.filter((c) => c.kind === 'subject');
+---
+<Base title="Collections" description="Second-hand book collections from Rare Now: new arrivals, best sellers, signed and special editions, coffee table books, icons, London, and every subject.">
+  <PageHeader title="Collections" intro="Start with what’s new, or pick a shelf." />
+  <section class="sec" style="padding-bottom:0">
+    <ul class="routes" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">{edits.map((c) => <li><a href={`/collections/${c.slug}`} style={`background:${c.tone}`}><b>{c.title}</b><span>{c.line}</span></a></li>)}</ul>
+  </section>
+  <section class="sec"><h2>Featured collections</h2><FeaturedCollections /></section>
+  <section class="sec" style="background:#f0f0f0"><h2>By subject</h2><ul class="chips">{subjects.map((c) => <li><a href={`/collections/${c.slug}`}>{c.title}</a></li>)}</ul></section>
+</Base>

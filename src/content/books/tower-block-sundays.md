@@ -13,5 +13,6 @@ photos:
     alt: Sample cover for Tower Block Sundays
 status: available
 added: 2026-12-23
+collections: ["London"]
 sample: true
 ---

@@ -13,5 +13,7 @@ photos:
     alt: Sample cover for Grid, Again
 status: available
 added: 2026-12-14
+tags: ["Last Copy"]
+collections: ["Icons"]
 sample: true
 ---

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,9 +43,15 @@ function prefixRootLinks(basePath) {
   };
 }
 
+// Sample books are noindex, so they and their collection pages stay out of the sitemap until real books are in.
+const bookDir = new URL('./src/content/books/', import.meta.url);
+const bookFiles = readdirSync(bookDir).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
+const samples = bookFiles.filter((f) => /^sample: true/m.test(readFileSync(new URL(f, bookDir), 'utf8'))).map((f) => f.replace('.md', ''));
+const inSitemap = (/** @type {string} */ url) => !samples.some((id) => url.includes(`/books/${id}`)) && !(samples.length === bookFiles.length && /\/collections\/./.test(url));
+
 export default defineConfig({
   site,
   base,
-  integrations: [sitemap(), prefixRootLinks(base)],
+  integrations: [sitemap({ filter: inSitemap }), prefixRootLinks(base)],
   vite: { plugins: [tailwindcss()] },
 });

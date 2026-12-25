@@ -29,6 +29,8 @@ const books = defineCollection({
       ebayUrl: z.string().url().optional(),
       status: z.enum(['available', 'sold']).default('available'),
       added: z.coerce.date(), // used for "Just in" sorting and the latest drops feed
+      bestseller: z.boolean().default(false), // adds the Best seller label and page
+      collections: z.array(z.enum(['Icons', 'London'])).default([]), // hand-picked collections, see src/lib/collections.ts
       featured: z.boolean().default(false), // shows in "Featured rare finds" on the home page
       isbn: z.string().optional(),
     }),

@@ -3,10 +3,10 @@ import site from '../data/site.json';
 const year = new Date().getFullYear();
 const socials = site.socials.filter((s) => !s.url.includes('YOUR_'));
 const cols = [
-  { title: 'Shop', links: [['All books', '/shop'], ...['Fashion', 'Art', 'Photography', 'Magazines', 'Zines'].map((c) => [c, `/shop?category=${c}`])] },
-  { title: 'Give', links: [['Send us your books', '/donate'], ['Buy one, give one', '/#give'], ['Sri Lanka', '/sri-lanka'], ['Our mission', '/mission']] },
-  { title: 'Rare Now', links: [['About', '/about'], ['Guides', '/guides'], ['Events', '/events'], ['Zines and collaborations', '/zines'], ['Wholesale', '/wholesale']] },
-  { title: 'Help', links: [['Contact', '/contact'], ['Delivery', '/delivery'], ['Returns', '/returns'], ['Terms', '/terms'], ['Privacy', '/privacy']] },
+  { title: 'Books', links: [['Shop all', '/shop'], ['New arrivals', '/collections/new-arrivals'], ['Best sellers', '/collections/best-sellers'], ['Signed and special editions', '/collections/signed-and-special-editions'], ['Coffee table books', '/collections/coffee-table-books'], ['All collections', '/collections']] },
+  { title: 'Rare Now', links: [['About', '/about'], ['Our mission', '/mission'], ['Environmental responsibility', '/environmental-responsibility'], ['Send us your books', '/donate'], ['Sri Lanka', '/sri-lanka'], ['Guides', '/guides'], ['Events', '/events']] },
+  { title: 'Help', links: [['Contact', '/contact'], ['Delivery', '/delivery'], ['Returns', '/returns'], ['Terms', '/terms'], ['Privacy', '/privacy'], ['Accessibility', '/accessibility'], ['All policies', '/policies']] },
+  { title: 'Enquiries', links: [['Partnerships', '/partnerships'], ['Wholesale', '/wholesale'], ['Zines and collaborations', '/zines']] },
 ];
 ---
 
@@ -24,5 +24,5 @@ const cols = [
       </nav>
     ))}
   </div>
-  <div class="end"><span>© {year} Rare Now</span><span>London</span></div>
+  <div class="end"><span>© {year} Rare Now</span><a href="/site-map" style="padding:0">Site map</a><span>London</span></div>
 </footer>

@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BookCard from '../components/BookCard.astro';
+import FeaturedCollections from '../components/FeaturedCollections.astro';
 import GuideList from '../components/GuideList.astro';
 import { getBooks } from '../lib/content';
 import site from '../data/site.json';
@@ -51,6 +52,12 @@ const ticker = ['Buy one, give one', 'Zines, magazines and rare books', 'Clearin
       <output>{count(books.length)}</output>
     </div>
     <ul class="shelf">{books.map((b) => <BookCard book={b} />)}</ul>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <h2>Collections</h2>
+    <FeaturedCollections />
+    <ul class="chips"><li><a href="/collections/new-arrivals">New arrivals</a></li><li><a href="/collections/best-sellers">Best sellers</a></li><li><a href="/collections/signed-and-special-editions">Signed and special editions</a></li><li><a href="/collections">All collections</a></li></ul>
   </section>
 
   <section class="sec sendus" id="send">

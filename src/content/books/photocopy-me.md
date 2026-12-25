@@ -12,5 +12,6 @@ photos:
     alt: Sample cover for Photocopy Me
 status: available
 added: 2026-12-22
+collections: ["London"]
 sample: true
 ---

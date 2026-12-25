@@ -12,5 +12,7 @@ photos:
     alt: Sample cover for Peckham Portraits
 status: available
 added: 2026-12-15
+tags: ["Last Copy"]
+collections: ["London"]
 sample: true
 ---

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { siteMap } from '../data/pages';
+import guides from '../data/guides.json';
+const groups = siteMap.map(([t, l]) => [t, t === 'Guides' ? [...l, ...guides.map((g) => [g.title, g.href])] : l] as const);
+---
+<Base title="Site map" description="Every page on the Rare Now website: books, collections, guides, enquiries and policies.">
+  <PageHeader title="Site map" intro="Everything, in one place." tone="#8fc3f7" />
+  <div class="sec smap">{groups.map(([t, l]) => <section><h2>{t}</h2><ul>{l.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></section>)}</div>
+</Base>

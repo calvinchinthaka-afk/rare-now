@@ -13,5 +13,8 @@ photos:
     alt: Sample cover for Everything Is a Chair
 status: available
 added: 2026-12-21
+tags: ["First Edition"]
+bestseller: true
+collections: ["Icons"]
 sample: true
 ---

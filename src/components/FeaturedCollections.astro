@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { colls } from '../lib/collections';
+import { getBooks } from '../lib/content';
+const books = await getBooks();
+const items = colls.filter((c) => c.kind === 'featured').map((c) => ({ ...c, books: c.pick(books).slice(0, 3) })).filter((c) => c.books.length > 0);
+---
+<ul class="fcols">
+  {items.map((c) => (
+    <li><a href={`/collections/${c.slug}`} style={`background:${c.tone}`}>
+      <div class="fan" aria-hidden="true">{c.books.map((b) => <Image src={b.data.photos[0].src} alt="" width={320} loading="lazy" />)}</div>
+      <b>{c.title}</b><span class="it">{c.line}</span>
+    </a></li>
+  ))}
+</ul>

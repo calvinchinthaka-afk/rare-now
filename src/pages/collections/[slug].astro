@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BookCard from '../../components/BookCard.astro';
+import { getBooks } from '../../lib/content';
+import { colls, type Coll } from '../../lib/collections';
+export async function getStaticPaths() {
+  return colls.map((c) => ({ params: { slug: c.slug }, props: { slug: c.slug } }));
+}
+const c = colls.find((x) => x.slug === Astro.props.slug) as Coll;
+const books = c.pick((await getBooks()).filter((b) => b.data.status === 'available'));
+const samples = books.some((b) => b.data.sample);
+const near = colls.filter((x) => x.kind === c.kind);
+const title = c.kind === 'subject' && !['Magazines', 'Zines'].includes(c.title) ? `${c.title} books` : c.title;
+---
+<Base title={title} noindex={books.every((b) => b.data.sample)} description={`${title}, second-hand, from Rare Now in London. ${c.line}`}>
+  <PageHeader title={title} intro={c.line} tone={c.tone} />
+  <section class="sec" style="padding-top:24px">
+    <ul class="chips" style="margin:0 0 30px">{near.map((x) => <li><a href={`/collections/${x.slug}`} aria-current={x.slug === c.slug ? 'page' : undefined}>{x.title}</a></li>)}<li><a href="/collections">All collections</a></li></ul>
+    {books.length > 0 ? <ul class="shelf">{books.map((b, i) => <BookCard book={b} eager={i < 4} />)}</ul>
+      : <p class="lead">Nothing on this shelf today. <a href="/shop" class="link">See everything in the shop</a></p>}
+    {samples && <p class="mt-10 text-muted">These are sample books that show how the shop will look. Real stock is on its way.</p>}
+  </section>
+</Base>

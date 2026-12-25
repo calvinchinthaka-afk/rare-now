@@ -12,5 +12,7 @@ photos:
     alt: Sample cover for Hem
 status: available
 added: 2026-12-24
+bestseller: true
+collections: ["Icons"]
 sample: true
 ---

@@ -13,5 +13,7 @@ photos:
     alt: Sample cover for Night Bus
 status: available
 added: 2026-12-19
+tags: ["Signed"]
+collections: ["London"]
 sample: true
 ---

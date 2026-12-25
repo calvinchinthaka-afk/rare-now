@@ -13,5 +13,7 @@ photos:
     alt: Sample cover for Drawing With Scissors
 status: available
 added: 2026-12-16
+tags: ["Signed"]
+collections: ["Icons"]
 sample: true
 ---

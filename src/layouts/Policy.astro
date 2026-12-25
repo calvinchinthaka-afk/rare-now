@@ -1,13 +1,24 @@
 ---
+// Policy pages. Write each part as <section><h2>…</h2><div>…</div></section>; the contents list on the left is made from the h2s.
 import Base from './Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-interface Props { title: string; intro: string; description: string; art: string; tone: string; facts?: string[][] }
-const { title, intro, description, art, tone, facts = [] } = Astro.props;
-const pages = ['Delivery', 'Returns', 'Terms', 'Privacy', 'Contact'];
+import { policyPages } from '../data/pages';
+interface Props { title: string; heading?: string; intro: string; description: string; art: string; tone: string; facts?: string[][] }
+const { title, heading = title, intro, description, art, tone, facts = [] } = Astro.props;
+const toc: string[][] = [];
+const html = (await Astro.slots.render('default')).replace(/<section>\s*<h2>(.*?)<\/h2>/gs, (_, h) => {
+  const id = h.toLowerCase().replace(/&[^;]+;|[^a-z0-9 ]/g, '').trim().replace(/\s+/g, '-');
+  toc.push([id, h]);
+  return `<section id="${id}"><h2>${h}</h2>`;
+});
+const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 <Base title={title} description={description}>
-  <PageHeader title={title} intro={intro} art={art} tone={tone} />
+  <PageHeader title={heading} intro={intro} art={art} tone={tone} />
   {facts.length > 0 && <dl class="facts">{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
-  <div class="policy"><slot /><p class="date">Last updated 25 December 2026.</p></div>
-  <nav class="more" aria-label="Help pages">{pages.map((p) => <a href={`/${p.toLowerCase()}`} aria-current={p === title ? 'page' : undefined}>{p}</a>)}</nav>
+  <div class="policy">
+    <nav class="idx" aria-label="On this page"><p>On this page</p><ol>{toc.map(([id, h]) => <li><a href={`#${id}`} set:html={h} /></li>)}</ol></nav>
+    <div><Fragment set:html={html} /><p class="date">Last updated 25 December 2026.</p></div>
+  </div>
+  <nav class="more" aria-label="All policies">{policyPages.map(([p, href]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{p}</a>)}</nav>
 </Base>

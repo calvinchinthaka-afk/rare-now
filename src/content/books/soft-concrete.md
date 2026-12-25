@@ -13,5 +13,6 @@ photos:
     alt: Sample cover for Soft Concrete
 status: available
 added: 2026-12-18
+tags: ["First Edition"]
 sample: true
 ---

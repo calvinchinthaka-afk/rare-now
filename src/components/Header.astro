@@ -1,6 +1,7 @@
 ---
 const links = [
   { href: '/shop', label: 'Shop' },
+  { href: '/collections', label: 'Collections', wide: true },
   { href: '/guides', label: 'Guides' },
   { href: '/#give', label: 'Give' },
 ];
@@ -12,6 +13,6 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/') 
 <p class="notice">New site in progress. The books shown are samples.</p>
 <header class="top">
   <a class="logo" href="/">RARE NOW</a>
-  <nav aria-label="Main">{links.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}</nav>
+  <nav aria-label="Main">{links.map((l) => <a href={l.href} class={l.wide ? 'x' : undefined} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}</nav>
   <a class="send" href="/donate">Send<span class="wide">&nbsp;books</span></a>
 </header>

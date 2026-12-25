@@ -12,5 +12,7 @@ photos:
     alt: Sample cover for Big Mouth
 status: available
 added: 2026-12-17
+bestseller: true
+collections: ["Icons"]
 sample: true
 ---

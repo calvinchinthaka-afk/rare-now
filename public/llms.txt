@@ -13,6 +13,12 @@ The site is new. Books, covers and prices currently shown in the shop are sample
 - [All guides](https://rarenow.online/guides)
 
 ## Main pages
+- [Collections](https://rarenow.online/collections): new arrivals, best sellers, signed and special editions, coffee table books, icons, London, and subjects
+- [Partnership enquiries](https://rarenow.online/partnerships)
+- [Wholesale](https://rarenow.online/wholesale)
+- [Environmental responsibility](https://rarenow.online/environmental-responsibility)
+- [Policies](https://rarenow.online/policies)
+- [Site map](https://rarenow.online/site-map)
 - [Shop](https://rarenow.online/shop)
 - [Send us your books](https://rarenow.online/donate): for individuals, schools, councils, libraries and publishers
 - [Mission](https://rarenow.online/mission)

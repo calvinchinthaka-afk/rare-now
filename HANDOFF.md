@@ -156,6 +156,13 @@ GA4 loads only when `PUBLIC_GA_ID` is set.
 
 ## 11. History
 
+- 25 Dec 2026 (evening): collections, new policies and site map.
+  - Books sit on pale tiles with an italic label (`BookCard.astro`). The label comes from the book's `tags`, or `bestseller: true`.
+  - Collections are defined in `src/lib/collections.ts`. Add `collections: ["Icons"]` or `["London"]` to a book to put it in one; books 230 mm or wider go into Coffee table books by themselves.
+  - New pages: `/collections`, `/partnerships`, `/environmental-responsibility`, `/policies`, `/accessibility`, `/images-and-ai`, `/site-map`. Page lists live in `src/data/pages.ts`.
+  - Labels on the sample books are made up. Sample books and all-sample collections are noindex and left out of the sitemap until real books go in.
+  - Policies follow the structure of chinthaka.co.uk. When real books, forms or analytics go live, update `/images-and-ai`, `/accessibility` and `/privacy`.
+
 - 25 Dec 2026 (later): soft rounded buttons and fields; all inside pages redesigned. Drawings live in `src/components/Art.astro` (pick by name), coloured headers in `PageHeader.astro` (`art`, `tone`), standing-book rows in `Spines.astro`. All five guides are written; four use `src/layouts/Guide.astro`, and the list is `src/data/guides.json`. Donation rules in the London guide were checked in December 2026 and need re-checking now and then.
 
 - 25 Dec 2026: fluoro redesign (white, black, `--y` yellow, `--p` pink; Archivo font, only the RARE NOW logo is oversized). New: `/guides`, `/returns`, `/delivery`, `/terms`, `llms.txt`, new footer. **This replaces the older notes above on look, fonts and example books.**

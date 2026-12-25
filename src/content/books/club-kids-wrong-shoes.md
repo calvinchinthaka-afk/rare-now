@@ -13,5 +13,7 @@ photos:
     alt: Sample cover for Club Kids, Wrong Shoes
 status: available
 added: 2026-12-25
+tags: ["First Edition"]
+collections: ["Icons", "London"]
 sample: true
 ---

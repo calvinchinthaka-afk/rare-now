@@ -13,5 +13,6 @@ photos:
     alt: Sample cover for Loud Knit
 status: available
 added: 2026-12-20
+bestseller: true
 sample: true
 ---
