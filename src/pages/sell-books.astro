@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Form from '../components/Form.astro';
+import Faq from '../components/Faq.astro';
+import Spines from '../components/Spines.astro';
+import { faqSchema } from '../lib/faq';
+
+const worth = [
+  ['Condition', 'Clean pages and a tight spine help. So does the original dust jacket, even a worn one.'],
+  ['Edition', 'First printings are often wanted more than later ones. The copyright page usually tells you which you have.'],
+  ['Out of print', 'If a book can’t be bought new any more, more people may be looking for a used copy.'],
+  ['Signed or special', 'Signatures, numbered copies, slipcases and loose prints. Tell us if anything is missing.'],
+];
+const faq = [
+  ['Which books do you buy?', 'We look for fashion, art, design, architecture and photography books, exhibition catalogues, magazines and zines. Not every book will be right for us.'],
+  ['How do I check what my book is worth?', 'Search the title and year on eBay, then filter by sold items. Sold prices show what people really paid, while asking prices can be far higher. Compare copies in the same condition.'],
+  ['How do I know if it’s a first edition?', 'Look for the number line on the copyright page. Our guide to <a href="/guides/how-to-spot-a-first-edition">spotting a first edition</a> shows you how to read it.'],
+  ['What happens to books you don’t want to buy?', 'They’re still yours. You can keep them, or ask us about <a href="/donate">donating them</a>.'],
+];
+---
+
+<Base title="Sell Your Fashion, Art and Design Books in London" description="Sell second-hand fashion, art, design, architecture and photography books in London. See what makes a book worth more and what to tell us about yours." schema={faqSchema(faq)}>
+  <PageHeader title="Sell your books" intro="Fashion, art, design, architecture and photography books, magazines and zines. One good book or a whole shelf." art="sell" tone="#f9d34c">
+    <a href="#send" class="btn mt-7">Tell us what you have</a>
+  </PageHeader>
+
+  <section class="sec"><h2>What makes a book worth more</h2><Spines items={worth} /></section>
+
+  <section class="sec split" style="padding-top:0">
+    <h2>How it works</h2>
+    <ol class="next" style="margin-top:0">
+      <li>Send us the titles, authors, years and condition.</li>
+      <li>We tell you which ones we’d like to buy.</li>
+      <li>We agree a price with you before you hand anything over.</li>
+    </ol>
+  </section>
+
+  <section class="sec split" id="send" style="background:var(--y)">
+    <div><h2>What are you selling?</h2><p>List your best few if you have a lot. Mention any marks, tears or missing pages, so the price we talk about is a fair one.</p></div>
+    <div class="panel" style="background:#fff"><Form variant="sell" submitLabel="Send details" /></div>
+  </section>
+
+  <section class="sec split"><h2>Questions</h2><Faq items={faq} /></section>
+</Base>

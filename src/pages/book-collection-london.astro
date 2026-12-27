@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Form from '../components/Form.astro';
+import Faq from '../components/Faq.astro';
+import Spines from '../components/Spines.astro';
+import { faqSchema } from '../lib/faq';
+
+const who = [
+  ['Homes', 'Moving, downsizing, or sorting out the shelves of someone you’ve lost.'],
+  ['Studios and offices', 'Reference shelves, lookbooks, magazines and archives that need a new home.'],
+  ['Schools and universities', 'Library withdrawals and department clear-outs, in any subject.'],
+  ['Libraries and councils', 'Withdrawn and surplus stock, mixed boxes included.'],
+  ['Publishers and printers', 'Overruns and returns that would otherwise be pulped.'],
+];
+const faq = [
+  ['Do you collect everywhere in London?', 'Send us your postcode and roughly how many books you have. We’ll tell you whether we can collect. If we can’t, we may be able to agree a drop-off.'],
+  ['Does a collection cost anything?', 'It depends on where you are and how many books there are. We’ll tell you about any cost before you agree to anything.'],
+  ['Do I need to sort the books first?', 'No, mixed boxes are fine. Just keep damp or mouldy books apart, because they can spoil the others.'],
+  ['What happens to the books?', 'We sort every one. Books that can be read are sold or given away, and the ones that can’t are recycled as paper where possible. See <a href="/environmental-responsibility">how we do it</a>.'],
+  ['Can we have a record of what happened to them?', 'Yes. If you’re an organisation, ask us for a short note of what found a new home.'],
+];
+---
+
+<Base title="Book Collection and Clearance in London" description="Clearing books from a London home, studio, school or library? Ask Rare Now about a collection. We sort every book, rehome what we can and recycle the rest." schema={faqSchema(faq)}>
+  <PageHeader title="Book collection in London" intro="Clearing a home, studio, school or library? Tell us what’s there. We’ll sort every book and find new readers for the ones we can." art="collection" tone="#8fc3f7">
+    <a href="#request" class="btn mt-7">Ask for a collection</a>
+  </PageHeader>
+
+  <section class="sec"><h2>Who it’s for</h2><Spines items={who} /></section>
+
+  <section class="sec split" style="padding-top:0">
+    <h2>How it works</h2>
+    <ol class="next" style="margin-top:0">
+      <li>Tell us where the books are and roughly how many.</li>
+      <li>We say whether we can collect, and agree a day and any cost with you.</li>
+      <li>Pack them in small boxes if you can. Books get heavy quickly.</li>
+      <li>We sort every book, then sell it, give it away or recycle it.</li>
+    </ol>
+  </section>
+
+  <section class="sec split" id="request" style="background:var(--y)">
+    <div><h2>Tell us what’s there</h2><p>A rough guess is fine. Say if there’s a date you need the books gone by.</p></div>
+    <div class="panel" style="background:#fff"><Form variant="collection" submitLabel="Ask for a collection" /></div>
+  </section>
+
+  <section class="sec split"><h2>Questions</h2><Faq items={faq} /></section>
+</Base>

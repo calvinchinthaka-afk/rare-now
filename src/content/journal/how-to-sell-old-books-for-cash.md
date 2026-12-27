@@ -40,4 +40,4 @@ Search sold listings on eBay for the same edition — not asking prices. That's 
 
 > **[CALVIN: add how Rare Now values and pays for collections.]**
 
-Have a collection? [Tell us about it](/donate).
+Have a collection? [Tell us about it](/sell-books).

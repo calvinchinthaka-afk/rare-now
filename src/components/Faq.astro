@@ -1,0 +1,5 @@
+---
+// Questions with short answers. Answers may contain links. Pass the same list to faqSchema (src/lib/faq.ts) for search engines.
+interface Props { items: string[][] }
+---
+<div class="guide">{Astro.props.items.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p set:html={a} /></details>)}</div>

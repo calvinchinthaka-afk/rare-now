@@ -12,7 +12,7 @@ export const siteMap: [string, string[][]][] = [
   ['Books', [['Shop all books', '/shop'], ['All collections', '/collections'], ...links('edit')]],
   ['Featured collections', links('featured')],
   ['Subjects', links('subject')],
-  ['Give', [['Send us your books', '/donate'], ['Buy one, give one', '/#give'], ['Sri Lanka', '/sri-lanka']]],
+  ['Give', [['Donate or recycle books', '/donate'], ['Sell your books', '/sell-books'], ['Book collection in London', '/book-collection-london'], ['Buy one, give one', '/#give'], ['Sri Lanka', '/sri-lanka']]],
   ['Guides', [['All guides', '/guides']]], // the guides themselves are added on the page
   ['Rare Now', [['Home', '/'], ['About', '/about'], ['Our mission', '/mission'], ['Events', '/events']]],
   ['Enquiries', enquiries],

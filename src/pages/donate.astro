@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Form from '../components/Form.astro';
+import Faq from '../components/Faq.astro';
+import { faqSchema } from '../lib/faq';
 
 const accepted = [
   ['Fashion, design, architecture, art and photography', '#1c1cf0', '#fff', 0, 0],
@@ -10,13 +12,19 @@ const accepted = [
   ['Signed, first-edition and out-of-print books', '#f26430', '#000', 14, 9],
   ['Library and school surplus, all subjects', '#8fc3f7', '#000', 3, 0],
 ] as const;
+const faq = [
+  ['Do you recycle every book you’re given?', 'No. Recycling comes last. We try to find each book a reader first, and only recycle the ones nobody can read again.'],
+  ['What about damp or mouldy books?', 'Mouldy books can’t be recycled as paper and can spoil the books around them, so keep them out of the box. Our <a href="/guides/how-to-recycle-books">recycling guide</a> covers what to do with them.'],
+  ['What if my books aren’t about art or design?', 'A charity shop may be a better home. See <a href="/guides/where-to-donate-books-in-london">where to donate books in London</a> for who takes what.'],
+  ['Can I be paid for my books?', 'Yes, if they’re ones we want to buy. Use the <a href="/sell-books">sell your books</a> page instead.'],
+];
 ---
 
-<Base title="Donate or Sell Fashion, Art and Design Books" description="Donate or sell fashion, art, design, architecture and photography books in London. For people at home, schools, councils, libraries, publishers and printers.">
-  <PageHeader title="Donate or sell your books" intro="We sort every book, find new readers for the ones we can, and recycle the rest properly." art="donate" tone="#ff2e93">
+<Base title="Donate or Recycle Books in London" description="Donate or recycle books in London. We find new readers for fashion, art, design and photography books, and recycle the ones nobody can read again." schema={faqSchema(faq)}>
+  <PageHeader title="Donate or recycle your books" crumb="Donate or recycle" intro="We sort every book, find new readers for the ones we can, and recycle the rest properly." art="donate" tone="#ff2e93">
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#individuals" class="btn btn-dark">I’m an individual</a>
-      <a href="#organisations" class="btn btn-line">I’m an organisation</a>
+      <a href="#send" class="btn btn-dark">Tell us what you have</a>
+      <a href="/sell-books" class="btn btn-line">I’d rather sell</a>
     </div>
   </PageHeader>
 
@@ -30,19 +38,21 @@ const accepted = [
       <ol class="next">
         <li>Tell us roughly what you have.</li>
         <li>We agree a collection or a drop-off.</li>
-        <li>We sort every book, then sell it, give it away or recycle it.</li>
-        <li>If you’re an organisation, you can ask for a short note of what found a new home.</li>
+        <li>We sort every book.</li>
+        <li>We sell it, give it away, or recycle it if it’s past reading.</li>
       </ol>
     </div>
   </section>
 
-  <section class="sec split" id="individuals" style="background:var(--y)">
-    <div><h2>Clearing your shelves?</h2><p>For anyone at home. Donate or sell, a few details are all we need to start.</p></div>
-    <div class="panel" style="background:#fff"><Form variant="individual" submitLabel="Send details" /></div>
+  <section class="sec split" id="send" style="background:var(--y)">
+    <div><h2>Clearing your shelves?</h2><p>A few details are all we need to start.</p></div>
+    <div class="panel" style="background:#fff"><Form variant="donate" submitLabel="Send details" /></div>
   </section>
 
   <section class="sec split" id="organisations">
-    <div><h2>Schools, councils, libraries, publishers and printers</h2><p>Surplus stock, library clear-outs, overruns and returns. We handle the collection and the sorting.</p></div>
-    <div class="panel"><Form variant="organisation" submitLabel="Request a collection" /></div>
+    <div><h2>A lot of books?</h2></div>
+    <div><p class="text-lg">For a whole home, studio, school or library, ask us about collecting.</p><a href="/book-collection-london" class="btn mt-6">Book collection in London</a></div>
   </section>
+
+  <section class="sec split" style="padding-top:0"><h2>Questions</h2><Faq items={faq} /></section>
 </Base>

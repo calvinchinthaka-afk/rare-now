@@ -1,22 +1,23 @@
 ---
 // All forms post to Formspree (formEndpoint in src/data/site.json).
-// On success a GA4 event is sent: donate_submitted, organisation_enquiry, wholesale_enquiry, zine_submission or contact_enquiry.
+// On success a GA4 event is sent: donate_submitted, sell_submitted, collection_request, wholesale_enquiry, zine_submission or contact_enquiry.
 import site from '../data/site.json';
 
-type Variant = 'individual' | 'organisation' | 'wholesale' | 'partnership' | 'collab' | 'contact';
+type Variant = 'donate' | 'sell' | 'collection' | 'wholesale' | 'partnership' | 'collab' | 'contact';
 interface Props { variant: Variant; submitLabel?: string }
 const { variant, submitLabel = 'Send' } = Astro.props;
 
 const meta: Record<Variant, { subject: string; event: string }> = {
-  individual: { subject: 'Book donation or sale, individual', event: 'donate_submitted' },
-  organisation: { subject: 'Book donation, organisation', event: 'organisation_enquiry' },
+  donate: { subject: 'Books to donate', event: 'donate_submitted' },
+  sell: { subject: 'Books to sell', event: 'sell_submitted' },
+  collection: { subject: 'Book collection request', event: 'collection_request' },
   wholesale: { subject: 'Wholesale enquiry', event: 'wholesale_enquiry' },
   partnership: { subject: 'Partnership enquiry', event: 'partnership_enquiry' },
   collab: { subject: 'Zine / collaboration submission', event: 'zine_submission' },
   contact: { subject: 'Message', event: 'contact_enquiry' },
 };
 const ready = !site.formEndpoint.includes('YOUR_FORM_ID'); // the form stays off until Formspree is set up
-const isBooks = variant === 'individual' || variant === 'organisation';
+const isBooks = variant === 'donate' || variant === 'sell' || variant === 'collection';
 ---
 
 {!ready && <p class="mb-6 p-4 rounded-xl bg-[var(--y)] font-medium" role="note">This form isn’t switched on yet, so we can’t receive messages here. Please check back soon.</p>}
@@ -24,21 +25,21 @@ const isBooks = variant === 'individual' || variant === 'organisation';
   <input type="hidden" name="_subject" value={`${meta[variant].subject}, Rare Now`} />
   <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
 
-  {variant === 'organisation' && (
+  {variant === 'collection' && (
     <div class="grid gap-5 sm:grid-cols-2">
-      <label class="label">Organisation <input class="field" name="organisation" required autocomplete="organization" /></label>
-      <label class="label">Type
-        <select class="field" name="organisation_type">
-          <option>School</option><option>College / university</option><option>Council</option><option>Library</option><option>Publisher</option><option>Printer</option><option>Other</option>
+      <label class="label">What are you clearing?
+        <select class="field" name="clearing">
+          <option>Home</option><option>Studio or office</option><option>School</option><option>College / university</option><option>Library</option><option>Council</option><option>Publisher</option><option>Printer</option><option>Something else</option>
         </select>
       </label>
+      <label class="label">Organisation (optional) <input class="field" name="organisation" autocomplete="organization" /></label>
     </div>
   )}
 
   {isBooks && (
     <>
       <div class="grid gap-5 sm:grid-cols-2">
-        {variant === 'individual' && (
+        {variant === 'collection' && (
           <label class="label">Would you like to
             <select class="field" name="donate_or_sell"><option>Donate</option><option>Sell</option><option>Not sure</option></select>
           </label>
@@ -48,10 +49,14 @@ const isBooks = variant === 'individual' || variant === 'organisation';
             <option>Under 20</option><option>20 to 100</option><option>100 to 500</option><option>More than 500</option>
           </select>
         </label>
-        <label class="label">Collection needed?
-          <select class="field" name="collection_needed"><option>Yes</option><option>No, I can drop them off</option></select>
-        </label>
-        <label class="label">Town / postcode <input class="field" name="location" autocomplete="postal-code" /></label>
+        {variant === 'collection' ? (
+          <label class="label">Stairs, lift or parking? <input class="field" name="access" placeholder="Second floor, no lift" /></label>
+        ) : (
+          <label class="label">Collection needed?
+            <select class="field" name="collection_needed"><option>Yes</option><option>No, I can drop them off</option></select>
+          </label>
+        )}
+        <label class="label">Town / postcode <input class="field" name="location" required={variant === 'collection'} autocomplete="postal-code" /></label>
       </div>
       <fieldset class="grid gap-2">
         <legend class="label mb-2">Subjects (tick any)</legend>
@@ -103,8 +108,8 @@ const isBooks = variant === 'individual' || variant === 'organisation';
     <label class="label">Email <input class="field" type="email" name="email" required autocomplete="email" /></label>
   </div>
 
-  <label class="label">{variant === 'collab' ? 'Tell us about your work or idea' : isBooks ? 'Anything else we should know?' : 'Message'}
-    <textarea class="field min-h-32 normal-case tracking-normal font-normal" name="message" required={!isBooks}></textarea>
+  <label class="label">{variant === 'collab' ? 'Tell us about your work or idea' : variant === 'sell' ? 'Titles, authors, years and condition' : isBooks ? 'Anything else we should know?' : 'Message'}
+    <textarea class="field min-h-32 normal-case tracking-normal font-normal" name="message" required={!isBooks || variant === 'sell'}></textarea>
   </label>
 
   <button type="submit" disabled={!ready} class="btn justify-self-start disabled:opacity-40 disabled:pointer-events-none">{submitLabel}</button>

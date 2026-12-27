@@ -31,5 +31,9 @@ const day = (d: string) => fmtDate(new Date(d));
       {faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p set:html={a} /></details>)}
     </article>
   </div>
+  <section class="sec" style="background:var(--y)">
+    <h2>Got books to pass on?</h2>
+    <div class="acts mt-6"><a href="/donate" class="btn">Donate or recycle</a><a href="/sell-books" class="btn btn-line">Sell</a><a href="/book-collection-london" class="btn btn-line">Collection in London</a></div>
+  </section>
   <section class="sec" style="background:#f0f0f0"><h2>More guides</h2><GuideCards skip={Astro.url.pathname} /></section>
 </Base>

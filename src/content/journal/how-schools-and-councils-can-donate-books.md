@@ -29,7 +29,7 @@ Ex-library stamps, labels and barcodes are fine. You don't need to remove them.
 
 ## How collection works
 
-1. Fill in the [organisation enquiry form](/donate#organisations).
+1. Fill in the [collection form](/book-collection-london).
 2. We confirm what we can take and agree a date.
 3. We collect and sort every book.
 4. Sellable books are rehomed; the rest are responsibly recycled.
@@ -42,4 +42,4 @@ Ex-library stamps, labels and barcodes are fine. You don't need to remove them.
 
 Schools, colleges, councils, local governing bodies, libraries, publishers and printers.
 
-[Request a collection](/donate#organisations).
+[Request a collection](/book-collection-london).
