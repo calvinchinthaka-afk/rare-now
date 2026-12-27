@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { llms } from './llms.mjs';
 
 // ── Where the site lives ──────────────────────────────────────────────
 // true  = https://rarenow.online (needs public/CNAME and the DNS records)
@@ -64,9 +65,11 @@ const trailingSlashes = {
   },
 };
 
+const formsOn = !readFileSync(new URL('./src/data/site.json', import.meta.url), 'utf8').includes('YOUR_FORM_ID');
+
 export default defineConfig({
   site,
   base,
-  integrations: [sitemap({ filter: inSitemap }), trailingSlashes, prefixRootLinks(base)],
+  integrations: [sitemap({ filter: inSitemap }), trailingSlashes, llms(site, { samplesOnly: samples.length === bookFiles.length, formsOn }), prefixRootLinks(base)],
   vite: { plugins: [tailwindcss()] },
 });
