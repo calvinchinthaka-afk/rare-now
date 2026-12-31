@@ -23,7 +23,7 @@ export function toText(html, site) {
   return h.split('\n').map(inline).join('\n').replace(/\)\[/g, ') [').replace(/^-\s*$/gm, '').replace(/^- *\n+(?=\S)/gm, '- ').replace(/\n{3,}/g, '\n\n').replace(/(?<=^(?:-|\d+\.) [^\n]*)\n\n(?=(?:-|\d+\.) )/gm, '\n').trim();
 }
 
-export const llms = (site, { samplesOnly, formsOn }) => ({
+export const llms = (site, { samplesOnly, formsOn, stripeOn }) => ({
   name: 'llms',
   hooks: {
     'astro:build:done': async ({ dir }) => {
@@ -32,7 +32,8 @@ export const llms = (site, { samplesOnly, formsOn }) => ({
         samplesOnly && 'The site is new. The books, covers and prices in the shop are samples and are not for sale yet.',
         !formsOn && 'The contact, donation, selling and collection forms are not switched on yet.',
       ].filter(Boolean).join(' ');
-      const short = (await readFile(join(root, 'llms.txt'), 'utf8')).replace('{{status}}\n\n', status ? `${status}\n\n` : '');
+      const short = (await readFile(join(root, 'llms.txt'), 'utf8')).replace('{{status}}\n\n', status ? `${status}\n\n` : '')
+        .replace('{{selling}}', stripeOn ? 'sales go through this site, paid by Stripe, and through eBay' : 'sales go through eBay');
       await writeFile(join(root, 'llms.txt'), short);
       const paths = [...short.matchAll(/\]\(https:\/\/rarenow\.online(\/[^)]*\/)\)/g)].map((m) => m[1]).filter((p) => !skip.includes(p));
       const pages = await Promise.all(paths.map(async (p) => `---\n\nSource: ${new URL(p, site)}\n\n${toText(await readFile(join(root, p, 'index.html'), 'utf8'), new URL(p, site))}`));

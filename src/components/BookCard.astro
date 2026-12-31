@@ -1,13 +1,13 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { gbp } from '../lib/content';
+import { gbp, sampleState } from '../lib/content';
 import { labelFor } from '../lib/collections';
 interface Props { book: CollectionEntry<'books'>; eager?: boolean }
 const { book, eager = false } = Astro.props;
 const d = book.data;
 const sold = d.status === 'sold';
-const label = labelFor(book);
+const label = d.sample && (await sampleState()) === 'some' ? 'Sample' : labelFor(book);
 // The spine is the left edge of the cover, stretched and darkened. Zines and magazines are thinner.
 const thick = d.category === 'Zines' ? 5 : d.category === 'Magazines' ? 12 : 34;
 const spine = await getImage({ src: d.photos[0].src, width: 300 });

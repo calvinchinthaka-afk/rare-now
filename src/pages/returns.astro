@@ -1,5 +1,7 @@
 ---
 import Policy from '../layouts/Policy.astro';
+import { takesStripe } from '../lib/content';
+const stripe = await takesStripe();
 ---
 <Policy title="Returns and refunds" seoTitle="Returns and Refunds on Second-hand Books" intro="Changed your mind? You have 14 days to tell us." description="How to return a book to Rare Now. You have 14 days to change your mind. See who pays the postage, what happens with faults and when you’re refunded." art="returns" tone="#f26430" facts={[["14 days","to tell us you’ve changed your mind"],["14 more days","to post the book back"],["30 days","for a full refund if something’s wrong"]]}>
   <section><h2>If you change your mind</h2><div>
@@ -14,7 +16,9 @@ import Policy from '../layouts/Policy.astro';
   <p>We refund the price of the book and the standard delivery you paid. We’ll do it within 14 days of getting the book back, or of seeing proof that you’ve posted it. The money goes back the way you paid.</p>
   </div></section>
   <section><h2>How to start a return</h2><div>
-  <p>We sell through eBay, so start your return from your eBay purchases. If you get stuck, <a href="/contact">contact us</a>.</p>
+  {stripe
+    ? <p>If you bought on eBay, start your return from your eBay purchases. If you bought from this site, <a href="/contact">contact us</a> with your name and the book’s title.</p>
+    : <p>We sell through eBay, so start your return from your eBay purchases. If you get stuck, <a href="/contact">contact us</a>.</p>}
   <p>None of this affects your legal rights.</p>
   </div></section>
 </Policy>

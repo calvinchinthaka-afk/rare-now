@@ -27,6 +27,23 @@ The **file name becomes the web address**: `books/helmut-newton-sumo.md` → `/b
 
 ---
 
+## Stock desk
+
+A private tool that runs on this Mac for managing books, sales and returns. It isn't part of the public website.
+
+**Open it:** double-click `Stock desk.command` (or run `npm run desk`). It opens http://localhost:4777. Close the black window to stop it.
+
+- **Books:** add books and photos, put them on the website, add eBay and Stripe links, print shelf labels with barcodes.
+- **Sales:** bring in eBay orders or record a sale, then print packing slips and address labels, or make a file for Royal Mail Click & Drop.
+- **Returns:** dates follow `/returns`. If you change that page, change `returnDates` in `desk/lib.mjs` too.
+- **Publish to website** checks the site builds, then commits and pushes only the book files. That puts them live.
+
+Records are kept in `../rare-now-private/`, outside this folder, because this repo is public and orders hold buyers' addresses. **Never move that folder in here.** Back it up.
+
+Check it after any change with `npm test`.
+
+You can still add books by hand as below. The desk picks them up.
+
 ## How to add a book
 
 1. Photograph it: **cover first**, then spine, key spreads, and any wear. Put the photos in `src/assets/images/books/`.

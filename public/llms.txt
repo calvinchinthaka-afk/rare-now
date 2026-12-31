@@ -12,7 +12,7 @@ Key facts:
 - Buy one, give one: every book bought sends a book to a reader in Sri Lanka. The first deliveries are being planned.
 - Book collections: ask with a postcode and a rough number of books. Rare Now says whether it can collect, and gives any cost before anything is agreed. Not every area is promised.
 - Selling to Rare Now: a price is agreed before any books are handed over. Not every book is bought.
-- Buying: sales go through eBay. Buyers have 14 days to say they've changed their mind.
+- Buying: {{selling}}. Buyers have 14 days to say they've changed their mind.
 - Rare Now does not claim to be carbon neutral, net zero or zero waste.
 
 ## Donate, sell or clear books

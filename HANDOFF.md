@@ -74,6 +74,9 @@ one.com's two standard A records (apex and www) are switched off. Switching them
 - **`public/CNAME`** must stay as `rarenow.online`, or GitHub drops the custom domain on the next deploy.
 - **Daily rebuild** is there so past events move off the upcoming list automatically.
 
+- **Stock desk** (`desk/`, opened with `Stock desk.command`) manages books, sales and returns on the Mac. Private records live in `../rare-now-private/`, never in this public repo. See `README.md`.
+- **Stripe wording** on the policy pages and in `llms.txt` appears only when a real book has a `stripeUrl`.
+
 ## 5. Site map
 
 | Page | What it does |

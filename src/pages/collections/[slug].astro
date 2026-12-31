@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 const c = colls.find((x) => x.slug === Astro.props.slug) as Coll;
 const books = c.pick((await getBooks()).filter((b) => b.data.status === 'available'));
 const samples = books.some((b) => b.data.sample);
+const allSamples = books.every((b) => b.data.sample);
 const near = colls.filter((x) => x.kind === c.kind);
 const title_ = ['Magazines', 'Zines'].includes(c.title) ? c.title : `${c.title} Books`;
 const seo = c.kind === 'subject' ? `Second-hand ${title_} in London` : c.title.includes('books') ? `Second-hand ${c.title}` : `${c.title}: Second-hand Books`;
@@ -21,6 +22,6 @@ const title = c.kind === 'subject' && !['Magazines', 'Zines'].includes(c.title) 
     <ul class="chips" style="margin:0 0 30px">{near.map((x) => <li><a href={`/collections/${x.slug}`} aria-current={x.slug === c.slug ? 'page' : undefined}>{x.title}</a></li>)}<li><a href="/collections">All collections</a></li></ul>
     {books.length > 0 ? <ul class="shelf">{books.map((b, i) => <BookCard book={b} eager={i < 4} />)}</ul>
       : <p class="lead">Nothing on this shelf today. <a href="/shop" class="link">See everything in the shop</a></p>}
-    {samples && <p class="mt-10 text-muted">These are sample books that show how the shop will look. Real stock is on its way.</p>}
+    {samples && <p class="mt-10 text-muted">{allSamples ? 'These are sample books that show how the shop will look. Real stock is on its way.' : 'Books marked “Sample” show how the shop will look and aren’t for sale.'}</p>}
   </section>
 </Base>

@@ -27,6 +27,8 @@ const books = defineCollection({
       price: z.number(), // in pounds, e.g. 45
       photos: z.array(z.object({ src: image(), alt: z.string() })).min(1), // first = cover
       ebayUrl: z.string().url().optional(),
+      stripeUrl: z.string().regex(/^https:\/\/buy\.stripe\.com\//).optional(), // Stripe payment link, limited to 1 payment
+      sku: z.string().optional(), // stock number, added by the stock desk
       status: z.enum(['available', 'sold']).default('available'),
       added: z.coerce.date(), // used for "Just in" sorting and the latest drops feed
       bestseller: z.boolean().default(false), // adds the Best seller label and page

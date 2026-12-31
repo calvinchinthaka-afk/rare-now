@@ -12,7 +12,8 @@ price: 45
 photos:                         # first photo = cover; then spine, spreads, wear
   - src: ../../assets/images/books/my-book-cover.jpg
     alt: Front cover
-ebayUrl: https://www.ebay.co.uk/itm/123456789
+ebayUrl: https://www.ebay.co.uk/itm/123456789   # optional
+# stripeUrl: https://buy.stripe.com/abc123        # optional: a Stripe payment link, limited to 1 payment
 status: available               # available | sold
 added: 2026-12-01
 bestseller: false               # true once it has sold well before

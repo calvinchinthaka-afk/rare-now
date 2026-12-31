@@ -6,7 +6,7 @@ import { getBooks } from '../lib/content';
 import site from '../data/site.json';
 
 const books = await getBooks();
-const available = books.filter((b) => b.data.status === 'available').length;
+const available = books.filter((b) => b.data.status === 'available' && !b.data.sample).length;
 const samples = books.every((b) => b.data.sample);
 ---
 

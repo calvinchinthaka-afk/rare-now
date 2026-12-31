@@ -1,5 +1,7 @@
 ---
 import Policy from '../layouts/Policy.astro';
+import { takesStripe } from '../lib/content';
+const stripe = await takesStripe();
 const analytics = Boolean(import.meta.env.PUBLIC_GA_ID);
 ---
 
@@ -19,7 +21,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_GA_ID);
 
   <section><h2>Cookies</h2><div>
   <p>This site doesn’t set any cookies. There’s no analytics, no advertising, and no embedded video or social media posts. Our fonts come from our own site.</p>
-  <p>If you follow a link to eBay or another website, that site may set its own cookies. If we add any, we’ll say so here first.</p>
+  <p>If you follow a link to eBay{stripe && ', Stripe'} or another website, that site may set its own cookies. If we add any, we’ll say so here first.</p>
   </div></section>
   </Fragment>}
 
@@ -31,7 +33,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_GA_ID);
   <ul>
     <li><b>Contact details:</b> your name and email address, plus your organisation if you add one.</li>
     <li><b>What you tell us:</b> your message, the books you have, and your town or postcode if you’d like a collection.</li>
-    <li><b>Order details:</b> if you buy on eBay, eBay gives us the name and address we need to send your book. We never see your card number.</li>
+    <li><b>Order details:</b> if you buy on eBay, eBay gives us the name and address we need to send your book.{stripe && ' If you buy from this site, Stripe gives us those and your email address.'} We never see your card number.</li>
   </ul>
   </div></section>
   <section><h2>Why we use it</h2><div>
@@ -47,6 +49,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_GA_ID);
   <ul>
     <li><b>Formspree</b> passes messages from our forms to us. See <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Formspree’s privacy policy</a>.</li>
     <li><b>eBay</b> handles your purchase. See <a href="https://www.ebay.co.uk/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy?id=4260" target="_blank" rel="noopener">eBay’s privacy notice</a>.</li>
+    {stripe && <li><b>Stripe</b> takes the payment if you buy from this site. See <a href="https://stripe.com/gb/privacy" target="_blank" rel="noopener">Stripe’s privacy policy</a>.</li>}
     <li><b>GitHub</b> hosts this site and may record your IP address to keep it secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub’s privacy statement</a>.</li>
     <li><b>Couriers</b> get the name and address they need to deliver or collect.</li>
     <li><b>Authorities</b>, if the law says we must.</li>

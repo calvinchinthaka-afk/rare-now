@@ -1,5 +1,7 @@
 ---
+import { takesStripe } from '../lib/content';
 import Policy from '../layouts/Policy.astro';
+const stripe = await takesStripe();
 ---
 <Policy numbered title="Policies" seoTitle="Our Policies: Books, People and Your Data" intro="How we treat books, people and your details." description="All of Rare Now’s policies in one place: safety, fairness, safeguarding, your details, where our books come from, modern slavery, suppliers, AI and complaints." art="policies" tone="#f9d34c">
   <section><h2>Health and safety</h2><div>
@@ -35,7 +37,7 @@ import Policy from '../layouts/Policy.astro';
   <section><h2>How we keep your details safe</h2><div>
     <ul>
       <li>There are no customer accounts on this site, so there’s no password for you to lose.</li>
-      <li>We never see your card number. eBay handles payment.</li>
+      <li>We never see your card number. {stripe ? 'eBay or Stripe handles payment.' : 'eBay handles payment.'}</li>
       <li>This site uses a secure connection, so what you send is scrambled on its way.</li>
       <li>We give couriers only what they need to deliver or collect.</li>
       <li>We delete messages when we no longer need them.</li>

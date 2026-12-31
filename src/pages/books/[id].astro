@@ -28,6 +28,7 @@ const schema = {
   ...(d.publisher ? { publisher: { '@type': 'Organization', name: d.publisher } } : {}),
   ...(d.year ? { datePublished: String(d.year) } : {}),
   ...(d.isbn ? { isbn: d.isbn } : {}),
+  ...(d.sku ? { sku: d.sku } : {}),
   genre: d.category,
   image: imageUrl,
   description: d.conditionNote,
@@ -85,9 +86,10 @@ const details = [
       ) : (
         <div class="mt-8">
           <p class="font-serif text-4xl">{gbp(d.price)}</p>
-          {d.ebayUrl
-            ? <a href={d.ebayUrl} target="_blank" rel="noopener" class="btn btn-dark w-full mt-5 !py-5 text-sm" data-track="ebay_click" data-book={book.id}>Buy on eBay</a>
-            : <a href="/contact" class="btn btn-dark w-full mt-5 !py-5">Ask about this book</a>}
+          {d.stripeUrl && <a href={`${d.stripeUrl}${d.sku ? `?client_reference_id=${d.sku}` : ''}`} class="btn btn-dark w-full mt-5 !py-5 text-sm" data-track="stripe_click" data-book={book.id}>Buy now</a>}
+          {d.ebayUrl && <a href={d.ebayUrl} target="_blank" rel="noopener" class:list={['btn w-full !py-5 text-sm', d.stripeUrl ? 'alt mt-3' : 'btn-dark mt-5']} data-track="ebay_click" data-book={book.id}>Buy on eBay</a>}
+          {!d.stripeUrl && !d.ebayUrl && <a href="/contact" class="btn btn-dark w-full mt-5 !py-5">Ask about this book</a>}
+          {d.stripeUrl && <p class="mt-3 text-sm text-muted">“Buy now” opens Stripe’s secure payment page. You’ll see the postage cost before you pay.</p>}
           <p class="mt-3 text-sm text-muted"><span class="text-accent">Buy one, give one.</span> This purchase sends a book to Sri Lanka.</p>
         </div>
       )}

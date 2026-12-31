@@ -1,12 +1,14 @@
 ---
 import Policy from '../layouts/Policy.astro';
+import { takesStripe } from '../lib/content';
+const stripe = await takesStripe();
 ---
-<Policy title="Terms" seoTitle="Terms for Buying and Sending Books" intro="The rules for using this site and buying our books." description="The terms for using the Rare Now website, buying second-hand books through eBay and sending us books to sell, give away or recycle." art="terms" tone="#f7a8d4" facts={[["Second-hand","Expect some signs of age"],["Usually one copy","Once it’s sold, it may be gone for good"],["Sold on eBay","So eBay’s terms apply too"]]}>
+<Policy title="Terms" seoTitle="Terms for Buying and Sending Books" intro="The rules for using this site and buying our books." description="The terms for using the Rare Now website, buying second-hand books and sending us books to sell, give away or recycle." art="terms" tone="#f7a8d4" facts={[["Second-hand","Expect some signs of age"],["Usually one copy","Once it’s sold, it may be gone for good"],stripe ? ["Sold here and on eBay","On eBay, eBay’s terms apply too"] : ["Sold on eBay","So eBay’s terms apply too"]]}>
   <section><h2>Who we are</h2><div>
   <p>Rare Now sells second-hand books and magazines from London. You can reach us through our <a href="/contact">contact page</a>.</p>
   </div></section>
   <section><h2>Buying a book</h2><div>
-  <p>We sell through eBay. When you buy, your contract is with us as the seller, and eBay’s own terms apply too. Most of our books are single copies, so once a book is sold we may not find another.</p>
+  <p>{stripe ? 'We sell on this site, where Stripe takes the payment, and through eBay. When you buy, your contract is with us as the seller. On eBay, eBay’s own terms apply too.' : 'We sell through eBay. When you buy, your contract is with us as the seller, and eBay’s own terms apply too.'} Most of our books are single copies, so once a book is sold we may not find another.</p>
   <p>We do our best to describe and photograph every book accurately. Colours can look different on your screen. If we get a price or description wrong, we’ll tell you before we send the book, and you can cancel for a full refund.</p>
   </div></section>
   <section><h2>Delivery and returns</h2><div>

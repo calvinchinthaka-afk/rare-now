@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock desk, Rare Now</title>
+<style>
+@font-face{font-family:Archivo;src:url(/font.woff2);font-weight:100 900}
+:root{--y:#e6ff00;--p:#ff2e93;--g:#5c5c5c;--l:#c9c9c9}
+*{box-sizing:border-box;margin:0}body{font:16px/1.45 Archivo,Arial,sans-serif;color:#000;background:#fff}
+[hidden]{display:none!important}
+.fi{position:absolute;width:1px;min-height:1px;height:1px;opacity:0;padding:0;border:0}.btn:focus-within{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--y)}label.btn{position:relative}
+header{background:#000;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:8px clamp(14px,3vw,36px);position:sticky;top:0;z-index:5}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:20px;margin-right:12px}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-right:auto}nav button{background:none;border:0;border-bottom:3px solid transparent;color:#fff;font:inherit;font-weight:500;min-height:44px;cursor:pointer;padding:0 2px}
+nav button[aria-current]{border-color:var(--y)}nav i{font-style:normal;background:var(--p);color:#000;border-radius:9px;padding:1px 7px;font-size:13px;font-weight:600;margin-left:5px}
+main{padding:26px clamp(14px,3vw,36px) 90px;max-width:1280px}
+h1{font-size:30px;letter-spacing:-.02em;line-height:1.15}h2{font-size:21px;letter-spacing:-.01em;margin:34px 0 10px}h3{font-size:17px}
+p{max-width:70ch}.mut{color:var(--g)}.sm{font-size:14px}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:1px solid #000;border-radius:8px;background:#fff;color:#000;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:#000;color:#fff}.btn.k{background:#000;color:#fff}.btn.k:hover{background:#333}.btn.y{background:var(--y);border-color:var(--y)}.btn.y:hover{background:#fff;color:#000}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--y)}header :focus-visible{outline-color:var(--y)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{justify-content:space-between;margin-bottom:18px}
+input,select,textarea{font:inherit;font-weight:400;width:100%;min-height:44px;padding:9px 11px;border:1px solid #000;border-radius:8px;background:#fff;color:#000}textarea{min-height:84px;resize:vertical}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:#000;flex:none}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}label small{font-weight:400;color:var(--g);font-size:14px}label.c{display:flex;align-items:center;gap:8px;font-weight:500}
+.find{width:min(340px,100%)}.sel{width:auto}
+ul.list{list-style:none;padding:0;border-top:1px solid #000}ul.list>li{border-bottom:1px solid var(--l);padding:13px 0;display:grid;gap:6px 16px;align-items:center}
+.bk{grid-template-columns:22px 54px minmax(0,1fr) auto}.bk img,.ph0{width:54px;height:68px;object-fit:contain;background:#ededed;border-radius:4px}
+.t{font-weight:600;background:none;border:0;font-family:inherit;font-size:17px;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;color:#000;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.tag{font-size:13.5px;border-radius:5px;padding:1px 8px;background:#ededed;font-weight:500}.tag.y{background:var(--y)}.tag.p{background:var(--p)}.tag.k{background:#000;color:#fff}
+.pr{font-weight:600;font-size:17px;text-align:right;white-space:nowrap}
+.card{grid-template-columns:22px minmax(0,1fr) auto}.card.nc{grid-template-columns:minmax(0,1fr) auto}
+.bar{position:sticky;bottom:12px;background:#000;color:#fff;border-radius:12px;padding:10px 14px;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar .btn{border-color:#fff}
+.note{background:var(--y);border-radius:12px;padding:14px 18px;margin:0 0 20px}.note ul{padding-left:20px;margin-top:6px}.note li+li{margin-top:6px}
+.pub{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 30px);margin:auto}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog form,.dlg{padding:24px clamp(16px,3vw,30px)}dialog h2{margin:0 0 16px;font-size:24px}
+.gr{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.gr>*{grid-column:span 6}@media(min-width:620px){.h{grid-column:span 3}.th{grid-column:span 2}}
+fieldset{border:0;padding:0;min-width:0;margin-top:26px}legend{font-weight:600;font-size:18px;padding:0 0 10px}
+.end{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px}
+.phs{display:flex;flex-wrap:wrap;gap:10px}.phs figure{width:118px}.phs img{width:118px;height:140px;object-fit:contain;background:#ededed;border-radius:6px}
+#say{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:#000;color:#fff;border-radius:10px;padding:13px 20px;max-width:min(560px,92vw);font-weight:500;margin:0;border:0;inset-block-start:auto}#say.bad{background:#b00020}
+.err{color:#b00020;font-weight:600;margin-top:14px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.big div{background:#f0f0f0;border-radius:12px;padding:16px}.big b{display:block;font-size:32px;line-height:1.1}.big .y{background:var(--y)}
+ol{padding-left:22px;max-width:70ch}ol li+li{margin-top:7px}.two{display:grid;gap:26px 44px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.empty{padding:34px 0;border-top:1px solid #000}
+@media(max-width:620px){.bk{grid-template-columns:22px 44px minmax(0,1fr)}.bk img,.ph0{width:44px;height:56px}.bk .pr{grid-column:3;text-align:left}.card,.card.nc{grid-template-columns:minmax(0,1fr)}.card>.c{display:none}}
+</style>
+<header><span class="logo">RARE NOW</span><nav aria-label="Stock desk" id="nav"></nav></header>
+<main id="main"><p>Opening…</p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="say" role="status" aria-live="polite" hidden popover="manual"></div>
+<script>
+let S, tab = 'Books', find = '', show = 'stock';
+const picked = new Set(), $ = (s, r = document) => r.querySelector(s), dlg = $('#dlg');
+const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const gbp = (n) => n == null || n === '' ? '' : '£' + Number(n).toFixed(2);
+const day = (d) => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+const channel = { ebay: 'eBay', stripe: 'Website (Stripe)', fair: 'Book fair', other: 'Other' };
+const gone = { stock: 'In stock', sold: 'Sold', given: 'Given away', lanka: 'Sent to Sri Lanka', recycled: 'Recycled' };
+const by = (sku) => S.items.find((b) => b.sku === sku);
+const pic = (b) => b.photos?.length ? '/photo/' + b.photos[0] : b.sitePhotos?.length ? '/site-photo/' + b.sitePhotos[0] : '';
+let sayT;
+function say(m, bad) { const e = $('#say'); e.textContent = m; e.className = bad ? 'bad' : ''; e.hidden = false; if (e.matches(':popover-open')) e.hidePopover(); e.showPopover(); clearTimeout(sayT); sayT = setTimeout(() => { e.hidePopover(); e.hidden = true; }, bad ? 9000 : 3800); }
+async function api(act, f = {}) {
+  let r;
+  try { r = await fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ act, ...f }) }).then((x) => x.json()); }
+  catch { r = { error: 'The stock desk has stopped. Open “Stock desk” again.' }; }
+  if (r.state) { S = r.state; draw(); }
+  if (r.error) { const e = dlg.open && $('.err', dlg); if (e) { e.textContent = r.error; e.scrollIntoView({ block: 'nearest' }); } else say(r.error, true); return null; }
+  if (r.message) say(r.message);
+  return r;
+}
+const act = (a, label, data = {}, cls = '') => `<button type="button" class="btn s ${cls}" data-a="${a}" ${Object.entries(data).map(([k, v]) => `data-${k}="${h(v)}"`).join(' ')}>${label}</button>`;
+// Books sold in one place that are still for sale in another.
+const loose = () => S.items.filter((b) => b.status !== 'stock' && !b.linksClosed && ((b.ebayUrl && b.soldVia !== 'ebay') || (b.stripeUrl && b.soldVia !== 'stripe')));
+
+const views = {
+  Books() {
+    const q = find.trim().toLowerCase();
+    const list = S.items.filter((b) => (show === 'all' || (show === 'gone' ? b.status !== 'stock' : b.status === 'stock' && (show === 'stock' || (show === 'site' ? b.onSite : !b.onSite)))) && (!q || [b.sku, b.title, b.author, b.isbn, b.location, b.ebayLabel].join(' ').toLowerCase().includes(q))).reverse();
+    const l = loose();
+    return `<div class="row top"><h1>Books</h1><button class="btn y" data-a="edit">Add a book</button></div>
+    ${l.length ? `<div class="note"><h3>Still for sale somewhere else</h3><ul>${l.map((b) => `<li>${h(b.sku)} ${h(b.title)}. ${b.ebayUrl && b.soldVia !== 'ebay' ? `<a href="${h(b.ebayUrl)}" target="_blank" rel="noopener">End the eBay listing</a>. ` : ''}${b.stripeUrl && b.soldVia !== 'stripe' ? 'Turn off its payment link in Stripe. ' : ''}${act('closed', 'I’ve done this', { sku: b.sku })}</li>`).join('')}</ul></div>` : ''}
+    <div class="row" style="margin-bottom:14px"><input class="find" id="find" type="search" placeholder="Search, or scan a shelf label" aria-label="Search books" value="${h(find)}"><select class="sel" id="show" aria-label="Show">${[['stock', 'In stock'], ['site', 'On the website'], ['off', 'Not on the website yet'], ['gone', 'Sold or gone'], ['all', 'Everything']].map(([v, t]) => `<option value="${v}" ${v === show ? 'selected' : ''}>${t}</option>`).join('')}</select><span class="mut">${list.length} ${list.length === 1 ? 'book' : 'books'}</span>${list.length ? `<label class="c" style="margin-left:auto"><input type="checkbox" id="all" ${list.every((b) => picked.has(b.sku)) ? 'checked' : ''}> Select all</label>` : ''}</div>
+    ${list.length ? `<ul class="list">${list.map((b) => `<li class="bk"><input type="checkbox" data-pick="${h(b.sku)}" aria-label="Select ${h(b.title)}" ${picked.has(b.sku) ? 'checked' : ''}>${pic(b) ? `<img src="${h(pic(b))}" alt="" loading="lazy">` : '<span class="ph0"></span>'}<div><button class="t" data-a="edit" data-sku="${h(b.sku)}">${h(b.title)}</button><div class="mut sm">${[b.sku, b.author, b.condition, b.location && 'Kept at ' + b.location].filter(Boolean).map(h).join(', ')}</div><div class="tags">${b.status !== 'stock' ? `<span class="tag k">${gone[b.status]}</span>` : ''}${b.onSite ? '<span class="tag y">Website</span>' : ''}${b.ebayUrl ? '<span class="tag">eBay link</span>' : ''}${b.stripeUrl ? '<span class="tag">Stripe link</span>' : ''}${b.status === 'stock' && !b.onSite && b.missing.length ? `<span class="tag p">Needs ${h(b.missing.join(', '))}</span>` : ''}</div></div><div class="pr">${gbp(b.price)}</div></li>`).join('')}</ul>` : `<div class="empty"><h3>${S.items.length ? 'No books match' : 'No books yet'}</h3><p class="mut">${S.items.length ? 'Try another word, or change what’s shown.' : 'Add your first book, or bring in what you already sell from the eBay tab. The sample books on the website don’t show here.'}</p></div>`}
+    ${picked.size ? `<div class="bar"><b style="margin-right:auto">${picked.size} selected</b>${act('shelf', 'Print shelf labels')}${act('drafts', 'Make eBay drafts')}${act('unpick', 'Clear')}</div>` : ''}`;
+  },
+  Sales() {
+    const list = [...S.orders].reverse().sort((a, b) => (a.status === 'new' || a.status === 'packed' ? 0 : 1) - (b.status === 'new' || b.status === 'packed' ? 0 : 1) || b.date.localeCompare(a.date));
+    const open = list.filter((o) => o.status === 'new' || o.status === 'packed');
+    return `<div class="row top"><h1>Sales</h1><div class="row"><button class="btn y" data-a="sale">Record a sale</button><a class="btn" href="/export/sales">Sales for your accounts</a></div></div>
+    <p class="mut" style="margin-bottom:16px">${open.length ? `${open.length} to send.` : 'Nothing waiting to be sent.'} The address label isn’t postage. Buy postage through eBay, or use the Royal Mail file.</p>
+    ${list.length ? `<ul class="list">${list.map((o) => { const live = o.status === 'new' || o.status === 'packed'; return `<li class="card"><span class="c">${o.buyer.a1 && o.status !== 'cancelled' ? `<input type="checkbox" data-pick="${h(o.id)}" aria-label="Select order ${h(o.orderNo || o.id)}" ${picked.has(o.id) ? 'checked' : ''}>` : ''}</span><div><b>${o.lines.map((l) => h((l.sku ? l.sku + ' ' : '') + l.title)).join('<br>')}</b><div class="mut sm">${[channel[o.channel], o.orderNo, day(o.date), o.buyer.name, o.buyer.postcode, o.tracking && 'Tracking ' + o.tracking].filter(Boolean).map(h).join(', ')}</div><div class="tags"><span class="tag ${{ new: 'p', packed: 'y', cancelled: '', posted: 'k' }[o.status]}">${{ new: 'To pack', packed: 'Packed', posted: o.channel === 'fair' ? 'Handed over' : 'Posted ' + day(o.posted), cancelled: 'Cancelled' }[o.status]}</span>${live && o.postBy ? `<span class="tag ${o.postBy < S.today ? 'p' : ''}">Post by ${day(o.postBy)}</span>` : ''}${o.forgotten ? '<span class="tag">Buyer’s details removed</span>' : ''}</div>
+      <div class="row" style="margin-top:10px">${live ? `${act('print', 'Packing slip', { kind: 'slip', ids: o.id })}${o.buyer.a1 ? act('print', 'Address label', { kind: 'address', ids: o.id }) : ''}${o.status === 'new' ? act('ostat', 'Packed', { id: o.id, to: 'packed' }) : ''}${act('post', 'Posted', { id: o.id }, 'k')}${act('ostat', 'Cancel order', { id: o.id, to: 'cancelled' })}` : o.status === 'posted' ? `${act('return', 'Start a return', { id: o.id })}${o.buyer.name || o.buyer.a1 ? act('forget', 'Remove buyer’s details', { id: o.id }) : ''}` : ''}</div></div><div class="pr">${gbp(o.lines.reduce((n, l) => n + l.price, 0) + (o.postage || 0))}</div></li>`; }).join('')}</ul>` : '<div class="empty"><h3>No sales yet</h3><p class="mut">Bring in eBay orders from the eBay tab, or record a sale from Stripe or a book fair here.</p></div>'}
+    ${picked.size ? `<div class="bar"><b style="margin-right:auto">${picked.size} selected</b>${act('print', 'Packing slips', { kind: 'slip' })}${act('print', 'Address labels', { kind: 'address' })}${act('royal', 'Royal Mail file')}${act('unpick', 'Clear')}</div>` : ''}`;
+  },
+  Returns() {
+    const list = [...S.returns].reverse();
+    return `<h1>Returns</h1><p class="mut" style="margin:8px 0 18px">Start a return from the Sales tab. Dates follow your website’s returns page: 14 days to change their mind, 14 more to post it, and a refund within 14 days of the book coming back. If they send proof of posting first, count the 14 days from then.</p>
+    ${list.length ? `<ul class="list">${list.map((r) => { const o = S.orders.find((x) => x.id === r.order), d = r.dates; return `<li class="card nc"><div><b>${h(r.id)}: ${h(r.title)}</b><div class="mut sm">${h([S.reasons[r.reason], channel[o.channel], o.orderNo, o.buyer.name, 'told you ' + day(r.told)].filter(Boolean).join(', '))}</div><div class="tags"><span class="tag ${{ open: 'p', back: 'y', refunded: 'y', done: 'k' }[r.status]}">${{ open: 'Waiting for the book', back: 'Book’s back, refund due', refunded: 'Refunded, book not back', done: 'Finished' }[r.status]}</span>${d.toldInTime === false ? `<span class="tag p">Told you after ${d.window} days</span>` : ''}${r.status === 'open' && d.sendBackBy ? `<span class="tag ${d.sendBackBy < S.today ? 'p' : ''}">They post it by ${day(d.sendBackBy)}</span>` : ''}${r.status === 'back' ? `<span class="tag ${d.refundBy < S.today ? 'p' : ''}">Refund by ${day(d.refundBy)}</span>` : ''}<span class="tag">${d.weAreToPay ? 'You pay return postage' : 'They pay return postage'}</span></div>${r.notes ? `<p class="sm" style="margin-top:6px">${h(r.notes)}</p>` : ''}
+      <div class="row" style="margin-top:10px">${act('print', 'Returns slip', { kind: 'return', ids: r.id })}${!r.received ? act('back', 'Book’s back', { id: r.id }, 'k') : ''}${!r.refunded ? act('refund', 'Refunded', { id: r.id }) : ''}</div></div><div class="pr">${r.refunded ? 'Refunded ' + gbp(r.amount) : ''}</div></li>`; }).join('')}</ul>` : '<div class="empty"><h3>No returns</h3></div>'}`;
+  },
+  eBay() {
+    return `<h1>eBay</h1><p class="mut" style="margin-top:8px">These use eBay’s own files, so the desk never needs your eBay password. You need Seller Hub, which eBay opens after your first sale.</p>
+    <div class="two"><section><h2>Bring in books you already sell</h2><ol><li>In eBay’s Seller Hub, open Reports, then Downloads.</li><li>Download your active listings report.</li><li>Choose that file here.</li></ol><p class="row" style="margin-top:14px"><label class="btn y">Choose listings file<input type="file" class="fi" accept=".csv,text/csv" data-file="importListings"></label></p><p class="mut sm" style="margin-top:8px">Titles, prices and links come in. Photos, category and condition aren’t in that file, so add them before a book goes on the website.</p></section>
+    <section><h2>Bring in orders</h2><ol><li>In Seller Hub, open Orders.</li><li>Choose Download report.</li><li>Choose that file here.</li></ol><p class="row" style="margin-top:14px"><label class="btn y">Choose orders file<input type="file" class="fi" accept=".csv,text/csv" data-file="importOrders"></label></p><p class="mut sm" style="margin-top:8px">Sold books are marked sold, and addresses are ready to print. Bring in the same file twice and nothing doubles up.</p></section>
+    <section><h2>Send books to eBay</h2><ol><li>In the Books tab, tick the books.</li><li>Press Make eBay drafts.</li><li>In Seller Hub, open Reports, then Upload, and choose the file.</li><li>Check each draft on eBay, add photos, condition and postage, then list it.</li><li>Paste each new listing’s link into its book here, or bring in your listings file again.</li></ol></section>
+    <section><h2>Postage labels</h2><p>eBay can sell you a postage label from the order page. For other sales, tick the orders in Sales and press Royal Mail file. In Royal Mail Click & Drop, open Orders, then Import. The first time, match each column to its name.</p></section></div>`;
+  },
+  Impact() {
+    const t = S.totals;
+    return `<div class="row top"><h1>Impact</h1><button class="btn y" data-a="log">Add a batch</button></div><p class="mut">Counted from your own records. These don’t go on the website by themselves.</p>
+    <div class="big"><div><b>${t.rehomed}</b>Rehomed (${t.sold} sold, ${t.given} given away)</div><div><b>${t.lanka}</b>Sent to Sri Lanka</div><div><b>${t.recycled}</b>Recycled</div><div class="y"><b>${t.owed}</b>Still to send to Sri Lanka, at one for each book sold</div></div>
+    ${S.log.length ? `<h2>Batches</h2><ul class="list">${[...S.log].reverse().map((e) => `<li>${day(e.date)}: ${e.count} ${gone[e.kind].toLowerCase()}${e.note ? '. ' + h(e.note) : ''}</li>`).join('')}</ul>` : ''}`;
+  },
+  Settings() {
+    const s = S.settings;
+    return `<h1>Settings</h1><form data-f="settings" style="max-width:640px;margin-top:20px"><div class="gr"><label>Name on labels<input name="name" value="${h(s.name)}"></label><label>Returns address<small>Printed on labels and slips. It isn’t put on the website.</small><textarea name="returnAddress">${h(s.returnAddress)}</textarea></label><label>Address label size<select name="labelSize"><option value="100x150" ${s.labelSize !== 'a4' ? 'selected' : ''}>100 × 150 mm label printer</option><option value="a4" ${s.labelSize === 'a4' ? 'selected' : ''}>A4 paper, four to a page</option></select></label>
+    <label class="h">eBay category number for books<input name="bookCategory" inputmode="numeric" value="${h(s.bookCategory)}"></label><label class="h">eBay category number for magazines and zines<input name="magazineCategory" inputmode="numeric" value="${h(s.magazineCategory)}"></label></div><p class="mut sm" style="margin-top:8px">eBay needs these for drafts. In Seller Hub, open Reports, Upload, Get template, and choose a category template. The numbers are listed inside.</p><div class="end" style="justify-content:flex-start"><button class="btn k">Save settings</button></div></form>
+    <h2>Your records</h2><p>Kept on this computer, not on the website, in <b style="overflow-wrap:anywhere">${h(S.folder)}</b>. A copy is saved each day you make changes. Back that folder up with the rest of your files.</p><p style="margin-top:12px"><a class="btn" href="/export/stock">Download stock list</a></p>`;
+  },
+};
+
+function draw() {
+  const n = { Sales: S.orders.filter((o) => o.status === 'new' || o.status === 'packed').length, Returns: S.returns.filter((r) => r.status !== 'done').length };
+  $('#nav').innerHTML = Object.keys(views).map((v) => `<button data-tab="${v}" ${v === tab ? 'aria-current="page"' : ''}>${v}${n[v] ? `<i>${n[v]}</i>` : ''}</button>`).join('');
+  const focus = document.activeElement?.id, at = document.activeElement?.selectionStart;
+  $('#main').innerHTML = (S.changes.length ? `<div class="note pub"><div><h3>${S.changes.length} ${S.changes.length === 1 ? 'change' : 'changes'} not live yet</h3><p class="sm">${S.changes.slice(0, 6).map((c) => h(`${c.kind}: ${c.title}`)).join('. ')}${S.changes.length > 6 ? ' and more' : ''}.</p></div><button class="btn k" data-a="publish">Publish to website</button></div>` : '') + views[tab]();
+  if (focus === 'find') { const f = $('#find'); f?.focus(); f?.setSelectionRange(at, at); }
+}
+function open(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
+const opts = (list, v, blank) => (blank ? `<option value="">${blank}</option>` : '') + list.map((x) => { const [k, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${h(k)}" ${k === v ? 'selected' : ''}>${h(t)}</option>`; }).join('');
+const end = (t) => `<p class="err" role="alert"></p><div class="end"><button type="button" class="btn" data-a="shut">Close</button><button class="btn k">${t}</button></div>`;
+
+function editBook(sku) {
+  const b = sku ? by(sku) : { tags: [], photos: [] }, f = (n, l, c = 'h', x = '', s = '') => `<label class="${c}">${l}${s ? `<small>${s}</small>` : ''}<input name="${n}" value="${h(b[n])}" ${x}></label>`;
+  open(`<form data-f="book"><h2 id="dt">${sku ? `${h(b.sku)} ${h(b.title)}` : 'Add a book'}</h2><input type="hidden" name="sku" value="${h(sku)}">
+  ${sku ? `<div class="row" style="margin-bottom:18px">${b.status === 'stock' ? (b.onSite ? act('off', 'Take off website', { sku }) : act('on', 'Put on website', { sku }, 'y')) + act('sale', 'Record a sale', { sku }) : ''}<label class="c">What’s happened to it<select class="sel" data-status="${h(sku)}">${opts(Object.entries(gone), b.status)}</select></label></div>` : ''}
+  <div class="gr">${f('isbn', 'ISBN', 'h', 'inputmode="text"', 'Type or scan the barcode')}<div class="h" style="align-self:end"><button type="button" class="btn" data-a="lookup">Fill in from ISBN</button></div>
+  ${f('title', 'Title', '', 'required')}${f('author', 'Author')}${f('publisher', 'Publisher')}${f('year', 'Year', 'th', 'inputmode="numeric"')}${f('edition', 'Edition or issue', 'th')}<label class="th">Category<select name="category">${opts(S.categories, b.category, 'Choose')}</select></label>
+  <label class="th">Condition<select name="condition">${opts(['As new', 'Fine', 'Very good', 'Good', 'Fair'], b.condition, 'Choose')}</select></label>${f('price', 'Price (£)', 'th', 'inputmode="decimal"')}${f('widthMm', 'Width (mm)', 'th', 'inputmode="numeric"')}
+  <label>Wear<small>Say exactly what a buyer will see. This is what protects you if a book comes back.</small><textarea name="conditionNote">${h(b.conditionNote)}</textarea></label>
+  <label>More about it<textarea name="description">${h(b.description)}</textarea></label></div>
+  <fieldset><legend>Tags</legend><div class="row">${S.tags.map((t) => `<label class="c"><input type="checkbox" name="tags" value="${h(t)}" ${b.tags?.includes(t) ? 'checked' : ''}> ${h(t)}</label>`).join('')}</div></fieldset>
+  <fieldset><legend>Buy links</legend><div class="gr">${f('ebayUrl', 'eBay listing link or item number', '')}${f('stripeUrl', 'Stripe payment link', '', '', 'In Stripe, limit the link to 1 payment so a single copy can’t sell twice. Collect the buyer’s address and add your postage price.')}</div></fieldset>
+  <fieldset><legend>Just for you</legend><div class="gr">${f('location', 'Where it’s kept', 'h', 'placeholder="Shelf B3"')}<label class="h">Came from<select name="source">${opts(['Donated', 'Bought', 'Collection', 'My own'], b.source, 'Choose')}</select></label>${f('cost', 'What it cost you (£)', 'h', 'inputmode="decimal"')}${f('weightKg', 'Weight packed (kg)', 'h', 'inputmode="decimal"')}<label>Notes<textarea name="notes">${h(b.notes)}</textarea></label></div></fieldset>
+  <fieldset><legend>Photos</legend>${sku ? `<div class="phs">${(b.photos ?? []).map((p, i) => `<figure><img src="/photo/${h(p)}" alt="Photo ${i + 1}"><div class="row" style="gap:4px;margin-top:4px">${i ? act('cover', 'Cover', { sku, file: p }) : '<span class="tag y">Cover</span>'}${act('drop', 'Remove', { sku, file: p })}</div></figure>`).join('') || (b.sitePhotos ?? []).map((p) => `<figure><img src="/site-photo/${h(p)}" alt=""></figure>`).join('')}</div><p style="margin-top:10px"><label class="btn">Add photos<input type="file" class="fi" accept="image/*,.heic,.heif" multiple data-photos="${h(sku)}"></label></p><p class="mut sm" style="margin-top:6px">Cover first, then spine, pages and any wear. Hidden location details are removed.</p>` : '<p class="mut">Save the book first, then add photos.</p>'}</fieldset>
+  ${end('Save book')}</form>`);
+}
+function sale(sku) {
+  const list = S.items.filter((b) => b.status === 'stock'), b = by(sku);
+  if (!list.length) return say('There are no books in stock to sell.', true);
+  open(`<form data-f="sale"><h2 id="dt">Record a sale</h2><div class="gr"><label>Book<select name="sku" required>${opts(list.map((x) => [x.sku, `${x.sku} ${x.title}`]), sku, 'Choose')}</select></label><label class="h">Sold through<select name="channel">${opts(Object.entries(channel), 'stripe')}</select></label><label class="h">Date<input type="date" name="date" value="${S.today}"></label><label class="th">Price paid (£)<input name="price" inputmode="decimal" value="${h(b?.price)}"></label><label class="th">Postage paid (£)<input name="postage" inputmode="decimal"></label><label class="th">Order or payment number<input name="orderNo"></label></div>
+  <fieldset><legend>Send to</legend><p class="mut sm" style="margin-bottom:10px">Leave this empty if you handed it over.</p><div class="gr"><label>Name<input name="name" autocomplete="off"></label><label>Address line 1<input name="a1" autocomplete="off"></label><label>Address line 2<input name="a2" autocomplete="off"></label><label class="h">Town or city<input name="city" autocomplete="off"></label><label class="h">County<input name="county" autocomplete="off"></label><label class="h">Postcode<input name="postcode" autocomplete="off"></label><label class="h">Country<input name="country" value="United Kingdom" autocomplete="off"></label></div></fieldset>${end('Save sale')}</form>`);
+}
+// Pressing a button inside a book saves anything typed first, so nothing is lost.
+async function keep() { const f = $('[data-f=book]', dlg); if (!dlg.open || !f?.dataset.dirty) return true; const d = Object.fromEntries(new FormData(f)); d.tags = [...f.querySelectorAll('[name=tags]:checked')].map((x) => x.value); if (!await api('saveBook', d)) return false; delete f.dataset.dirty; return true; }
+const save = (name, f, t, body) => open(`<form data-f="${f}"><h2 id="dt">${name}</h2><div class="gr">${body}</div>${end(t)}</form>`);
+const print = (kind, ids, extra = '') => { window.open(`/print/${kind}?ids=${encodeURIComponent(ids)}${extra}`, '_blank', 'noopener'); };
+
+const acts = {
+  edit: (d) => editBook(d.sku), sale: (d) => sale(d.sku), shut: () => dlg.close(),
+  unpick() { picked.clear(); draw(); },
+  closed: (d) => api('linkClosed', { sku: d.sku }),
+  async on(d) { if (await api('putOnSite', { sku: d.sku })) editBook(d.sku); },
+  async off(d) { if (await api('takeOffSite', { sku: d.sku })) editBook(d.sku); },
+  async cover(d) { if (await api('movePhoto', { sku: d.sku, file: d.file, to: 'first' })) editBook(d.sku); },
+  async drop(d) { if (await api('movePhoto', { sku: d.sku, file: d.file })) editBook(d.sku); },
+  async lookup() { $('[data-f=book]', dlg).dataset.dirty = 1; const r = await api('lookup', { isbn: dlg.querySelector('[name=isbn]').value }); if (r) { for (const k in r.found) { const e = dlg.querySelector(`[name=${k}]`); if (r.found[k] && (!e.value || k === 'isbn')) e.value = r.found[k]; } say('Filled in the empty boxes from Open Library. Check them against the book.'); } },
+  drafts() { const ids = [...picked].filter((s) => by(s)?.status === 'stock'); if (!ids.length) return say('Choose books that are in stock.', true); if (!S.settings.bookCategory || !S.settings.magazineCategory) { tab = 'Settings'; draw(); return say('eBay needs its category numbers first. Add them here.', true); } location.href = `/export/ebay?ids=${ids}`; },
+  shelf() { save('Print shelf labels', 'shelf', 'Open labels', `<label>Label type<select name="size"><option value="a4">A4 sheet of 24 labels (63.5 × 33.9 mm)</option><option value="roll">Label printer (62 × 29 mm)</option></select></label><label>Labels already used on the sheet<input name="skip" inputmode="numeric" value="0"></label>`); },
+  royal() { const ids = [...picked]; location.href = `/export/royal-mail?ids=${ids}`; },
+  print: (d) => print(d.kind, d.ids || [...picked].join()),
+  ostat(d) { if (d.to === 'cancelled' && !confirm('Cancel this order? Its books go back in stock. This doesn’t refund the buyer, so do that in eBay or Stripe.')) return; api('updateOrder', { id: d.id, status: d.to }); },
+  post(d) { save('Mark as posted', 'post', 'Posted', `<input type="hidden" name="id" value="${h(d.id)}"><label>Tracking number<small>Optional</small><input name="tracking"></label>`); },
+  forget(d) { if (confirm('Remove this buyer’s name and address? You can’t get them back here. The sale stays in your accounts.')) api('forgetBuyer', { id: d.id }); },
+  return(d) { const o = S.orders.find((x) => x.id === d.id); save('Start a return', 'ret', 'Start return', `<input type="hidden" name="order" value="${h(o.id)}"><label>Book<select name="line">${o.lines.map((l, i) => `<option value="${i}">${h(l.title)}</option>`).join('')}</select></label><label>Why<select name="reason">${opts(Object.entries(S.reasons))}</select></label><label class="h">When it arrived<small>If you know</small><input type="date" name="delivered" max="${S.today}"></label><label class="h">When they told you<small>&nbsp;</small><input type="date" name="told" value="${S.today}" max="${S.today}" required></label><label>Notes<textarea name="notes"></textarea></label>`); },
+  back(d) { const r = S.returns.find((x) => x.id === d.id); save('The book’s back', 'upd', 'Save', `<input type="hidden" name="id" value="${h(r.id)}"><label>Date it came back<input type="date" name="received" value="${S.today}" max="${S.today}" required></label><label>What happens to it now<small>If it’s going back on sale, check its condition note still fits. If its eBay listing or Stripe link has closed, it needs a new one.</small><select name="outcome">${opts([['stock', 'Back in stock'], ['given', 'Give it away'], ['lanka', 'Send to Sri Lanka'], ['recycled', 'Recycle']])}</select></label>`); },
+  refund(d) { const r = S.returns.find((x) => x.id === d.id), o = S.orders.find((x) => x.id === r.order); const n = o.lines[r.line].price + (o.lines.length === 1 ? o.postage || 0 : 0); save('Mark as refunded', 'upd', 'Save', `<p>This keeps a record. Send the money itself from eBay or Stripe.</p><input type="hidden" name="id" value="${h(r.id)}"><label class="h">Date refunded<input type="date" name="refunded" value="${S.today}" max="${S.today}" required></label><label class="h">Amount (£)<input name="amount" inputmode="decimal" value="${n.toFixed(2)}" required></label>${o.lines.length > 1 ? '<p class="mut">This order had more than one book, so work out any postage to add.</p>' : ''}`); },
+  log() { save('Add a batch', 'log', 'Add', `<p>For books you didn’t enter one by one.</p><label class="h">What happened<select name="kind">${opts(['given', 'lanka', 'recycled'].map((k) => [k, gone[k]]))}</select></label><label class="h">How many<input name="count" inputmode="numeric" required></label><label class="h">Date<input type="date" name="date" value="${S.today}"></label><label class="h">Note<input name="note"></label>`); },
+  async publish(d, e) { if (!confirm(`Put ${S.changes.length === 1 ? 'this change' : `these ${S.changes.length} changes`} live on ${S.site}?\n\n${S.changes.map((c) => `${c.kind}: ${c.title}`).join('\n')}`)) return; e.disabled = true; e.textContent = 'Checking and publishing…'; if (!await api('publish')) draw(); },
+};
+const forms = {
+  async book(f, form) { f.tags = [...form.querySelectorAll('[name=tags]:checked')].map((x) => x.value); const r = await api('saveBook', f); if (r) editBook(r.sku); },
+  async sale(f) { if (await api('recordSale', f)) { dlg.close(); tab = 'Sales'; picked.clear(); draw(); } },
+  async post(f) { if (await api('updateOrder', { ...f, status: 'posted' })) dlg.close(); },
+  async ret(f) { if (await api('startReturn', f)) { dlg.close(); tab = 'Returns'; picked.clear(); draw(); } },
+  async upd(f) { if (await api('updateReturn', f)) dlg.close(); },
+  async log(f) { if (await api('addLog', f)) dlg.close(); },
+  settings: (f) => api('settings', f),
+  shelf(f) { print('shelf', [...picked].filter(by).join(), `&size=${f.size}&skip=${parseInt(f.skip, 10) || 0}`); dlg.close(); },
+};
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; picked.clear(); draw(); scrollTo(0, 0); return; }
+  const a = e.target.closest('[data-a]'); if (a) go(a);
+});
+async function go(a) { if (['on', 'off', 'cover', 'drop'].includes(a.dataset.a) || (a.dataset.a === 'sale' && dlg.open)) if (!await keep()) return; acts[a.dataset.a](a.dataset, a); }
+document.addEventListener('submit', (e) => { e.preventDefault(); const er = $('.err', e.target); if (er) er.textContent = ''; forms[e.target.dataset.f](Object.fromEntries(new FormData(e.target)), e.target); });
+document.addEventListener('input', (e) => { const bf = e.target.closest('[data-f=book]'); if (bf && e.target.name) bf.dataset.dirty = 1; if (e.target.id === 'find') { find = e.target.value; draw(); } });
+const b64 = (file) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1] ?? ''); r.onerror = no; r.readAsDataURL(file); });
+document.addEventListener('change', async (e) => {
+  const d = e.target.dataset;
+  if (e.target.id === 'show') { show = e.target.value; draw(); }
+  else if (e.target.id === 'all') { document.querySelectorAll('[data-pick]').forEach((x) => e.target.checked ? picked.add(x.dataset.pick) : picked.delete(x.dataset.pick)); draw(); }
+  else if (d.pick) { e.target.checked ? picked.add(d.pick) : picked.delete(d.pick); draw(); $(`[data-pick="${CSS.escape(d.pick)}"]`)?.focus(); }
+  else if (d.status) { if (await keep() && await api('setStatus', { sku: d.status, status: e.target.value })) editBook(d.status); }
+  else if (d.photos) { const files = [...e.target.files]; if (!await keep()) return; for (const [i, f] of files.entries()) { say(`Adding photo ${i + 1} of ${files.length}…`); if (!await api('photo', { sku: d.photos, name: f.name, data: await b64(f) })) return; } editBook(d.photos); say('Photos added.'); }
+  else if (d.file) {
+    const r = await api(d.file, { text: await e.target.files[0].text() }); e.target.value = '';
+    if (r) { const x = r.result; open(`<div class="dlg"><h2 id="dt">${d.file === 'importOrders' ? 'Orders are in' : 'Listings are in'}</h2><p>${d.file === 'importOrders' ? `${x.added} new ${x.added === 1 ? 'order' : 'orders'}. ${x.same} already here.` : `${x.added} new ${x.added === 1 ? 'book' : 'books'}. ${x.linked} linked to books you already had. ${x.same} already here.`}</p>${x.notes.length ? `<div class="note" style="margin:16px 0 0"><h3>Check these</h3><ul>${x.notes.map((n) => `<li>${h(n)}</li>`).join('')}</ul></div>` : ''}<div class="end"><button class="btn k" data-a="shut">Done</button></div></div>`); }
+  }
+});
+fetch('/api/state').then((r) => r.json()).then((s) => { S = s; draw(); });
+</script>
+</html>

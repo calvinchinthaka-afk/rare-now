@@ -65,11 +65,12 @@ const trailingSlashes = {
   },
 };
 
+const stripeOn = bookFiles.some((f) => !samples.includes(f.replace('.md', '')) && /^stripeUrl:/m.test(readFileSync(new URL(f, bookDir), 'utf8')));
 const formsOn = !readFileSync(new URL('./src/data/site.json', import.meta.url), 'utf8').includes('YOUR_FORM_ID');
 
 export default defineConfig({
   site,
   base,
-  integrations: [sitemap({ filter: inSitemap }), trailingSlashes, llms(site, { samplesOnly: samples.length === bookFiles.length, formsOn }), prefixRootLinks(base)],
+  integrations: [sitemap({ filter: inSitemap }), trailingSlashes, llms(site, { samplesOnly: samples.length === bookFiles.length, formsOn, stripeOn }), prefixRootLinks(base)],
   vite: { plugins: [tailwindcss()] },
 });
